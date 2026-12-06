@@ -58,7 +58,7 @@ header.top nav a:hover{background:rgba(255,255,255,.12)}
 <p>10 affirmations sur les grands sujets de la présidentielle. Dites si vous êtes d'accord, marquez ce qui compte le plus pour vous, et découvrez les programmes les plus proches de vos valeurs, avec les sources pour vérifier.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="go">Quiz programmes (3 min)</button><a class="btn ghost" href="#valeurs" style="text-decoration:none;display:inline-flex;align-items:center">Quiz valeurs (3 min)</a></div>
 <p style="font-size:14px;margin-top:12px">Deux quiz : le premier porte sur les mesures, le second sur vos valeurs (égalité, autorité, identité, écologie, démocratie).</p>
-<p style="font-size:13px;margin-top:14px">Outil indicatif et non partisan. Aucune donnée n'est envoyée : tout reste dans votre navigateur.</p>
+<p style="font-size:13px;margin-top:14px"><b>Données mises à jour le <span class="maj"></span></b> (mises à jour régulières). Outil indicatif et non partisan. Aucune donnée n'est envoyée : tout reste dans votre navigateur.</p>
 </div>
 <svg class="urne" viewBox="0 0 400 400" role="img" aria-label="Urne transparente qui se remplit au fil des réponses">
 <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".10"/><stop offset=".5" stop-color="var(--blue)" stop-opacity=".03"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".14"/></linearGradient></defs>
@@ -172,6 +172,10 @@ img.av{object-fit:cover;background:var(--line);border:2px solid var(--paper);box
 .ctab td small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .ctab tr.you td{background:var(--blue2)}.ctab tr.you td:first-child{background:var(--blue2)}
 .ctab .mat{white-space:normal}
+.cohlist{display:grid;gap:8px;margin-top:14px}
+.cohc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:0}
+.cohc summary{gap:10px;flex-wrap:wrap}.cohc .who img,.cohc .who .av{width:32px;height:32px}
+table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin-top:2px}table.coh small a{color:var(--mute)}
 .ctab th.yc,.ctab td.yc{min-width:96px}
 @media(max-width:640px){.ctab{font-size:13px;min-width:0}.ctab th:first-child,.ctab td:first-child{min-width:104px;max-width:120px}.ctab td:first-child small{display:none}.ctab thead th{min-width:128px}.ctab th.yc,.ctab td.yc{min-width:84px}.ctab th,.ctab td{padding:8px 6px}}
 </style>
@@ -182,6 +186,9 @@ img.av{object-fit:cover;background:var(--line);border:2px solid var(--paper);box
 <div class="qfoot" style="margin-top:0"><button class="link" id="selall">Tout afficher</button><button class="link" id="selnone">Tout retirer</button></div>
 <div class="cmpwrap"><table class="ctab" id="ctab"></table></div>
 <p class="note" style="margin-top:14px"><b>État du programme</b> : un constat au 6 décembre 2026, sans jugement sur le fond. ●●● programme 2027 publié et présenté comme complet ; ●●○ programme en construction ou publié par morceaux ; ●○○ pas encore de programme 2027 (positions tirées de programmes précédents). Il sera mis à jour à mesure des publications.</p>
+<h3 style="font-size:clamp(22px,3vw,30px);margin-top:36px" id="coherence">Relevé de cohérence des chiffres</h3>
+<p class="note"><b>Dernière mise à jour : <span class="maj"></span>.</b> Pour chaque candidat·e, nous comparons les chiffres d'une même mesure dans plusieurs sources datées (programme, interviews, presse). Verdicts : <b>=</b> identique, <b>≈</b> compatible, <b>↗</b> changement assumé, <b>≠</b> chiffres différents sans explication, <b>…</b> annoncé mais pas encore écrit. Ce n'est pas un jugement sur les idées : un programme peut évoluer, ce relevé montre seulement si les chiffres racontent la même chose. Une erreur, une source plus récente ? Le relevé est refait régulièrement.</p>
+<div id="cohlist" class="cohlist"></div>
 </div></section>
 
 <style>
@@ -214,6 +221,8 @@ img.av{object-fit:cover;background:var(--line);border:2px solid var(--paper);box
 <li>Chaque position est codée de « contre » à « pour » d'après les programmes officiels, déclarations et fiches de suivi indépendantes (<a href="https://presidentielle-france.fr/candidats/">presidentielle-france.fr</a>, <a href="https://votons-2027.fr/candidats/lisnard/programme">votons-2027.fr</a>). Quand une position n'est pas documentée, la question est ignorée pour ce candidat, pas devinée.</li>
 <li>Plusieurs programmes 2027 ne sont pas encore publiés : certaines positions reprennent les programmes 2022 ou 2024 du candidat ou de son parti. Vérifiez toujours via les liens.</li>
 <li>Le score est un taux d'accord (100 % = mêmes réponses partout). Un sujet marqué « compte beaucoup » pèse double. Un candidat avec peu de sujets documentés est ramené vers 50 % pour éviter les scores trompeurs.</li>
+<li><b>Cohérence des chiffres</b> : pour chaque candidat·e, une ou plusieurs mesures chiffrées sont comparées entre le programme et des déclarations ou articles datés. Le relevé indique les sources et la date ; il ne juge pas les idées. Peu de sources = « pas assez de données ».</li>
+<li><b>Données mises à jour le <span class="maj"></span></b>, avec des mises à jour régulières (positions, programmes, relevé de cohérence).</li>
 <li><b>État du programme</b> : constat factuel, au 6 décembre 2026, de ce que chaque candidat·e a publié (programme 2027 complet, en construction, ou pas encore). Ce n'est pas une note sur la qualité des idées.</li>
 <li><b>Quiz valeurs</b> : vos 13 réponses donnent une position sur 5 axes. Le profil de chaque candidat sur ces axes est calculé à partir de ses positions de programme (économie : retraites, ISF, temps de travail ; ordre : peines ; nation : immigration et Europe ; planète : contraintes écologiques ; démocratie : RIC). Aucune valeur n'est attribuée à un candidat sans position documentée.</li>
 <li>Ce n'est pas une consigne de vote : 10 questions ne résument ni une personnalité, ni une équipe, ni une capacité à gouverner.</li>
@@ -247,7 +256,7 @@ const C=[
 {n:"Édouard Philippe",p:"Horizons",s:"https://www.edouardphilippe.fr/",g:"https://www.edouardphilippe.fr/programme",gl:"Programme 2027",f:PF+"edouard-philippe/",q:"Il faut admettre que l'immigration est trop importante",qs:"franceinfo, 8 octobre 2026",qk:1,v:[-2,-2,2,2,2,2,2,-2,-2,-2]},
 {n:"Bruno Retailleau",p:"Les Républicains",s:"https://avecretailleau.fr/",g:"https://avecretailleau.fr/projet",gl:"Le projet 2027",f:PF+"bruno-retailleau/",q:"Réduire fortement l'immigration, y compris légale",qs:"position affichée, fiche candidat",qk:0,v:[-2,-2,2,2,2,-1,null,-2,-2,-2]},
 {n:"Fabien Roussel",p:"Parti communiste français",s:"https://rousselfabien.com/",g:"https://fabienroussel2022.fr/",gl:"Programme 2022 (2027 à venir)",f:PF+"fabien-roussel/",q:"Augmenter fortement le SMIC et les bas salaires",qs:"programme « La France des jours heureux » (2022)",qk:0,v:[2,2,-1,2,-1,-2,null,2,2,1]},
-{n:"Marine Tondelier",p:"Les Écologistes",s:"https://lesecologistes.fr/",g:"https://lesecologistes.fr/",gl:"Projet 2027 (557 mesures)",f:PF+"marine-tondelier/",q:"Légaliser l'aide à mourir pour les malades incurables qui la demandent",qs:"position affichée, fiche candidate",qk:0,v:[2,2,-2,-2,-2,2,2,2,2,2]},
+{n:"Marine Tondelier",p:"Les Écologistes",s:"https://marinetondelier.fr/",g:"https://marinetondelier.fr/programme-2027",gl:"Projet 2027 (557 mesures)",f:PF+"marine-tondelier/",q:"Légaliser l'aide à mourir pour les malades incurables qui la demandent",qs:"position affichée, fiche candidate",qk:0,v:[2,2,-2,-2,-2,2,2,2,2,2]},
 {n:"Éric Zemmour",p:"Reconquête",s:"https://www.ericzemmour.fr/",g:"https://www.ericzemmour.fr/",gl:"Programme (2022, 2027 à venir)",f:PF+"eric-zemmour/",q:"Réduire fortement l'immigration, y compris légale",qs:"programme 2022",qk:0,v:[-2,-2,2,2,2,-1,-2,-2,2,-2]}
 ];
 // Maturité du programme au 6/12/2026 (constat sans jugement) : 3 = programme 2027 publié, 2 = en construction, 1 = pas encore de programme 2027
@@ -267,7 +276,65 @@ const MAT={
 };
 const MATL=["","Pas encore publié","En construction","Programme 2027 publié"];
 const matTag=n=>{const m=MAT[n];if(!m)return"";const c=["","background:var(--line);color:var(--ink)","background:light-dark(#fff3d6,#3a3216);color:light-dark(#7a5500,#ffd27a)","background:light-dark(#dff5ea,#173a2a);color:var(--ok)"][m[0]];return `<span class="tag mat" style="${c}" title="${esc(m[1])}">${"●".repeat(m[0])}${"○".repeat(3-m[0])} ${MATL[m[0]]}</span>`};
-const ALL=[["Nathalie Arthaud","Lutte ouvrière","http://www.nathalie-arthaud.info/"],["François Asselineau","Union populaire républicaine"],["Gabriel Attal","Renaissance","https://attalpresident.fr/"],["Delphine Batho","Génération écologie"],["Olivier Becht","Sans étiquette"],["Xavier Bertrand","Nous France","https://nousfrance.fr/"],["Augustin Billetdoux","Sans étiquette"],["Juan Branco","Les Ruches"],["Bernard Cazeneuve","Sans étiquette (La Convention)","https://bc2027.fr/"],["Joël Chevé","La France adulte"],["Christian Collovati","Sans étiquette"],["Dominique de Villepin","La France humaniste"],["Nicolas Dupont-Aignan","Debout la France","https://www.dupontaignan.fr/"],["Sylvain Pierre Durif","Sans étiquette"],["Clara Egger","Solution démocratique"],["Raphaël Glucksmann","Place publique","https://glucks2027.fr/"],["Anasse Kazib","Révolution permanente"],["Selma Labib","NPA-Révolutionnaires"],["Francis Lalanne","Sans étiquette"],["Jean Lassalle","Résistons"],["Marine Le Pen","Rassemblement national","https://mlafrance.fr/"],["Jean-François Legendre","À nous maintenant"],["David Lisnard","Nouvelle Énergie","https://www.lisnard2027.fr/"],["Mira Markovic","Parti animaliste"],["Benoît Mathieu","Sans étiquette"],["Jean-Luc Mélenchon","La France insoumise","https://melenchon.fr/"],["Antoine Mikolajczak","Équinoxe"],["Manolo Mlekuz","Trajectoire"],["Édouard Philippe","Horizons","https://www.edouardphilippe.fr/"],["Florian Philippot","Les Patriotes"],["Gilles Platret","Sans étiquette"],["Natacha Polony","Sans étiquette"],["Bruno Retailleau","Les Républicains","https://avecretailleau.fr/"],["Teddy Riner","Sans étiquette"],["Erwan Rohou","Mouvement écologiste indépendant"],["Fabien Roussel","Parti communiste français","https://rousselfabien.com/"],["Marine Tondelier","Les Écologistes","https://lesecologistes.fr/"],["Éric Zemmour","Reconquête","https://www.ericzemmour.fr/"]];
+// ===== Relevé de cohérence des chiffres =====
+// Même mesure, plusieurs sources datées (programme, interviews, presse). Verdicts : "=" identique, "≈" compatible, "↗" changement assumé/expliqué,
+// "≠" chiffres différents sans explication, "…" annoncé mais pas encore écrit dans le programme.
+// Niveau : 3 chiffres constants, 2 quelques écarts ou changements, 1 écarts importants, 0 pas assez de chiffres comparables.
+const MAJ="6 décembre 2026";
+const COH={
+"Édouard Philippe":[3,"Mêmes chiffres dans le programme et dans ses interventions.",[
+ ["Retraites","65 ans et 45 ans de cotisation","programme, MAJ 30/11/2026","https://www.edouardphilippe.fr/programme","65 ans et 45 ans de cotisation","vidéo du 29/09/2026 (Public Sénat)","https://www.publicsenat.fr/actualites/politique/retraites-edouard-philippe-sort-du-bois-et-propose-un-age-de-depart-a-65-ans","="],
+ ["Économies","près de 150 Md€ sur le quinquennat","programme, MAJ 18/11/2026","https://www.edouardphilippe.fr/programme/comptes-publics","environ 30 Md€ par an","AFP / franceinfo, cité par voteren2027.fr","https://voteren2027.fr/candidats/philippe/","≈"],
+ ["Prisons","30 000 places pour les peines courtes","programme, MAJ 30/11/2026","https://www.edouardphilippe.fr/programme","places pour peines courtes, même volet","présentation du 18/11/2026 (Politique Matin)","https://www.politiquematin.fr/edouard-philippe-programme-2027-retraites-familles-ecole-18-novembre","="]],
+ "Avait évoqué 67 ans avant de retenir 65 ans en septembre 2026 (changement antérieur au programme)."],
+"Gabriel Attal":[3,"Mêmes chiffres dans le programme et dans ses interventions.",[
+ ["Fonction publique","100 000 postes en moins","programme, MAJ 27/11/2026","https://attalpresident.fr/programme/mesures/cent-mille-postes-en-moins","100 000 postes, départs volontaires","Rencontres d'Aix, juillet 2026 (Acteurs publics)","https://acteurspublics.fr/articles/gabriel-attal-propose-100-000-fonctionnaires-en-moins-et-limpunite-zero-pour-les-ministres-depensiers/","="],
+ ["Budget","zéro déficit en 2037","programme, MAJ 27/11/2026","https://attalpresident.fr/programme","120 à 150 Md€ sur dix ans, équilibre en 2037","juillet 2026 (Public Sénat)","https://www.publicsenat.fr/actualites/politique/reduction-de-nombre-de-fonctionnaires-le-virage-a-180-degres-de-gabriel-attal","="]],
+ "Revirement assumé : à Bercy, il jugeait « inenvisageable » de supprimer 125 000 postes (Public Sénat)."],
+"Jean-Luc Mélenchon":[3,"Chiffres actuels identiques partout ; une hausse assumée entre deux éditions du programme.",[
+ ["SMIC","1 700 € net","programme 2027","https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2","1 600 € net","édition 2025 du programme","https://lessentieldeleco.fr/9727-programme-de-melenchon-ce-qui-changerait-pour-votre-salaire-vos-impots-et-votre-retraite/","↗"],
+ ["Retraites","retour à 62 ans puis 60 ans, 40 annuités","programme 2027","https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1","62 puis 60 ans","presse, novembre 2026","https://carriva.fr/blog/programme-retraite-melenchon-lfi-2027","="]],
+ "Chiffrage complet annoncé pour début 2027 : le contre-budget publié ne couvre que l'année 2027."],
+"Marine Tondelier":[3,"Mêmes chiffres dans le projet et dans ses interventions.",[
+ ["SMIC","2 000 € brut dès 2027","projet 2027 des Écologistes","https://marinetondelier.fr/programme-2027","2 000 € brut dès 2027","interview (Le Courrier des stratèges)","https://www.lecourrierdesstrateges.fr/tondelier-augmenter-le-smic-a-2-000-euros-brut-des-2027-et-conditionner-les-aides-aux-entreprises-a-la-grille-des-salaires/","="],
+ ["Fiscalité","ISF climatique + taxe de 2 % au-delà de 100 M€","projet 2027","https://marinetondelier.fr/programme-2027","ISF climatique","portrait du 02/10/2026 (L'Esprit)","https://www.lespritfr.com/2026/10/02/marine-tondelier-portrait-bilan-2027/","="]],
+ "Le projet n'a pas de chiffrage global de son coût."],
+"Nathalie Arthaud":[3,"Une seule mesure chiffrée à comparer, constante depuis 2022.",[
+ ["SMIC","2 000 € net","programme 2022","https://www.lutte-ouvriere.org/","2 000 € net","franceinfo, 22/05/2026","","="]],
+ "Un montant de 2 200 € circule sur un site non fiable : non retenu."],
+"Bruno Retailleau":[2,"Certains chiffres changent selon les interventions ; un chapitre du projet n'est pas encore écrit.",[
+ ["Fonction publique","« l'équivalent de 300 000 postes » (150 000 redéployés + 150 000 non remplacés)","débat BFMTV, 04/12/2026 (Politique Matin)","https://www.politiquematin.fr/debat-ia-bfmtv-retailleau-150000-postes-fonctionnaires-4-decembre-2026","150 000 postes supprimés, 15 Md€ par an","presse, décembre 2026 (Yahoo Finance)","https://fr.finance.yahoo.com/actualites/150-000-fonctionnaires-remplaces-l-154014602.html","≠"],
+ ["Prisons","40 000 places","interview (franceinfo)","https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html","chapitre Justice « à venir »","projet 2027","https://avecretailleau.fr/projet","…"],
+ ["Comptes publics","197 Md€, dont 146 Md€ pour le déficit","projet 2027","https://avecretailleau.fr/projet/theme/comptes-publics","au moins 30 Md€ par an","FAQ du même projet","https://avecretailleau.fr/projet/theme/travail","≈"]],
+ ""],
+"David Lisnard":[2,"Quelques chiffres ajustés en cours de campagne.",[
+ ["Économies","80 Md€ la 1re année, 200 Md€ par an en fin de mandat","FAQ Nouvelle Énergie","https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/","« les 200 milliards d'économies »","programme","https://www.unenouvelleenergie.fr/notre-programme/","="],
+ ["Fonctionnaires","500 000 départs par an non tous remplacés","FAQ Nouvelle Énergie","https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reduire-le-nombre-de-fonctionnaires/","440 000","chiffre donné auparavant (presse)","https://electionpresidentielle2027.com/actu/programme-lisnard-2027-economies-csg-retraites/","↗"],
+ ["Retraites","âge légal à 65 ans","programme","https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/","relèvement de l'âge, FAQ alignée sur 65 ans le 27/11/2026","BFMTV, 22/11/2026 (Économie Matin)","https://www.economiematin.fr/david-lisnard-retraites-capitalisation-65-ans-bfmtv","≈"]],
+ ""],
+"Fabien Roussel":[2,"Le montant du SMIC a changé plusieurs fois ; programme 2027 pas encore arrêté.",[
+ ["SMIC","1 500 € net","programme 2022","https://fabienroussel2022.fr/","2 000 € brut (≈ 1 560 € net), puis 1 700 € net selon les sources","Fête de l'Humanité 2025, fiches 2026 (L'Hémicycle)","https://lhemicycle.com/candidat/fabien-roussel/","≠"],
+ ["Retraites","retour à 60 ans","programme 2022","https://fabienroussel2022.fr/","retour à 60 ans","fiches 2026 (France-Vote)","https://www.france-vote.fr/candidats/fabien-roussel","="]],
+ ""],
+"Marine Le Pen":[1,"Écarts sur les retraites, y compris au sein du RN.",[
+ ["Retraites","retour à 62 ans (60 ans pour les carrières longues)","débat du Medef, 27/08/2026 (JDN)","https://www.journaldunet.com/business/action-publique/1554113-marine-le-pen-maintient-le-retour-a-la-retraite-a-62-ans/","départ entre 60 et 62 ans selon l'âge du premier emploi","présentation du RN, 17/11/2026 (Senioractu)","https://www.senioractu.com/Retraites-au-RN-Bardella-et-Le-Pen-ne-sont-plus-d-accord-sur-votre-age-de-depart_a27759.html","≠"],
+ ["Retraites (RN)","maintien du retour à 62 ans","Marine Le Pen","https://www.journaldunet.com/business/action-publique/1554113-marine-le-pen-maintient-le-retour-a-la-retraite-a-62-ans/","abandon de la mesure, au profit de la capitalisation","Jordan Bardella (L'Essentiel de l'Éco)","https://lessentieldeleco.fr/8209-bardella-le-pen-la-rupture-est-consommee/","≠"]],
+ "Pas encore de programme 2027."],
+"Raphaël Glucksmann":[0,"Pas assez de chiffres : l'« Acte I » (42 chantiers) n'est pas chiffré.",[
+ ["Hauts patrimoines","effort fiscal ciblé, sans taux","Acte I","https://place-publique.eu/pages/6mRSwq5tuSrSi68Cw1IADX/l-acte-i","2 % sur les multimillionnaires","article de 2025 (Regards)","https://regards.fr/glucksmann-la-longue-route-vers-la-social-democratie/","…"]],
+ "La suite du projet est annoncée."],
+"Nicolas Dupont-Aignan":[0,"Pas assez de chiffres comparables : projet publié thème par thème.",[],
+ "Seul le livret « Immigration et assimilation » (27 mesures, mars 2026) est publié en entier."],
+"Éric Zemmour":[0,"Pas encore de chiffres 2027 publiés.",[
+ ["Immigration","expulser un million d'étrangers en 5 ans","programme 2022 (France 24)","https://www.france24.com/fr/info-en-continu/20220329-pr%C3%A9sidentielle-zemmour-un-programme-radical-contre-l-immigration","« solde migratoire négatif », sans chiffre","université d'été, septembre 2026","https://swipetonvote.fr/personnalites/eric-zemmour","…"]],
+ ""]
+};
+const COHL=["Pas assez de données","Écarts importants","Quelques écarts","Chiffres constants"];
+const cohTag=n=>{const m=COH[n];if(!m)return"";const k=m[0];const c=["background:var(--line);color:var(--mute)","background:light-dark(#fde5e6,#3a1c22);color:var(--red)","background:light-dark(#fff3d6,#3a3216);color:light-dark(#7a5500,#ffd27a)","background:light-dark(#dff5ea,#173a2a);color:var(--ok)"][k];return `<span class="tag mat" style="${c}" title="${esc(m[1])}">${k?"▲".repeat(k)+"△".repeat(3-k):"△△△"} ${COHL[k]}</span>`};
+const VERD={"=":"identique","≈":"compatible","↗":"changement assumé","≠":"chiffres différents","…":"annoncé, pas encore écrit"};
+const cohDetail=n=>{const m=COH[n];if(!m)return"";return `<p class="note" style="margin:6px 0">${esc(m[1])}${m[3]?" "+esc(m[3]):""}</p>${m[2].length?`<table class="cmp coh"><thead><tr><th>Mesure</th><th>Source 1</th><th>Source 2</th><th>Verdict</th></tr></thead><tbody>${m[2].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}<small>${r[3]?`<a href="${r[3]}">${esc(r[2])}</a>`:esc(r[2])}</small></td><td>${esc(r[4])}<small>${r[6]?`<a href="${r[6]}">${esc(r[5])}</a>`:esc(r[5])}</small></td><td><b>${esc(r[7])}</b> ${VERD[r[7]]}</td></tr>`).join("")}</tbody></table>`:""}`};
+document.querySelectorAll(".maj").forEach(e=>e.textContent=MAJ);
+const ALL=[["Nathalie Arthaud","Lutte ouvrière","http://www.nathalie-arthaud.info/"],["François Asselineau","Union populaire républicaine"],["Gabriel Attal","Renaissance","https://attalpresident.fr/"],["Delphine Batho","Génération écologie"],["Olivier Becht","Sans étiquette"],["Xavier Bertrand","Nous France","https://nousfrance.fr/"],["Augustin Billetdoux","Sans étiquette"],["Juan Branco","Les Ruches"],["Bernard Cazeneuve","Sans étiquette (La Convention)","https://bc2027.fr/"],["Joël Chevé","La France adulte"],["Christian Collovati","Sans étiquette"],["Dominique de Villepin","La France humaniste"],["Nicolas Dupont-Aignan","Debout la France","https://www.dupontaignan.fr/"],["Sylvain Pierre Durif","Sans étiquette"],["Clara Egger","Solution démocratique"],["Raphaël Glucksmann","Place publique","https://glucks2027.fr/"],["Anasse Kazib","Révolution permanente"],["Selma Labib","NPA-Révolutionnaires"],["Francis Lalanne","Sans étiquette"],["Jean Lassalle","Résistons"],["Marine Le Pen","Rassemblement national","https://mlafrance.fr/"],["Jean-François Legendre","À nous maintenant"],["David Lisnard","Nouvelle Énergie","https://www.lisnard2027.fr/"],["Mira Markovic","Parti animaliste"],["Benoît Mathieu","Sans étiquette"],["Jean-Luc Mélenchon","La France insoumise","https://melenchon.fr/"],["Antoine Mikolajczak","Équinoxe"],["Manolo Mlekuz","Trajectoire"],["Édouard Philippe","Horizons","https://www.edouardphilippe.fr/"],["Florian Philippot","Les Patriotes"],["Gilles Platret","Sans étiquette"],["Natacha Polony","Sans étiquette"],["Bruno Retailleau","Les Républicains","https://avecretailleau.fr/"],["Teddy Riner","Sans étiquette"],["Erwan Rohou","Mouvement écologiste indépendant"],["Fabien Roussel","Parti communiste français","https://rousselfabien.com/"],["Marine Tondelier","Les Écologistes","https://marinetondelier.fr/"],["Éric Zemmour","Reconquête","https://www.ericzemmour.fr/"]];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=n=>n.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -275,7 +342,7 @@ const ini=n=>{const w=n.replace(/^(de|Le) /,"").split(/[\s-]+/);return (n.split(
 const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
 const avStyle=n=>`background:hsl(${hue(n)} 38% 38%)`;
 // photos : sites officiels de campagne (récupérées le 6/12/2026), recadrées en carré
-const PH={"Nathalie Arthaud":"nathalie-arthaud.info","Gabriel Attal":"attalpresident.fr","Xavier Bertrand":"nousfrance.fr","Bernard Cazeneuve":"bc2027.fr","Nicolas Dupont-Aignan":"debout-la-france.fr","Raphaël Glucksmann":"glucks2027.fr","Marine Le Pen":"mlafrance.fr","David Lisnard":"unenouvelleenergie.fr","Jean-Luc Mélenchon":"melenchon.fr","Édouard Philippe":"edouardphilippe.fr","Bruno Retailleau":"avecretailleau.fr","Fabien Roussel":"rousselfabien.com","Éric Zemmour":"ericzemmour.fr"};
+const PH={"Nathalie Arthaud":"nathalie-arthaud.info","Gabriel Attal":"attalpresident.fr","Xavier Bertrand":"nousfrance.fr","Bernard Cazeneuve":"bc2027.fr","Nicolas Dupont-Aignan":"debout-la-france.fr","Raphaël Glucksmann":"glucks2027.fr","Marine Le Pen":"mlafrance.fr","David Lisnard":"unenouvelleenergie.fr","Jean-Luc Mélenchon":"melenchon.fr","Édouard Philippe":"edouardphilippe.fr","Bruno Retailleau":"avecretailleau.fr","Fabien Roussel":"rousselfabien.com","Éric Zemmour":"ericzemmour.fr","Marine Tondelier":"marinetondelier.fr"};
 const av=n=>PH[n]?`<img class="av" src="img/${slug(n)}.jpg" alt="Photo de ${esc(n)}" title="Photo : ${esc(PH[n])}" loading="lazy" width="64" height="64">`:`<div class="av" style="${avStyle(n)}" aria-hidden="true">${ini(n)}</div>`;
 const L=["Pas du tout d'accord","Plutôt pas d'accord","Sans avis","Plutôt d'accord","Tout à fait d'accord"];
 const PL=v=>v==null?"Non documenté":["Contre","Plutôt contre","Mitigé","Plutôt pour","Pour"][v+2];
@@ -422,10 +489,11 @@ function results(){
  const box=document.getElementById("resbox");
  if(answered<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez à au moins 3 questions pour obtenir un résultat parlant.</p><button class="btn" id="re2">Reprendre le quiz</button>`;document.getElementById("res").style.display="block";document.getElementById("re2").onclick=reset;return}
  const card=(r,top)=>{const c=r.c;return `<article class="ballot${top?" first":""}">
-  <div class="bh">${av(c.n)}<div><div class="bn">${esc(c.n)}</div><div class="bp">${esc(c.p)} · ${r.n} sujet${r.n>1?"s":""} comparé${r.n>1?"s":""}</div><div style="margin-top:4px">${matTag(c.n)} <span class="note" style="font-size:13px">${esc(MAT[c.n]?.[1]||"")}</span></div></div><div class="pct">${r.pct}%</div></div>
+  <div class="bh">${av(c.n)}<div><div class="bn">${esc(c.n)}</div><div class="bp">${esc(c.p)} · ${r.n} sujet${r.n>1?"s":""} comparé${r.n>1?"s":""}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${matTag(c.n)}${cohTag(c.n)}<span class="note" style="font-size:13px">${esc(MAT[c.n]?.[1]||"")}</span></div></div><div class="pct">${r.pct}%</div></div>
   <blockquote>« ${esc(c.q)} »<small>${c.qk?"Citation":"Extrait du programme / position affichée"} · ${c.qu?`<a href="${c.qu}">${esc(c.qs)}</a>`:esc(c.qs)}</small></blockquote>
   ${c.x?`<p class="note">${esc(c.x)}</p>`:""}
   <div class="links"><a href="${c.g}">📄 ${esc(c.gl)}</a><a href="${c.s}">Site officiel</a><a href="${c.f}">Source des positions</a></div>
+  <details><summary>Cohérence de ses chiffres (relevé du ${MAJ})</summary>${cohDetail(c.n)}</details>
   <details${top?" open":""}><summary>Vos réponses comparées aux siennes</summary>
   <table class="cmp"><thead><tr><th>Sujet</th><th>Vous</th><th>${esc(c.n.split(" ").slice(-1)[0])}</th></tr></thead><tbody>${Q.map((q,k)=>{const a=A[k],p=c.v[k];const m=a==null||p==null?"":Math.abs(a-p)<=1?" ✓":Math.abs(a-p)>=3?" ✗":"";return `<tr><td>${esc(q.th)}${W[k]>1?" ★":""}</td><td><span class="tag" style="${tagC(a)}">${a==null?"Passé":PL(a)}</span></td><td><span class="tag" style="${tagC(p)}">${PL(p)}</span>${m}</td></tr>`}).join("")}</tbody></table></details></article>`};
  box.innerHTML=`<h2 class="res-h">${tops.length>1?"Les programmes les plus proches de vos valeurs":"Le programme le plus proche de vos valeurs"}</h2>
@@ -537,6 +605,7 @@ function drawCmp(){
  ctab.innerHTML=`<thead><tr><th>Sujet</th>${you?'<th class="yc">Vous</th>':""}${cs.map(c=>`<th><span class="who">${av(c.n)}${esc(c.n)}</span><small style="color:var(--mute);font-weight:500">${esc(c.p)}</small></th>`).join("")}</tr></thead>
  <tbody>
  <tr><td><b>État du programme</b><small>au 6/12/2026</small></td>${you?'<td class="yc"></td>':""}${cs.map(c=>`<td>${matTag(c.n)}<small>${esc(MAT[c.n]?.[1]||"")}</small></td>`).join("")}</tr>
+ <tr><td><b>Cohérence des chiffres</b><small>relevé du ${MAJ}</small></td>${you?'<td class="yc"></td>':""}${cs.map(c=>`<td>${cohTag(c.n)}<small>${esc(COH[c.n]?.[1]||"")} <a href="#coh-${slug(c.n)}">Détail</a></small></td>`).join("")}</tr>
  <tr><td><b>Sujets documentés</b><small>sur les 10 du quiz</small></td>${you?'<td class="yc"></td>':""}${cs.map(c=>`<td><b>${docN(c)} / 10</b></td>`).join("")}</tr>
  ${Q.map((q,k)=>`<tr><td><b>${esc(q.th)}</b><small>${esc(q.t)}</small></td>${you?`<td class="yc"><span class="tag" style="${tagC(A[k])}">${A[k]==null?"—":PL(A[k])}</span></td>`:""}${cs.map(c=>{const v=c.v[k],m=!you||A[k]==null||v==null?"":Math.abs(A[k]-v)<=1?" ✓":Math.abs(A[k]-v)>=3?" ✗":"";return `<td><span class="tag" style="${tagC(v)}">${PL(v)}</span>${m}</td>`}).join("")}</tr>`).join("")}
  <tr><td><b>Pour vérifier</b></td>${you?'<td class="yc"></td>':""}${cs.map(c=>`<td><a href="${c.g}">Programme</a><br><a href="${c.f}">Source des positions</a></td>`).join("")}</tr>
@@ -545,6 +614,8 @@ function drawCmp(){
 document.getElementById("selall").onclick=()=>{SEL=new Set(C.map(c=>c.n));drawCmp()};
 document.getElementById("selnone").onclick=()=>{SEL=new Set();drawCmp()};
 drawCmp();
+document.getElementById("cohlist").innerHTML=C.slice().sort((a,b)=>(COH[b.n]?.[0]??-1)-(COH[a.n]?.[0]??-1)||a.n.localeCompare(b.n)).map(c=>`<details class="cohc" id="coh-${slug(c.n)}"><summary><span class="who">${av(c.n)}${esc(c.n)}</span>${cohTag(c.n)}<span class="note" style="font-size:13px">${COH[c.n]?.[2].length||0} mesure${(COH[c.n]?.[2].length||0)>1?"s":""} vérifiée${(COH[c.n]?.[2].length||0)>1?"s":""}</span></summary>${cohDetail(c.n)}</details>`).join("");
+addEventListener("hashchange",()=>{const e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==="DETAILS")e.open=true});
 
 const grid=document.getElementById("grid");
 function drawGrid(f=""){const t=slug(f);grid.innerHTML=ALL.filter(x=>!t||slug(x[0]+" "+x[1]).includes(t)).map(([n,p,u])=>{const inQ=C.some(c=>c.n===n);return `<div class="card">${av(n)}<div><h3>${esc(n)}</h3><p>${esc(p)}${inQ?" · dans le quiz":""}</p><a href="${u||PF+slug(n)+"/"}">${u?"Site et programme officiels":"Fiche et programme"} →</a></div></div>`}).join("")||'<p class="note">Aucun résultat.</p>'}

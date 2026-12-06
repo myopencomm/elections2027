@@ -13,6 +13,8 @@ Deux quiz qui rapprochent les réponses de l'utilisateur des candidat·e·s à l
 - Quiz valeurs : `AX` (5 axes, `from` = questions de `Q` et signe servant à déduire le profil des candidats), `VQ` (13 affirmations, axe `a`, sens `s`). Profil utilisateur = moyenne réponse x sens par axe ; proximité = 1 - |écart| / 4, même lissage que le quiz 1.
 - Tableau comparatif (`#comparer`, `drawCmp()`) : 10 sujets x candidat·e·s choisis (sélection gardée dans localStorage `b27c`), ligne « Vous » si le quiz 1 est fait, état du programme et nombre de sujets documentés.
 - État du programme (`MAT`) : 3 = programme 2027 publié, 2 = en construction, 1 = pas encore de programme 2027. Constat daté du 6/12/2026, vérifié sur les pages programme ; à mettre à jour à chaque publication.
+- Cohérence des chiffres (`COH`) : par candidat `[niveau 0-3, résumé, mesures, note]`, chaque mesure = `[sujet, chiffre 1, source 1, url 1, chiffre 2, source 2, url 2, verdict]` avec verdict `=` `≈` `↗` `≠` `…`. Affiché dans le tableau comparatif, les cartes de résultat et la liste `#coherence`.
+- Date de mise à jour : constante `MAJ` dans index.html, affichée partout via `.maj`.
 - Partage : `shareBlock()` / `drawCard()` dessinent en canvas une image story (1080x1920) ou post (1080x1350) avec le top 3 (et le profil pour le quiz valeurs). Instagram et TikTok n'ont pas de lien de partage web : sur mobile, le partage natif du téléphone (Web Share API avec fichier) ; sur ordinateur, téléchargement de l'image + texte copié. WhatsApp : partage natif ou `wa.me`. Facebook : `sharer.php` (Facebook n'accepte que l'URL, l'aperçu vient des balises og et de `og.jpg`).
 - Photos : `img/<slug>.jpg` (320 px, carrées), récupérées le 6/12/2026 sur les sites officiels de campagne ou du parti ; `PH` dans index.html donne la source de chacune. Sans photo : initiales.
 
@@ -27,14 +29,21 @@ Deux quiz qui rapprochent les réponses de l'utilisateur des candidat·e·s à l
 - https://votons-2027.fr/candidats/lisnard/programme
 - https://www.data.gouv.fr/datasets/candidats-a-lelection-presidentielle-2027-liste-partis-et-sources
 
+## Mise à jour régulière (procédure)
+
+1. Pages programme officielles : nouvelles publications ? Mettre à jour `MAT` (état du programme) et les liens `g`.
+2. Positions `v` du quiz : revoir les candidat·e·s dont le programme 2027 est sorti.
+3. Relevé `COH` : pour chaque candidat·e, rechercher les déclarations récentes sur les mesures déjà relevées et en ajouter une ou deux ; garder seulement des sources datées et fiables (programme, presse nationale), noter les agrégateurs douteux comme non retenus.
+4. Changer `MAJ`, puis push sur main (déploiement automatique).
+
 ## À faire
 
-- Indice de cohérence (idée de Maxence) : vérifier si chaque candidat·e donne toujours les mêmes chiffres et mesures (programme, interviews, tracts). Demande un relevé daté par candidat avant de pouvoir l'afficher honnêtement.
+- Cohérence : compléter les candidat·e·s « pas assez de données » (Glucksmann, Dupont-Aignan, Zemmour) quand leurs programmes seront chiffrés ; vérifier par une source primaire le chiffre franceinfo de Retailleau (40 000 places) et l'interview franceinfo d'Arthaud (22/05/2026).
 
 - Vérifier chaque position avec les programmes officiels 2027 dès leur publication (Le Pen, Zemmour, Roussel, Dupont-Aignan, Lisnard…).
 - Vérifier les fiches douteuses du site tiers (Roussel sur l'immigration, Glucksmann sur l'OTAN).
 - Ajouter Villepin, Cazeneuve et Bertrand au quiz quand leurs positions seront publiques.
 - Mettre à jour Tondelier après le vote des adhérent·e·s des Écologistes (10 au 13/12/2026).
 - Vérifier que les liens de fiches construits automatiquement (petits candidats) existent bien.
-- Photos manquantes : Tondelier (site perso privé, rien sur lesecologistes.fr), Villepin (dominiquedevillepin.fr est un domaine squatté sans rapport, lien retiré), petits candidats.
+- Photos manquantes : Villepin (dominiquedevillepin.fr est un domaine squatté sans rapport, lien retiré), petits candidats.
 - Le profil « valeurs » des candidats est déduit de leurs positions de programme : à affiner quand les programmes 2027 seront publiés.
