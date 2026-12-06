@@ -13,209 +13,243 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap">
 <style>
 /* VOICE: civique, clair, ludique sans être partisan
-   IDEA: un isoloir, on glisse ses réponses dans l'urne, on ressort avec des bulletins
-   PICTURE: une urne transparente qui se remplit d'enveloppes à chaque réponse
-   COLOUR+TYPE: papier blanc, encre bleu République, rouge en accent rare ; Archivo large
-   LAYOUT: quiz en une colonne calme, résultats en bulletins empilés, galerie en grille */
-:root{color-scheme:light dark;--bg:light-dark(#f6f6f2,#10121c);--paper:light-dark(#fff,#1a1d2b);--ink:light-dark(#14162a,#eef0fa);--mute:light-dark(#5b5f78,#a3a8c3);--blue:light-dark(#000091,#8a8cff);--blue2:light-dark(#e3e3fd,#262a5a);--red:light-dark(#e1000f,#ff6b72);--line:light-dark(#d9dae4,#30344a);--ok:light-dark(#0d7a4f,#5fd3a0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   IDEA: la France qui avance : des lignes de vitesse bleu-blanc-rouge, une ligne crème s'allume à chaque réponse
+   PICTURE: deux blocs en dégradé (bleu, rouge) traversés de lignes horizontales, sur une nuit bleue granuleuse
+   COLOUR+TYPE: nuit bleue + grain, texte crème, cartes papier crème ; bleu France et rouge en accent ; Inter Tight serré
+   LAYOUT: grand titre en bas à gauche, texte à droite, étiquettes « // », filets fins, apparitions au défilement */
+:root{color-scheme:dark;
+--bg:light-dark(#e6e0d2,#090b1c);--paper:light-dark(#f2ede2,#10132a);--ink:light-dark(#0b0e26,#f1ece1);--mute:light-dark(#575a6e,#a7a9bd);
+--blue:light-dark(#000091,#7584ff);--blue2:light-dark(#dcdcf0,#1a1f4d);--red:light-dark(#d2000e,#ff4655);--line:light-dark(#d2cbbb,#262a47);--ok:light-dark(#0d7a4f,#5fd3a0);
+--fr-blue:#000091;--fr-red:#e1000f;--cream:#f1ece1;--night:#090b1c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
-h1,h2,h3{font-stretch:112%;line-height:1.05;text-wrap:balance;margin:0}
-a{color:var(--blue)}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:light-dark(#fff,#10121c);font-weight:700}
-.btn.ghost{background:transparent;color:var(--blue)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.10;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* cartes papier : le schéma clair s'applique à tout leur contenu */
+.quiz,.ballot,.share,.cmpwrap{color-scheme:light;color:var(--ink)}
+.band{padding:clamp(64px,9vw,128px) max(4vw,16px);border-top:1px solid var(--line)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.02;text-wrap:balance;margin:0;font-weight:500;letter-spacing:-.035em}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--red)}
+a{color:var(--blue)}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.btn{min-height:46px;padding:10px 18px;border-radius:8px;border:1px solid var(--fr-red);background:var(--fr-red);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .25s,background .25s,border-color .25s}
+.btn::after{content:"◆";font-size:.62em}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 32%,transparent)}
+.btn.ghost::after{content:"→";font-size:1em}
+.btn.ghost:hover{border-color:var(--ink)}
+.lab{display:flex;align-items:center;gap:10px;font-size:14px;margin:0 0 18px;color:var(--ink);text-transform:lowercase}
+.lab::before{content:"//";color:var(--red);font-weight:600;letter-spacing:-.08em}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.sh h2{font-size:clamp(36px,5.6vw,72px)}
+.sh .note{max-width:44ch;font-size:16px}
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-header.top{background:var(--blue);color:#fff;padding:12px max(5vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-header.top b{font-stretch:125%;font-weight:900;letter-spacing:.01em}header.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-header.top nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:14px}
-header.top nav a:hover{background:rgba(255,255,255,.12)}
+header.top{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px max(4vw,16px);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.sc{border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--red);text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.03em;justify-self:start}
+header.top nav{display:flex;gap:2px;justify-content:center}
+header.top nav a{color:var(--ink);text-decoration:none;padding:8px 10px;font-size:14px;border-radius:6px;transition:background .2s}
+header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.hcta{justify-self:end;display:flex;gap:8px;align-items:center}
+.hcta .btn{min-height:40px;padding:7px 14px;font-size:14px}
+.menu{display:none;min-width:84px}.menu::after{content:none!important}.brand{white-space:nowrap}
+@media(max-width:400px){.brand{font-size:17px;gap:8px}.hcta{gap:6px}}
 .flag{display:inline-flex;height:14px;width:21px;border-radius:2px;overflow:hidden}.flag i{flex:1}
+@media(max-width:900px){header.top{grid-template-columns:1fr auto}header.top nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:8px max(4vw,16px) 18px;border-bottom:1px solid var(--line)}header.top nav a{font-size:17px;padding:12px 6px;border-bottom:1px solid var(--line);border-radius:0}header.top.open nav{display:flex}.menu{display:inline-flex}}
+@media(max-width:420px){.hcta .btn:not(.menu){padding:7px 10px}}
 </style>
-<header class="top"><span class="flag" aria-hidden="true"><i style="background:#000091;outline:1px solid #fff"></i><i style="background:#fff"></i><i style="background:#e1000f"></i></span><b>Boussole 2027</b>
-<nav><a href="#quiz">Quiz programmes</a><a href="#valeurs">Quiz valeurs</a><a href="#comparer">Comparer</a><a href="#candidats">Tous les candidat·e·s</a><a href="#methode">Méthode</a></nav></header>
+<header class="top" id="top"><a class="brand" href="#haut"><span class="flag" aria-hidden="true"><i style="background:#2338ff"></i><i style="background:#f1ece1"></i><i style="background:#e1000f"></i></span>Boussole 2027</a>
+<nav id="nav" aria-label="Sections"><a href="#quiz">quiz programmes</a><a href="#valeurs">quiz valeurs</a><a href="#comparer">comparer</a><a href="#candidats">candidat·e·s</a><a href="#methode">méthode</a></nav>
+<div class="hcta"><button class="btn ghost menu" id="menu" aria-expanded="false" aria-controls="nav">menu</button><a class="btn" href="#quiz">Faire le quiz</a></div></header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:900}
-.hero p{font-size:17px;max-width:56ch;color:var(--mute)}
-.urne{width:100%;max-width:420px;justify-self:center;aspect-ratio:1/1}
-.env{transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.urne{max-width:260px;order:-1}}
+.hero{position:relative;min-height:calc(100svh - 69px);display:flex;flex-direction:column;padding:0 max(4vw,16px)}
+.speed{display:block;width:100%;flex:1;min-height:clamp(220px,40vh,480px);max-height:520px;margin-top:clamp(8px,2vw,24px)}
+.speed .ln{transform-box:fill-box;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+.speed .lr{transform-origin:right}.speed .lb{transform-origin:left}.speed .lw{transform-origin:center}
+.speed .blk{animation:fade 1.6s ease both}
+.speed .pg{opacity:.13;transition:opacity .6s,fill .6s}.speed .pg.on{opacity:1}
+@keyframes grow{from{transform:scaleX(0)}}@keyframes fade{from{opacity:0}}
+.hwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px 48px;align-items:end;max-width:1240px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(42px,6.3vw,94px);letter-spacing:-.05em;line-height:.95}
+.hero h1 span{display:block}
+.hside p{font-size:clamp(17px,1.55vw,21px);line-height:1.4;margin:0 0 20px;max-width:34ch}
+.hbtn{display:flex;gap:10px;flex-wrap:wrap}
+.hmeta{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;border-top:1px solid var(--line);margin:clamp(28px,4vw,52px) auto 0;padding:16px 0 22px;font-size:13px;max-width:1240px;width:100%}
+.hmeta b{color:var(--red);font-weight:600}
+@media(max-width:760px){.hwrap{grid-template-columns:1fr}.hero{min-height:auto}}
 </style>
-<section class="band" id="haut"><div class="wrap hero">
-<div>
-<h1>Quel programme 2027 vous ressemble&nbsp;?</h1>
-<p>10 affirmations sur les grands sujets de la présidentielle. Dites si vous êtes d'accord, marquez ce qui compte le plus pour vous, et découvrez les programmes les plus proches de vos valeurs, avec les sources pour vérifier.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="go">Quiz programmes (3 min)</button><a class="btn ghost" href="#valeurs" style="text-decoration:none;display:inline-flex;align-items:center">Quiz valeurs (3 min)</a></div>
-<p style="font-size:14px;margin-top:12px">Deux quiz : le premier porte sur les mesures, le second sur vos valeurs (égalité, autorité, identité, écologie, démocratie).</p>
-<p style="font-size:13px;margin-top:14px"><b>Données mises à jour le <span class="maj"></span></b> (mises à jour régulières). Outil indicatif et non partisan. Aucune donnée n'est envoyée : tout reste dans votre navigateur.</p>
+<section class="hero" id="haut">
+<svg class="speed" id="speed" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lignes bleues, blanches et rouges ; une ligne crème s'allume à chaque réponse au quiz"></svg>
+<div class="hwrap">
+<h1 class="rv"><span>Quel programme 2027</span><span>vous <em>ressemble&nbsp;?</em></span></h1>
+<div class="hside rv">
+<p>Deux quiz de 3 minutes, l'un sur les mesures, l'autre sur vos valeurs. Puis comparez les candidat·e·s sujet par sujet, sources à l'appui.</p>
+<div class="hbtn"><button class="btn" id="go">Quiz programmes</button><a class="btn ghost" href="#valeurs">Quiz valeurs</a></div>
 </div>
-<svg class="urne" viewBox="0 0 400 400" role="img" aria-label="Urne transparente qui se remplit au fil des réponses">
-<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".10"/><stop offset=".5" stop-color="var(--blue)" stop-opacity=".03"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".14"/></linearGradient></defs>
-<ellipse cx="200" cy="362" rx="150" ry="16" fill="var(--ink)" opacity=".08"/>
-<g id="envs"></g>
-<rect x="70" y="120" width="260" height="235" rx="10" fill="url(#gl)" stroke="var(--blue)" stroke-width="4"/>
-<rect x="78" y="130" width="14" height="210" rx="7" fill="#fff" opacity=".35"/>
-<rect x="60" y="96" width="280" height="30" rx="6" fill="var(--blue)"/>
-<rect x="150" y="106" width="100" height="9" rx="4" fill="var(--bg)"/>
-<text x="200" y="250" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="22" fill="var(--blue)" opacity=".85" style="font-stretch:120%">URNE</text>
-<text id="cnt" x="200" y="278" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="15" fill="var(--mute)">0 / 10</text>
-</svg>
-</div></section>
-
-<style>
-.quiz{max-width:720px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3.5vw,36px);box-shadow:0 18px 40px -28px rgba(0,0,70,.45)}
-.prog{height:8px;background:var(--blue2);border-radius:9px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--blue);transition:width .35s}
-.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px;gap:10px;flex-wrap:wrap}
-.qt{font-size:clamp(22px,3.2vw,30px);font-weight:800;margin:6px 0 8px}
-.qctx{color:var(--mute);margin:0 0 18px}
-.opts{display:grid;gap:8px}
-.opt{min-height:48px;text-align:left;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:12px}
-.opt:hover{border-color:var(--blue)}.opt.on{border-color:var(--blue);background:var(--blue2)}
-.dot{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid currentColor}
-.qfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-.star{min-height:44px;border-radius:999px;border:2px dashed var(--line);background:transparent;color:var(--ink);padding:8px 14px}
-.star.on{border-style:solid;border-color:var(--red);color:var(--red);font-weight:700}
-.sp{flex:1}
-.link{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 6px}
-</style>
-<section class="band" id="quiz" style="background:var(--blue2)">
-<div class="quiz" id="qbox" aria-live="polite"></div>
+</div>
+<div class="hmeta"><span>Données mises à jour le <span class="maj"></span> · non partisan · rien n'est envoyé, tout reste dans votre navigateur</span><span><b>//</b> <span id="cnt">0 / 10</span> réponses · faites défiler</span></div>
 </section>
 
 <style>
+.quiz{background:var(--paper);border-radius:8px;padding:clamp(22px,3.6vw,44px)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(24px,4vw,56px);align-items:start}
+.qside{position:sticky;top:100px}
+.qside .note{font-size:16px;max-width:38ch}
+.deco{height:clamp(110px,14vw,170px);margin-top:clamp(24px,4vw,48px);border-radius:2px;background:repeating-linear-gradient(180deg,transparent 0 11px,rgba(9,11,28,.55) 11px 13px),linear-gradient(90deg,var(--g1),transparent 92%)}
+.deco.r{--g1:#ff1f33}.deco.b{--g1:#2338ff}
+@media(max-width:860px){.qgrid{grid-template-columns:1fr}.qside{position:static}.deco{display:none}}
+.prog{height:3px;background:var(--line);overflow:hidden;margin-bottom:22px;container-type:inline-size}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--fr-blue),#b9b3a6 50%,var(--fr-red)) left/100cqw 100% no-repeat;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:14px;gap:10px;flex-wrap:wrap}.qmeta b{color:var(--ink);font-weight:600}
+.qt{font-size:clamp(25px,3.1vw,38px);font-weight:500;letter-spacing:-.03em;margin:6px 0 10px}
+.qctx{color:var(--mute);margin:0 0 22px;font-size:17px}
+.opts{display:grid;gap:8px}
+.opt{min-height:50px;text-align:left;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500;font-size:16px;display:flex;align-items:center;gap:12px;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:var(--ink);transform:translateX(3px)}.opt.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid currentColor}
+.qfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.star{min-height:44px;border-radius:8px;border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;color:var(--ink);padding:8px 14px}
+.star.on{border-style:solid;border-color:var(--red);color:var(--red);font-weight:600}
+.sp{flex:1}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 6px}
+</style>
+<section class="band" id="quiz"><div class="wrap qgrid">
+<div class="qside rv"><p class="lab">quiz 1 · programmes</p><h2 style="font-size:clamp(36px,5vw,64px)">10 mesures, <em>votre avis.</em></h2>
+<p class="note" style="margin-top:18px">Dites si vous êtes d'accord, marquez ce qui compte le plus pour vous. Environ 3 minutes, sources à l'appui pour chaque candidat·e.</p><div class="deco r" aria-hidden="true"></div></div>
+<div class="quiz rv" id="qbox" aria-live="polite"></div>
+</div></section>
+
+<style>
 #res{display:none}
-.res-h{font-size:clamp(28px,4.4vw,46px);font-weight:900;margin-bottom:8px}
+.res-h{font-size:clamp(36px,5.4vw,68px);margin-bottom:14px}
 .ballots{display:grid;gap:18px;margin-top:22px}
-.ballot{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,28px);position:relative;box-shadow:0 2px 0 var(--line),0 20px 36px -30px rgba(0,0,60,.6)}
-.ballot.first{border-top:8px solid var(--blue)}
+.ballot{background:var(--paper);border-radius:8px;padding:clamp(18px,3vw,32px);position:relative;overflow:hidden}
+.ballot.first::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--fr-blue) 0 33.3%,#d8d1c2 33.3% 66.6%,var(--fr-red) 66.6%)}
 .bh{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;flex:none;font-stretch:115%}
-.pct{margin-left:auto;font-size:clamp(34px,6vw,52px);font-weight:900;color:var(--blue);font-stretch:112%;white-space:nowrap}
-.bn{font-size:clamp(20px,3vw,26px);font-weight:800}.bp{color:var(--mute);font-size:15px}
-blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--red);background:var(--bg);border-radius:0 10px 10px 0;font-size:17px}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;flex:none}
+.pct{margin-left:auto;font-size:clamp(40px,6.4vw,72px);font-weight:500;letter-spacing:-.05em;color:var(--blue);white-space:nowrap}
+.bn{font-size:clamp(22px,3vw,30px);font-weight:500;letter-spacing:-.03em}.bp{color:var(--mute);font-size:15px}
+blockquote{margin:18px 0;padding:4px 0 4px 18px;border-left:2px solid var(--red);font-size:clamp(18px,2vw,22px);letter-spacing:-.015em;line-height:1.35}
 blockquote small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links a{font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links a{font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;color:var(--ink)}.links a::after{content:"↗";margin-left:6px;color:var(--red)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp td,.cmp th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:13px;font-weight:600;white-space:nowrap}
 .rank{display:grid;gap:6px;margin-top:22px}
-.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:15px}
-.bar{height:14px;background:var(--blue2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.rank{gap:0}.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 60px;gap:14px;align-items:center;font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
+.bar{height:6px;background:var(--line);border-radius:1px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:1px}
 .row b{text-align:right}
-img.av{object-fit:cover;background:var(--line);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var(--line)}
 .who{display:flex;align-items:center;gap:8px}.who img,.who .av{width:28px;height:28px;font-size:11px}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,120px) minmax(0,1fr) 46px;font-size:13px}.av{width:52px;height:52px;font-size:18px}}
 </style>
 <style>
-.share{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
-.share h3{font-size:22px;margin-bottom:6px}
-.share canvas{width:100%;height:auto;border-radius:14px;box-shadow:0 18px 36px -24px rgba(0,0,60,.6);background:var(--blue2)}
-.fmt{display:inline-flex;border:2px solid var(--blue);border-radius:999px;overflow:hidden;margin:10px 0 14px}
-.fmt button{min-height:40px;padding:6px 14px;border:0;background:transparent;color:var(--blue);font-weight:700}
-.fmt button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#10121c)}
+.share{margin-top:28px;background:var(--paper);border-radius:8px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.share h3{font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+.share canvas{width:100%;height:auto;border-radius:8px;box-shadow:0 18px 36px -24px rgba(0,0,60,.6);background:var(--blue2)}
+.fmt{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden;margin:10px 0 14px}
+.fmt button{min-height:40px;padding:6px 14px;border:0;background:transparent;color:var(--ink);font-weight:600}
+.fmt button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .sbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.sbtn{min-height:48px;border-radius:12px;border:0;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:15px}
+.sbtn{min-height:48px;border-radius:8px;border:0;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:15px}
 .sbtn svg{width:20px;height:20px;fill:currentColor;flex:none}
 .s-ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}.s-tt{background:#111}.s-wa{background:#1fa855}.s-fb{background:#1877f2}
-.s-dl,.s-cp{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.s-dl,.s-cp{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .smsg{min-height:1.5em;margin-top:10px;font-size:14px;color:var(--ok);font-weight:600}
 @media(max-width:640px){.share{grid-template-columns:1fr}.share canvas{max-width:240px;justify-self:center}}
 </style>
 <section class="band" id="res"><div class="wrap" id="resbox"></div></section>
 
 <style>
-#valeurs .vh{font-size:clamp(28px,4vw,42px);font-weight:900;margin-bottom:8px;text-align:center}
-#valeurs .vi{max-width:62ch;margin:0 auto 22px;text-align:center;color:var(--mute)}
 .axes{display:grid;gap:18px;margin-top:22px}
-.axis{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.axis h4{margin:0 0 4px;font-size:16px;font-stretch:108%}
+.axes{gap:0}.axis{border-top:1px solid var(--line);padding:18px 0 14px}
+.axis h4{margin:0 0 4px;font-size:20px;font-weight:500;letter-spacing:-.02em}
 .ends{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
 .track{position:relative;height:44px;margin:6px 14px}
 .track::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mute),var(--line) 50%,var(--mute))}
 .mk{position:absolute;top:4px;transform:translateX(-50%);display:grid;place-items:center}
-.mk.you{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:11px;font-weight:800;z-index:2;border:3px solid var(--paper)}
+.mk.you{width:38px;height:38px;border-radius:50%;background:var(--fr-red);color:#fff;font-size:11px;font-weight:700;z-index:2;border:3px solid var(--bg)}
 .mk img,.mk .av{width:34px;height:34px;font-size:11px}
-.mk .av{border:2px solid var(--paper)}
+.mk .av,.mk img{border:2px solid var(--bg)}
 .axis p{margin:6px 0 0;font-size:14px}
 .leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px}.leg span{display:flex;align-items:center;gap:6px}.leg .av,.leg img{width:28px;height:28px;font-size:11px}
 </style>
-<section class="band" id="valeurs" style="background:var(--blue2)">
-<div class="wrap"><h2 class="vh">Quiz 2 : vos valeurs</h2>
-<p class="vi">13 affirmations générales, sans mesure précise. On en tire votre profil sur 5 grands axes (égalité, autorité, identité, écologie, démocratie), puis on le compare à celui des candidat·e·s, déduit de leurs positions de programme.</p></div>
-<div class="quiz" id="vbox" aria-live="polite"></div>
-</section>
+<section class="band" id="valeurs"><div class="wrap qgrid">
+<div class="qside rv"><p class="lab">quiz 2 · valeurs</p><h2 style="font-size:clamp(36px,5vw,64px)">13 affirmations, <em>vos valeurs.</em></h2>
+<p class="note" style="margin-top:18px">Des idées générales, sans mesure précise. On en tire votre profil sur 5 axes (égalité, autorité, identité, écologie, démocratie), comparé à celui des candidat·e·s, déduit de leurs positions de programme.</p><div class="deco b" aria-hidden="true"></div></div>
+<div class="quiz rv" id="vbox" aria-live="polite"></div>
+</div></section>
 <section class="band" id="vres" style="display:none"><div class="wrap" id="vresbox"></div></section>
 
 <style>
-#comparer h2{font-size:clamp(28px,4vw,42px);font-weight:900}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.chip{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;font-size:14px}
+.chip{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500;font-size:14px;transition:background .2s,border-color .2s}.chip:hover{border-color:var(--ink)}
 .chip .av,.chip img{width:34px;height:34px;font-size:12px}
-.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}
-.cmpwrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:8px}
+.chip[aria-pressed=true]{border-color:var(--cream);background:var(--cream);color:var(--night)}
+.cmpwrap{overflow-x:auto;background:var(--paper);border-radius:8px;margin-top:8px}
 .ctab{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;min-width:560px}
 .ctab th,.ctab td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
 .ctab thead th{position:sticky;top:0;background:var(--paper);z-index:1;min-width:150px}
 .ctab th:first-child,.ctab td:first-child{position:sticky;left:0;background:var(--paper);z-index:2;min-width:170px;max-width:240px;box-shadow:1px 0 0 var(--line)}
-.ctab .who{font-weight:800;align-items:flex-start;flex-direction:column;gap:4px}.ctab .who img,.ctab .who .av{width:44px;height:44px}
+.ctab .who{font-weight:600;align-items:flex-start;flex-direction:column;gap:4px}.ctab .who img,.ctab .who .av{width:44px;height:44px}
 .ctab td small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .ctab tr.you td{background:var(--blue2)}.ctab tr.you td:first-child{background:var(--blue2)}
 .ctab .mat{white-space:normal}
 .cohlist{display:grid;gap:8px;margin-top:14px}
-.cohc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:0}
+.cohlist{gap:0}.cohc{border-top:1px solid var(--line);padding:6px 0;margin:0}.cohc:last-child{border-bottom:1px solid var(--line)}.cohc summary{font-size:18px;letter-spacing:-.015em}
 .cohc summary{gap:10px;flex-wrap:wrap}.cohc .who img,.cohc .who .av{width:32px;height:32px}
 table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin-top:2px}table.coh small a{color:var(--mute)}
 .ctab th.yc,.ctab td.yc{min-width:96px}
 @media(max-width:640px){.ctab{font-size:13px;min-width:0}.ctab th:first-child,.ctab td:first-child{min-width:104px;max-width:120px}.ctab td:first-child small{display:none}.ctab thead th{min-width:128px}.ctab th.yc,.ctab td.yc{min-width:84px}.ctab th,.ctab td{padding:8px 6px}}
 </style>
 <section class="band" id="comparer"><div class="wrap">
-<h2>Tableau comparatif</h2>
-<p class="note">Les 10 grands sujets côte à côte. Choisissez les candidat·e·s à comparer (si vous avez fait le quiz, votre ligne « Vous » s'affiche). Chaque colonne renvoie au programme et à la source des positions.</p>
+<div class="sh rv"><div><p class="lab">comparer</p><h2>Sujet par sujet, <em>côte à côte.</em></h2></div>
+<p class="note">Les 10 grands sujets. Choisissez les candidat·e·s à comparer ; si vous avez fait le quiz, votre colonne « Vous » s'affiche. Chaque colonne renvoie au programme et à la source.</p></div>
 <div class="chips" id="chips" role="group" aria-label="Candidat·e·s à comparer"></div>
 <div class="qfoot" style="margin-top:0"><button class="link" id="selall">Tout afficher</button><button class="link" id="selnone">Tout retirer</button></div>
 <div class="cmpwrap"><table class="ctab" id="ctab"></table></div>
 <p class="note" style="margin-top:14px"><b>État du programme</b> : un constat au 6 décembre 2026, sans jugement sur le fond. ●●● programme 2027 publié et présenté comme complet ; ●●○ programme en construction ou publié par morceaux ; ●○○ pas encore de programme 2027 (positions tirées de programmes précédents). Il sera mis à jour à mesure des publications.</p>
-<h3 style="font-size:clamp(22px,3vw,30px);margin-top:36px" id="coherence">Relevé de cohérence des chiffres</h3>
+<div class="sh rv" style="margin-top:clamp(64px,8vw,112px)"><div><p class="lab">relevé de cohérence</p><h3 id="coherence" style="font-size:clamp(32px,4.6vw,56px)">Les chiffres racontent-ils <em>la même chose&nbsp;?</em></h3></div></div>
 <p class="note"><b>Dernière mise à jour : <span class="maj"></span>.</b> Pour chaque candidat·e, nous comparons les chiffres d'une même mesure dans plusieurs sources datées (programme, interviews, presse). Verdicts : <b>=</b> identique, <b>≈</b> compatible, <b>↗</b> changement assumé, <b>≠</b> chiffres différents sans explication, <b>…</b> annoncé mais pas encore écrit. Ce n'est pas un jugement sur les idées : un programme peut évoluer, ce relevé montre seulement si les chiffres racontent la même chose. Une erreur, une source plus récente ? Le relevé est refait régulièrement.</p>
 <div id="cohlist" class="cohlist"></div>
 </div></section>
 
 <style>
-.gh{display:flex;gap:14px;align-items:end;flex-wrap:wrap;justify-content:space-between}
-.gh h2{font-size:clamp(28px,4vw,42px);font-weight:900}
-.search{min-height:44px;font-size:16px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);width:min(320px,100%)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:20px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+.gh{display:flex;gap:20px 40px;align-items:end;flex-wrap:wrap;justify-content:space-between;margin-bottom:8px}
+.gh h2{font-size:clamp(36px,5.6vw,72px)}
+.search{min-height:46px;font-size:16px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);width:min(340px,100%)}.search::placeholder{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 32px;margin-top:28px}
+.card{border-top:1px solid var(--line);padding:16px 0;display:flex;gap:14px;align-items:center;transition:transform .3s}.card:hover{transform:translateX(4px)}
 .card .av{width:52px;height:52px;font-size:18px}
-.card h3{font-size:16px;font-weight:800;font-stretch:105%}.card p{margin:2px 0 4px;font-size:13px;color:var(--mute)}
-.card a{font-size:14px;font-weight:600}
+.card h3{font-size:18px;font-weight:500;letter-spacing:-.02em}.card p{margin:2px 0 4px;font-size:13px;color:var(--mute)}
+.card a{font-size:14px;font-weight:500;color:var(--ink)}
 .note{font-size:14px;color:var(--mute);max-width:80ch}
 </style>
 <section class="band" id="candidats"><div class="wrap">
-<div class="gh"><div><h2>Les 38 candidat·e·s déclaré·e·s</h2><p class="note">Liste au 6 décembre 2026, par ordre alphabétique. Elle évoluera jusqu'au dépôt des 500 parrainages. Photos reprises des sites officiels de campagne (ou du site du parti) quand elles y sont publiées ; sinon, initiales. Chaque lien mène au site officiel ou, à défaut, à une fiche indépendante.</p></div>
+<div class="gh rv"><div><p class="lab">les candidat·e·s</p><h2>38 déclaré·e·s, <em>une liste.</em></h2><p class="note">Liste au 6 décembre 2026, par ordre alphabétique. Elle évoluera jusqu'au dépôt des 500 parrainages. Photos reprises des sites officiels de campagne (ou du site du parti) quand elles y sont publiées ; sinon, initiales. Chaque lien mène au site officiel ou, à défaut, à une fiche indépendante.</p></div>
 <input class="search" id="q" type="search" placeholder="Chercher un nom ou un parti" aria-label="Chercher un candidat"></div>
 <div class="grid" id="grid"></div>
 <p class="note" style="margin-top:18px">Pressenti mais non déclaré : François Hollande (PS). Se sont retiré·e·s : Clémentine Autain, Karim Bouamrane, Jérôme Guedj, Ségolène Royal, François Ruffin. Marine Tondelier est investie sous réserve du vote des adhérent·e·s des Écologistes (10 au 13 décembre 2026, <a href="https://www.data.gouv.fr/datasets/candidats-a-lelection-presidentielle-2027-liste-partis-et-sources">data.gouv.fr</a>).</p>
 </div></section>
 
 <style>
-#methode{background:var(--paper);border-top:1px solid var(--line)}
-#methode h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;margin-bottom:12px}
-#methode li{margin-bottom:8px}
+#methode h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:24px}
+#methode ul{padding-left:0;list-style:none;max-width:none}#methode li{border-top:1px solid var(--line);padding:14px 0 14px 34px;position:relative}#methode li::before{content:"//";position:absolute;left:0;color:var(--red);font-weight:600;letter-spacing:-.08em}
+
 </style>
-<section class="band" id="methode"><div class="wrap" style="max-width:820px">
-<h2>Comment ça marche, et ses limites</h2>
+<section class="band" id="methode"><div class="wrap" style="max-width:900px">
+<p class="lab rv">méthode</p><h2 class="rv">Comment ça marche, <em>et ses limites.</em></h2>
 <ul class="note" style="font-size:15px">
 <li>Le quiz compare vos réponses aux positions des <b>12 candidat·e·s</b> dont les positions sont suffisamment documentées et publiques sur ces 10 sujets. Les autres apparaissent dans la liste ci-dessus, sans être notés.</li>
 <li>Chaque position est codée de « contre » à « pour » d'après les programmes officiels, déclarations et fiches de suivi indépendantes (<a href="https://presidentielle-france.fr/candidats/">presidentielle-france.fr</a>, <a href="https://votons-2027.fr/candidats/lisnard/programme">votons-2027.fr</a>). Quand une position n'est pas documentée, la question est ignorée pour ce candidat, pas devinée.</li>
@@ -228,6 +262,18 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <li>Ce n'est pas une consigne de vote : 10 questions ne résument ni une personnalité, ni une équipe, ni une capacité à gouverner.</li>
 </ul>
 </div></section>
+
+<style>
+.foot{padding:clamp(56px,8vw,112px) max(4vw,16px) 28px;border-top:1px solid var(--line);overflow:hidden}
+.foot .big{font-size:clamp(56px,13vw,200px);font-weight:500;letter-spacing:-.06em;line-height:.85;margin:0}
+.foot .big em{font-style:normal;color:var(--red)}
+.fmeta{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:clamp(28px,4vw,48px);padding-top:16px;font-size:13px;color:var(--mute)}
+.fmeta a{color:var(--ink)}
+</style>
+<footer class="foot"><div class="wrap">
+<p class="big rv" aria-hidden="true">Boussole <em>2027</em></p>
+<div class="fmeta"><span>Outil indicatif et non partisan · données mises à jour le <span class="maj"></span></span><span><a href="https://github.com/myopencomm/elections2027">code source</a> · <a href="#haut">haut de page ↑</a></span></div>
+</div></footer>
 
 <script>
 {
@@ -360,58 +406,63 @@ cp:'<svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2
 const imgCache={};
 const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
 function rr(x,c,y,w,h,r){x.beginPath();x.roundRect(c,y,w,h,r)}
-function fit(x,t,max,size,weight){let s=size;do{x.font=`${weight} ${s}px Archivo, system-ui, sans-serif`;s-=2}while(x.measureText(t).width>max&&s>20);return x.font}
+function fit(x,t,max,size,weight){let s=size;do{x.font=`${weight} ${s}px 'Inter Tight', system-ui, sans-serif`;s-=2}while(x.measureText(t).width>max&&s>20);return x.font}
 function wrap(x,t,cx,y,max,lh){const w=t.split(" ");let line="",out=[];for(const m of w){const tt=line?line+" "+m:m;if(x.measureText(tt).width>max&&line){out.push(line);line=m}else line=tt}out.push(line);out.forEach((l,k)=>x.fillText(l,cx,y+k*lh));return out.length*lh}
 // d = {kind:"prog"|"val", top:[{n,p,pct}], axes:[{l,r,u}]?}
 async function drawCard(cv,fmt,d){
  const W=1080,H=fmt==="story"?1920:1350,st=fmt==="story";cv.width=W;cv.height=H;const x=cv.getContext("2d");
- try{await document.fonts.load("900 40px Archivo");await document.fonts.load("600 40px Archivo")}catch(e){}
+ try{await document.fonts.load("800 40px 'Inter Tight'");await document.fonts.load("600 40px 'Inter Tight'");await document.fonts.load("500 40px 'Inter Tight'")}catch(e){}
  // fond
- const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#000091");g.addColorStop(1,"#1b1f6b");x.fillStyle=g;x.fillRect(0,0,W,H);
- x.globalAlpha=.08;x.fillStyle="#fff";x.beginPath();x.arc(W-60,140,300,0,7);x.fill();x.beginPath();x.arc(80,H-120,240,0,7);x.fill();x.globalAlpha=1;
+ x.fillStyle="#090b1c";x.fillRect(0,0,W,H);
+ // lignes de vitesse tricolores, comme en haut du site
+ for(let k=0;k<14;k++){const y=40+k*16,gg=x.createLinearGradient(W*.15,0,W,0);gg.addColorStop(0,"rgba(225,0,15,0)");gg.addColorStop(1,"rgba(255,43,62,.75)");x.fillStyle=gg;x.fillRect(W*.15,y,W*.85,2)}
+ {const gg=x.createLinearGradient(W*.62,0,W,0);gg.addColorStop(0,"rgba(225,0,15,0)");gg.addColorStop(1,"#ff2b3e");x.fillStyle=gg;x.fillRect(W*.62,40,W*.38,14*16)}
+ for(let k=0;k<14;k++){const y=H-60-k*16,gg=x.createLinearGradient(0,0,W*.85,0);gg.addColorStop(0,"rgba(35,56,255,.8)");gg.addColorStop(1,"rgba(35,56,255,0)");x.fillStyle=gg;x.fillRect(0,y,W*.85,2)}
+ {const gg=x.createLinearGradient(0,0,W*.38,0);gg.addColorStop(0,"rgba(35,56,255,0)");gg.addColorStop(1,"#2a45ff");x.fillStyle=gg;x.fillRect(0,H-60-13*16,W*.38,14*16)}
+ 
  // drapeau + marque
  const top0=st?130:70;
- [["#3b4bff",0],["#fff",1],["#e1000f",2]].forEach(([c,k])=>{x.fillStyle=c;x.fillRect(80+k*26,top0,26,36)});
- x.fillStyle="#fff";x.textAlign="left";x.font="900 40px Archivo, system-ui";x.fillText("BOUSSOLE 2027",172,top0+32);
+ [["#2338ff",0],["#f1ece1",1],["#e1000f",2]].forEach(([c,k])=>{x.fillStyle=c;x.fillRect(80+k*26,top0,26,36)});
+ x.fillStyle="#ff4655";x.textAlign="left";x.font="600 40px 'Inter Tight', system-ui";x.fillText("Boussole 2027",172,top0+31);
  // titre
  const val=d.kind==="val",P=st?(val?{rowH:200,ph:140,nm:50,pa:34,pc:84,ah:74,al:28}:{rowH:280,ph:180,nm:60,pa:36,pc:96}):(val?{rowH:140,ph:104,nm:40,pa:28,pc:66,ah:50,al:22}:{rowH:225,ph:160,nm:48,pa:32,pc:84});
  const fy=H-(st?250:150);
- x.textAlign="center";x.fillStyle="#fff";
+ x.textAlign="center";x.fillStyle="#f1ece1";
  const ty=top0+(st?160:110),tl=st?94:70;
- x.font=`900 ${st?86:62}px Archivo, system-ui`;
+ x.font=`600 ${st?92:66}px 'Inter Tight', system-ui`;x.letterSpacing="-3px";
  const th=wrap(x,val?"Mes valeurs me rapprochent de…":"Mon programme idéal, c'est…",W/2,ty,W-140,tl);
  // carte blanche, hauteur selon le contenu, centrée dans l'espace libre
  const pad=st?50:36,axH=val?(st?70:52)+5*P.ah:0,ch=pad*2+d.top.length*P.rowH+axH;
  const ct=ty+th-tl+(st?60:40),avail=fy-(st?110:80)-ct,cy=ct+Math.max(0,(avail-ch)/2);
- x.fillStyle="#fff";rr(x,60,cy,W-120,ch,44);x.fill();
+ x.letterSpacing="0px";x.fillStyle="#f2ede2";rr(x,60,cy,W-120,ch,20);x.fill();
  // podium
  const medal=["#c9a227","#9aa3b5","#c07a3e"],ph=P.ph;
  let y=cy+pad;
- x.font=`900 ${P.pc}px Archivo, system-ui`;const pw=x.measureText("100%").width;
+ x.font=`600 ${P.pc}px 'Inter Tight', system-ui`;const pw=x.measureText("100%").width;
  for(let k=0;k<d.top.length;k++){
   const r=d.top[k],cx0=110,cyc=y+P.rowH/2;
   const im=PH[r.n]?await loadImg(`img/${slug(r.n)}.jpg`):null;
   x.save();x.beginPath();x.arc(cx0+ph/2,cyc,ph/2,0,7);x.closePath();x.clip();
-  if(im)x.drawImage(im,cx0,cyc-ph/2,ph,ph);else{x.fillStyle=`hsl(${hue(r.n)} 38% 38%)`;x.fillRect(cx0,cyc-ph/2,ph,ph);x.fillStyle="#fff";x.font=`900 ${ph*.36}px Archivo, system-ui`;x.textAlign="center";x.fillText(ini(r.n),cx0+ph/2,cyc+ph*.13)}
+  if(im)x.drawImage(im,cx0,cyc-ph/2,ph,ph);else{x.fillStyle=`hsl(${hue(r.n)} 38% 38%)`;x.fillRect(cx0,cyc-ph/2,ph,ph);x.fillStyle="#fff";x.font=`900 ${ph*.36}px 'Inter Tight', system-ui`;x.textAlign="center";x.fillText(ini(r.n),cx0+ph/2,cyc+ph*.13)}
   x.restore();
   x.lineWidth=st?8:6;x.strokeStyle=medal[k];x.beginPath();x.arc(cx0+ph/2,cyc,ph/2+2,0,7);x.stroke();
-  const mr=ph*.16;x.fillStyle=medal[k];x.beginPath();x.arc(cx0+ph*.86,cyc-ph*.36,mr,0,7);x.fill();x.fillStyle="#fff";x.font=`900 ${mr*1.15}px Archivo, system-ui`;x.textAlign="center";x.fillText(k+1,cx0+ph*.86,cyc-ph*.36+mr*.4);
-  const tx=cx0+ph+30,tw=W-100-pw-24-tx;x.textAlign="left";x.fillStyle="#14162a";
-  x.font=`800 ${P.nm}px Archivo, system-ui`;
+  const mr=ph*.16;x.fillStyle=medal[k];x.beginPath();x.arc(cx0+ph*.86,cyc-ph*.36,mr,0,7);x.fill();x.fillStyle="#fff";x.font=`900 ${mr*1.15}px 'Inter Tight', system-ui`;x.textAlign="center";x.fillText(k+1,cx0+ph*.86,cyc-ph*.36+mr*.4);
+  const tx=cx0+ph+30,tw=W-100-pw-24-tx;x.textAlign="left";x.fillStyle="#0b0e26";
+  x.font=`800 ${P.nm}px 'Inter Tight', system-ui`;
   if(x.measureText(r.n).width<=tw)x.fillText(r.n,tx,cyc-P.nm*.25);
-  else{x.font=fit(x,r.n,tw,P.nm,800);const fs=+x.font.match(/(\d+)px/)[1];if(fs>=P.nm*.8)x.fillText(r.n,tx,cyc-P.nm*.25);else{const w=r.n.split(" "),l2=w.pop(),l1=w.join(" "),z=Math.round(P.nm*.82);x.font=`800 ${z}px Archivo, system-ui`;x.font=fit(x,l1.length>l2.length?l1:l2,tw,z,800);x.fillText(l1,tx,cyc-P.nm*.25-z*.95);x.fillText(l2,tx,cyc-P.nm*.25)}}
+  else{x.font=fit(x,r.n,tw,P.nm,800);const fs=+x.font.match(/(\d+)px/)[1];if(fs>=P.nm*.8)x.fillText(r.n,tx,cyc-P.nm*.25);else{const w=r.n.split(" "),l2=w.pop(),l1=w.join(" "),z=Math.round(P.nm*.82);x.font=`800 ${z}px 'Inter Tight', system-ui`;x.font=fit(x,l1.length>l2.length?l1:l2,tw,z,800);x.fillText(l1,tx,cyc-P.nm*.25-z*.95);x.fillText(l2,tx,cyc-P.nm*.25)}}
   x.fillStyle="#5b5f78";x.font=fit(x,r.p,tw,P.pa,500);x.fillText(r.p,tx,cyc+P.pa*.95);
-  const by=cyc+P.pa*1.5;x.fillStyle="#e3e3fd";rr(x,tx,by,tw,14,7);x.fill();x.fillStyle="#000091";rr(x,tx,by,Math.max(14,tw*r.pct/100),14,7);x.fill();
-  x.textAlign="right";x.fillStyle="#000091";x.font=`900 ${P.pc}px Archivo, system-ui`;x.fillText(r.pct+"%",W-100,cyc+P.pc*.35);
+  const by=cyc+P.pa*1.5;x.fillStyle="#dcd6c8";rr(x,tx,by,tw,14,7);x.fill();x.fillStyle="#000091";rr(x,tx,by,Math.max(14,tw*r.pct/100),14,7);x.fill();
+  x.textAlign="right";x.fillStyle="#000091";x.font=`600 ${P.pc}px 'Inter Tight', system-ui`;x.fillText(r.pct+"%",W-100,cyc+P.pc*.35);
   y+=P.rowH;
  }
  // axes (quiz valeurs)
  if(val&&d.axes){
   const ax0=110,aw=W-220;
   x.strokeStyle="#d9dae4";x.lineWidth=2;x.beginPath();x.moveTo(ax0,y+4);x.lineTo(ax0+aw,y+4);x.stroke();
-  x.textAlign="left";x.fillStyle="#14162a";x.font=`800 ${st?40:30}px Archivo, system-ui`;x.fillText("Mon profil",ax0,y+(st?56:40));y+=st?70:52;
+  x.textAlign="left";x.fillStyle="#0b0e26";x.font=`800 ${st?40:30}px 'Inter Tight', system-ui`;x.fillText("Mon profil",ax0,y+(st?56:40));y+=st?70:52;
   d.axes.forEach(a=>{
-   x.fillStyle="#5b5f78";x.font=`600 ${P.al}px Archivo, system-ui`;x.textAlign="left";x.fillText(a.l,ax0,y+P.al+6);x.textAlign="right";x.fillText(a.r,ax0+aw,y+P.al+6);
+   x.fillStyle="#5b5f78";x.font=`600 ${P.al}px 'Inter Tight', system-ui`;x.textAlign="left";x.fillText(a.l,ax0,y+P.al+6);x.textAlign="right";x.fillText(a.r,ax0+aw,y+P.al+6);
    const ly=y+P.al+(st?30:22);x.fillStyle="#d9dae4";rr(x,ax0,ly-5,aw,10,5);x.fill();
    if(a.u!=null){const px=ax0+aw*(a.u+2)/4;x.fillStyle="#e1000f";x.beginPath();x.arc(px,ly,st?17:13,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=5;x.stroke()}
    y+=P.ah;
@@ -419,10 +470,10 @@ async function drawCard(cv,fmt,d){
  }
  // pied
  x.textAlign="center";x.fillStyle="#fff";
- x.font=`900 ${st?56:44}px Archivo, system-ui`;x.fillText("Et vous ? Faites le test 👇",W/2,fy);
- x.fillStyle="#fff";rr(x,W/2-360,fy+(st?40:28),720,st?96:76,48);x.fill();
- x.fillStyle="#000091";x.font=`800 ${st?40:34}px Archivo, system-ui`;x.fillText(SITE.replace("https://",""),W/2,fy+(st?102:78));
- x.fillStyle="rgba(255,255,255,.7)";x.font=`500 ${st?26:22}px Archivo, system-ui`;x.fillText("Quiz indicatif et non partisan · présidentielle 2027",W/2,H-(st?60:24));
+ x.fillStyle="#f1ece1";x.font=`600 ${st?58:46}px 'Inter Tight', system-ui`;x.fillText("Et vous ? Faites le test 👇",W/2,fy);
+ x.fillStyle="#e1000f";rr(x,W/2-360,fy+(st?40:28),720,st?96:76,14);x.fill();
+ x.fillStyle="#fff";x.font=`600 ${st?40:34}px 'Inter Tight', system-ui`;x.fillText(SITE.replace("https://",""),W/2,fy+(st?102:78));
+ x.fillStyle="rgba(241,236,225,.7)";x.font=`500 ${st?26:22}px 'Inter Tight', system-ui`;x.fillText("Quiz indicatif et non partisan · présidentielle 2027",W/2,H-(st?60:24));
 }
 const toBlob=cv=>new Promise(r=>cv.toBlob(r,"image/png"));
 function shareBlock(id,d,text){
@@ -457,15 +508,24 @@ let A=Array(10).fill(undefined),W=Array(10).fill(1),i=0;
 try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){A=s.A;W=s.W;}}catch(e){}
 const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A,W}))}catch(e){}};
 
-const envs=document.getElementById("envs"),cnt=document.getElementById("cnt");
-envs.innerHTML=Q.map((_,k)=>{const x=95+(k%5)*44,y=300-Math.floor(k/5)*34,r=(k*37%21)-10;return `<g class="env" id="e${k}" style="opacity:0;transform:translateY(-200px)"><g transform="translate(${x} ${y}) rotate(${r})"><rect x="-26" y="-16" width="52" height="34" rx="3" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/><path d="M-26 -16 L0 4 L26 -16" fill="none" stroke="var(--blue)" stroke-width="2"/></g></g>`}).join("");
-function urne(){let n=0;A.forEach((a,k)=>{const e=document.getElementById("e"+k);const on=a!==undefined;if(on)n++;e.style.opacity=on?1:0;e.style.transform=on?"translateY(0)":"translateY(-200px)"});cnt.textContent=n+" / 10"}
+const cnt=document.getElementById("cnt"),speed=document.getElementById("speed");
+// Haut de page : bloc rouge (en haut à droite) et bloc bleu (en bas à gauche) traversés de lignes ; 10 lignes crème = 10 réponses
+speed.innerHTML=`<defs>
+<linearGradient id="gr"><stop offset="0" stop-color="#e1000f" stop-opacity="0"/><stop offset=".7" stop-color="#e1000f" stop-opacity=".55"/><stop offset="1" stop-color="#ff2b3e"/></linearGradient>
+<linearGradient id="grb"><stop offset="0" stop-color="#e1000f" stop-opacity="0"/><stop offset="1" stop-color="#ff2b3e"/></linearGradient>
+<linearGradient id="gb"><stop offset="0" stop-color="#2338ff"/><stop offset=".3" stop-color="#2338ff" stop-opacity=".55"/><stop offset="1" stop-color="#2338ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gbb"><stop offset="0" stop-color="#2338ff" stop-opacity="0"/><stop offset="1" stop-color="#2a45ff"/></linearGradient>
+<linearGradient id="gw"><stop offset="0" stop-color="#f1ece1" stop-opacity="0"/><stop offset=".5" stop-color="#f1ece1"/><stop offset="1" stop-color="#f1ece1" stop-opacity="0"/></linearGradient></defs>
+<g id="gR">${Array.from({length:17},(_,k)=>`<rect class="ln lr" x="200" y="${40+k*13}" width="830" height="1.6" fill="url(#gr)" style="animation-delay:${k*40}ms"/>`).join("")}<rect class="blk" x="700" y="40" width="330" height="210" fill="url(#grb)"/></g>
+<g id="gB">${Array.from({length:17},(_,k)=>`<rect class="ln lb" x="170" y="${262+k*13}" width="820" height="1.6" fill="url(#gb)" style="animation-delay:${300+k*40}ms"/>`).join("")}<rect class="blk" x="170" y="262" width="320" height="210" fill="url(#gbb)"/></g>
+<g id="gW">${Q.map((_,k)=>`<rect class="ln lw pg" id="e${k}" x="330" y="${206+k*9}" width="540" height="2" fill="url(#gw)" style="animation-delay:${700+k*50}ms"/>`).join("")}</g>`;
+function urne(){let n=0;A.forEach((a,k)=>{const on=a!==undefined;if(on)n++;document.getElementById("e"+k).classList.toggle("on",on)});cnt.textContent=n+" / 10"}
 
 const qbox=document.getElementById("qbox");
 function renderQ(){
  const q=Q[i];
  qbox.innerHTML=`<div class="prog"><i style="width:${(i/10)*100}%"></i></div>
- <div class="qmeta"><span>Question ${i+1} sur 10</span><span>${esc(q.th)}</span></div>
+ <div class="qmeta"><span><b>${String(i+1).padStart(2,"0")}</b>/10 <span class="sr">question</span></span><span>${esc(q.th)}</span></div>
  <h2 class="qt">${esc(q.t)}</h2><p class="qctx">${esc(q.c)}</p>
  <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,k)=>`<button class="opt${A[i]===k-2?" on":""}" role="radio" aria-checked="${A[i]===k-2}" data-v="${k-2}"><span class="dot" style="color:${k<2?"var(--red)":k>2?"var(--blue)":"var(--mute)"};${A[i]===k-2?"background:currentColor":""}"></span>${l}</button>`).join("")}</div>
  <div class="qfoot"><button class="star${W[i]>1?" on":""}" id="st" aria-pressed="${W[i]>1}">${W[i]>1?"★ Ça compte beaucoup":"☆ Ça compte beaucoup pour moi"}</button><span class="sp"></span>
@@ -479,7 +539,7 @@ function next(){setTimeout(()=>{if(i<9){i++;renderQ()}else results()},220)}
 
 function score(c){let s=0,w=0,n=0;Q.forEach((_,k)=>{const a=A[k],p=c.v[k];if(a==null||p==null)return;const wt=W[k];s+=wt*(1-Math.abs(a-p)/4);w+=wt;n++});return{pct:Math.round(100*(s+0.5)/(w+1)),n}}
 
-function results(){
+function results(scroll=true){
  const answered=A.filter(a=>a!=null).length;
  qbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">C'est dans l'urne ✓</h2><p class="qctx">${answered} réponse${answered>1?"s":""} sur 10.</p><div class="qfoot"><button class="btn" id="see">Voir mes résultats</button><button class="link" id="re">Recommencer</button></div>`;
  document.getElementById("re").onclick=reset;document.getElementById("see").onclick=()=>document.getElementById("res").scrollIntoView({behavior:"smooth"});
@@ -509,13 +569,13 @@ function results(){
  document.getElementById("res").style.display="block";
  document.getElementById("re3").onclick=reset;
  
- setTimeout(()=>document.getElementById("res").scrollIntoView({behavior:"smooth"}),250);
+ if(scroll)setTimeout(()=>document.getElementById("res").scrollIntoView({behavior:"smooth"}),250);
 }
 function reset(){A=Array(10).fill(undefined);W=Array(10).fill(1);i=0;save();urne();document.getElementById("res").style.display="none";renderQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
 
 document.getElementById("go").onclick=()=>document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
 const fi=A.findIndex(a=>a===undefined);i=fi<0?9:fi;urne();
-if(fi<0)results();else renderQ();
+if(fi<0)results(false);else renderQ();
 
 /* ===== Quiz 2 : valeurs ===== */
 // Axes : + = côté droit de la barre. Le profil des candidats est déduit de leurs positions v[] (indices des questions Q).
@@ -551,7 +611,7 @@ const vbox=document.getElementById("vbox");
 function vRender(){
  const q=VQ[vi],ax=AX.find(x=>x.k===q.a);
  vbox.innerHTML=`<div class="prog"><i style="width:${(vi/NV)*100}%"></i></div>
- <div class="qmeta"><span>Valeur ${vi+1} sur ${NV}</span><span>${esc(ax.t)}</span></div>
+ <div class="qmeta"><span><b>${String(vi+1).padStart(2,"0")}</b>/${NV} <span class="sr">affirmation</span></span><span>${esc(ax.t)}</span></div>
  <h2 class="qt">${esc(q.t)}</h2>
  <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,k)=>`<button class="opt${VA[vi]===k-2?" on":""}" role="radio" aria-checked="${VA[vi]===k-2}" data-v="${k-2}"><span class="dot" style="color:${k<2?"var(--red)":k>2?"var(--blue)":"var(--mute)"};${VA[vi]===k-2?"background:currentColor":""}"></span>${l}</button>`).join("")}</div>
  <div class="qfoot"><span class="sp"></span>${vi>0?'<button class="link" id="vpv">← Précédente</button>':""}<button class="link" id="vsk">Passer</button></div>`;
@@ -620,6 +680,19 @@ addEventListener("hashchange",()=>{const e=document.getElementById(location.hash
 const grid=document.getElementById("grid");
 function drawGrid(f=""){const t=slug(f);grid.innerHTML=ALL.filter(x=>!t||slug(x[0]+" "+x[1]).includes(t)).map(([n,p,u])=>{const inQ=C.some(c=>c.n===n);return `<div class="card">${av(n)}<div><h3>${esc(n)}</h3><p>${esc(p)}${inQ?" · dans le quiz":""}</p><a href="${u||PF+slug(n)+"/"}">${u?"Site et programme officiels":"Fiche et programme"} →</a></div></div>`}).join("")||'<p class="note">Aucun résultat.</p>'}
 drawGrid();document.getElementById("q").oninput=e=>drawGrid(e.target.value);
+}
+
+/* ===== Mouvement : apparitions au défilement, en-tête, menu mobile, parallaxe du haut de page ===== */
+{
+ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"}):null;
+ document.querySelectorAll(".rv").forEach((el,k)=>{if(io)io.observe(el);else el.classList.add("in")});
+ const top=document.getElementById("top"),menu=document.getElementById("menu"),nav=document.getElementById("nav");
+ menu.onclick=()=>{const o=top.classList.toggle("open");menu.setAttribute("aria-expanded",o);menu.textContent=o?"fermer":"menu"};
+ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{top.classList.remove("open");menu.setAttribute("aria-expanded",false);menu.textContent="menu"}));
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches,gR=document.getElementById("gR"),gB=document.getElementById("gB");
+ let tick=false;
+ const onScroll=()=>{tick=false;const y=scrollY;top.classList.toggle("sc",y>8);if(!still&&y<innerHeight*1.2){gR.setAttribute("transform",`translate(${y*.18} ${-y*.12})`);gB.setAttribute("transform",`translate(${-y*.18} ${y*.08})`)}};
+ addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 }
 </script>
 </body>

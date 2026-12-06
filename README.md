@@ -2,6 +2,8 @@
 
 Deux quiz qui rapprochent les réponses de l'utilisateur des candidat·e·s à la présidentielle 2027 : un quiz programmes (10 mesures) et un quiz valeurs (13 affirmations générales, 5 axes). Une seule page HTML autonome, sans build, plus les photos dans `img/`.
 
+Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte crème, cartes papier crème (schéma clair appliqué via `color-scheme:light` sur `.quiz`, `.ballot`, `.share`, `.cmpwrap`), bleu France et rouge en accent, police Inter Tight serrée, étiquettes `//`, filets fins, apparitions au défilement (`.rv`). En haut de page, des lignes de vitesse bleues et rouges ; les 10 lignes crème du milieu s'allument à chaque réponse du quiz 1.
+
 ## Structure (index.html)
 
 - `Q` : les 10 affirmations (texte, thème, contexte).
