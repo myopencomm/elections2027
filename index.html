@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boussole 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+/* VOICE: civique, clair, ludique sans être partisan
+   IDEA: un isoloir, on glisse ses réponses dans l'urne, on ressort avec des bulletins
+   PICTURE: une urne transparente qui se remplit d'enveloppes à chaque réponse
+   COLOUR+TYPE: papier blanc, encre bleu République, rouge en accent rare ; Archivo large
+   LAYOUT: quiz en une colonne calme, résultats en bulletins empilés, galerie en grille */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f2,#10121c);--paper:light-dark(#fff,#1a1d2b);--ink:light-dark(#14162a,#eef0fa);--mute:light-dark(#5b5f78,#a3a8c3);--blue:light-dark(#000091,#8a8cff);--blue2:light-dark(#e3e3fd,#262a5a);--red:light-dark(#e1000f,#ff6b72);--line:light-dark(#d9dae4,#30344a);--ok:light-dark(#0d7a4f,#5fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--blue)}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:light-dark(#fff,#10121c);font-weight:700}
+.btn.ghost{background:transparent;color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:12px max(5vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top b{font-stretch:125%;font-weight:900;letter-spacing:.01em}.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:14px}
+.top nav a:hover{background:rgba(255,255,255,.12)}
+.flag{display:inline-flex;height:14px;width:21px;border-radius:2px;overflow:hidden}.flag i{flex:1}
+</style>
+<header class="top"><span class="flag" aria-hidden="true"><i style="background:#000091;outline:1px solid #fff"></i><i style="background:#fff"></i><i style="background:#e1000f"></i></span><b>Boussole 2027</b>
+<nav><a href="#quiz">Quiz programmes</a><a href="#valeurs">Quiz valeurs</a><a href="#candidats">Tous les candidat·e·s</a><a href="#methode">Méthode</a></nav></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:900}
+.hero p{font-size:17px;max-width:56ch;color:var(--mute)}
+.urne{width:100%;max-width:420px;justify-self:center;aspect-ratio:1/1}
+.env{transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.urne{max-width:260px;order:-1}}
+</style>
+<section class="band" id="haut"><div class="wrap hero">
+<div>
+<h1>Quel programme 2027 vous ressemble&nbsp;?</h1>
+<p>10 affirmations sur les grands sujets de la présidentielle. Dites si vous êtes d'accord, marquez ce qui compte le plus pour vous, et découvrez les programmes les plus proches de vos valeurs, avec les sources pour vérifier.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="go">Quiz programmes (3 min)</button><a class="btn ghost" href="#valeurs" style="text-decoration:none;display:inline-flex;align-items:center">Quiz valeurs (3 min)</a></div>
+<p style="font-size:14px;margin-top:12px">Deux quiz : le premier porte sur les mesures, le second sur vos valeurs (égalité, autorité, identité, écologie, démocratie).</p>
+<p style="font-size:13px;margin-top:14px">Outil indicatif et non partisan. Aucune donnée n'est envoyée : tout reste dans votre navigateur.</p>
+</div>
+<svg class="urne" viewBox="0 0 400 400" role="img" aria-label="Urne transparente qui se remplit au fil des réponses">
+<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".10"/><stop offset=".5" stop-color="var(--blue)" stop-opacity=".03"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".14"/></linearGradient></defs>
+<ellipse cx="200" cy="362" rx="150" ry="16" fill="var(--ink)" opacity=".08"/>
+<g id="envs"></g>
+<rect x="70" y="120" width="260" height="235" rx="10" fill="url(#gl)" stroke="var(--blue)" stroke-width="4"/>
+<rect x="78" y="130" width="14" height="210" rx="7" fill="#fff" opacity=".35"/>
+<rect x="60" y="96" width="280" height="30" rx="6" fill="var(--blue)"/>
+<rect x="150" y="106" width="100" height="9" rx="4" fill="var(--bg)"/>
+<text x="200" y="250" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="22" fill="var(--blue)" opacity=".85" style="font-stretch:120%">URNE</text>
+<text id="cnt" x="200" y="278" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="15" fill="var(--mute)">0 / 10</text>
+</svg>
+</div></section>
+
+<style>
+.quiz{max-width:720px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3.5vw,36px);box-shadow:0 18px 40px -28px rgba(0,0,70,.45)}
+.prog{height:8px;background:var(--blue2);border-radius:9px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--blue);transition:width .35s}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px;gap:10px;flex-wrap:wrap}
+.qt{font-size:clamp(22px,3.2vw,30px);font-weight:800;margin:6px 0 8px}
+.qctx{color:var(--mute);margin:0 0 18px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:left;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:12px}
+.opt:hover{border-color:var(--blue)}.opt.on{border-color:var(--blue);background:var(--blue2)}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid currentColor}
+.qfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.star{min-height:44px;border-radius:999px;border:2px dashed var(--line);background:transparent;color:var(--ink);padding:8px 14px}
+.star.on{border-style:solid;border-color:var(--red);color:var(--red);font-weight:700}
+.sp{flex:1}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 6px}
+</style>
+<section class="band" id="quiz" style="background:var(--blue2)">
+<div class="quiz" id="qbox" aria-live="polite"></div>
+</section>
+
+<style>
+#res{display:none}
+.res-h{font-size:clamp(28px,4.4vw,46px);font-weight:900;margin-bottom:8px}
+.ballots{display:grid;gap:18px;margin-top:22px}
+.ballot{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,28px);position:relative;box-shadow:0 2px 0 var(--line),0 20px 36px -30px rgba(0,0,60,.6)}
+.ballot.top{border-top:8px solid var(--blue)}
+.bh{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;flex:none;font-stretch:115%}
+.pct{margin-left:auto;font-size:clamp(34px,6vw,52px);font-weight:900;color:var(--blue);font-stretch:112%;white-space:nowrap}
+.bn{font-size:clamp(20px,3vw,26px);font-weight:800}.bp{color:var(--mute);font-size:15px}
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--red);background:var(--bg);border-radius:0 10px 10px 0;font-size:17px}
+blockquote small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links a{font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp td,.cmp th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.rank{display:grid;gap:6px;margin-top:22px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:15px}
+.bar{height:14px;background:var(--blue2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.row b{text-align:right}
+img.av{object-fit:cover;background:var(--line);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.who{display:flex;align-items:center;gap:8px}.who img,.who .av{width:28px;height:28px;font-size:11px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,120px) minmax(0,1fr) 46px;font-size:13px}.av{width:52px;height:52px;font-size:18px}}
+</style>
+<section class="band" id="res"><div class="wrap" id="resbox"></div></section>
+
+<style>
+#valeurs .vh{font-size:clamp(28px,4vw,42px);font-weight:900;margin-bottom:8px;text-align:center}
+#valeurs .vi{max-width:62ch;margin:0 auto 22px;text-align:center;color:var(--mute)}
+.axes{display:grid;gap:18px;margin-top:22px}
+.axis{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.axis h4{margin:0 0 4px;font-size:16px;font-stretch:108%}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.track{position:relative;height:44px;margin:6px 14px}
+.track::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mute),var(--line) 50%,var(--mute))}
+.mk{position:absolute;top:4px;transform:translateX(-50%);display:grid;place-items:center}
+.mk.you{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:11px;font-weight:800;z-index:2;border:3px solid var(--paper)}
+.mk img,.mk .av{width:34px;height:34px;font-size:11px}
+.mk .av{border:2px solid var(--paper)}
+.axis p{margin:6px 0 0;font-size:14px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px}.leg span{display:flex;align-items:center;gap:6px}.leg .av,.leg img{width:28px;height:28px;font-size:11px}
+</style>
+<section class="band" id="valeurs" style="background:var(--blue2)">
+<div class="wrap"><h2 class="vh">Quiz 2 : vos valeurs</h2>
+<p class="vi">13 affirmations générales, sans mesure précise. On en tire votre profil sur 5 grands axes (égalité, autorité, identité, écologie, démocratie), puis on le compare à celui des candidat·e·s, déduit de leurs positions de programme.</p></div>
+<div class="quiz" id="vbox" aria-live="polite"></div>
+</section>
+<section class="band" id="vres" style="display:none"><div class="wrap" id="vresbox"></div></section>
+
+<style>
+.gh{display:flex;gap:14px;align-items:end;flex-wrap:wrap;justify-content:space-between}
+.gh h2{font-size:clamp(28px,4vw,42px);font-weight:900}
+.search{min-height:44px;font-size:16px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);width:min(320px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+.card .av{width:52px;height:52px;font-size:18px}
+.card h3{font-size:16px;font-weight:800;font-stretch:105%}.card p{margin:2px 0 4px;font-size:13px;color:var(--mute)}
+.card a{font-size:14px;font-weight:600}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+</style>
+<section class="band" id="candidats"><div class="wrap">
+<div class="gh"><div><h2>Les 38 candidat·e·s déclaré·e·s</h2><p class="note">Liste au 6 décembre 2026, par ordre alphabétique. Elle évoluera jusqu'au dépôt des 500 parrainages. Photos reprises des sites officiels de campagne (ou du site du parti) quand elles y sont publiées ; sinon, initiales. Chaque lien mène au site officiel ou, à défaut, à une fiche indépendante.</p></div>
+<input class="search" id="q" type="search" placeholder="Chercher un nom ou un parti" aria-label="Chercher un candidat"></div>
+<div class="grid" id="grid"></div>
+<p class="note" style="margin-top:18px">Pressenti mais non déclaré : François Hollande (PS). Se sont retiré·e·s : Clémentine Autain, Karim Bouamrane, Jérôme Guedj, Ségolène Royal, François Ruffin. Marine Tondelier est investie sous réserve du vote des adhérent·e·s des Écologistes (10 au 13 décembre 2026, <a href="https://www.data.gouv.fr/datasets/candidats-a-lelection-presidentielle-2027-liste-partis-et-sources">data.gouv.fr</a>).</p>
+</div></section>
+
+<style>
+#methode{background:var(--paper);border-top:1px solid var(--line)}
+#methode h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;margin-bottom:12px}
+#methode li{margin-bottom:8px}
+</style>
+<section class="band" id="methode"><div class="wrap" style="max-width:820px">
+<h2>Comment ça marche, et ses limites</h2>
+<ul class="note" style="font-size:15px">
+<li>Le quiz compare vos réponses aux positions des <b>12 candidat·e·s</b> dont les positions sont suffisamment documentées et publiques sur ces 10 sujets. Les autres apparaissent dans la liste ci-dessus, sans être notés.</li>
+<li>Chaque position est codée de « contre » à « pour » d'après les programmes officiels, déclarations et fiches de suivi indépendantes (<a href="https://presidentielle-france.fr/candidats/">presidentielle-france.fr</a>, <a href="https://votons-2027.fr/candidats/lisnard/programme">votons-2027.fr</a>). Quand une position n'est pas documentée, la question est ignorée pour ce candidat, pas devinée.</li>
+<li>Plusieurs programmes 2027 ne sont pas encore publiés : certaines positions reprennent les programmes 2022 ou 2024 du candidat ou de son parti. Vérifiez toujours via les liens.</li>
+<li>Le score est un taux d'accord (100 % = mêmes réponses partout). Un sujet marqué « compte beaucoup » pèse double. Un candidat avec peu de sujets documentés est ramené vers 50 % pour éviter les scores trompeurs.</li>
+<li><b>Quiz valeurs</b> : vos 13 réponses donnent une position sur 5 axes. Le profil de chaque candidat sur ces axes est calculé à partir de ses positions de programme (économie : retraites, ISF, temps de travail ; ordre : peines ; nation : immigration et Europe ; planète : contraintes écologiques ; démocratie : RIC). Aucune valeur n'est attribuée à un candidat sans position documentée.</li>
+<li>Ce n'est pas une consigne de vote : 10 questions ne résument ni une personnalité, ni une équipe, ni une capacité à gouverner.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const Q=[
+{t:"Il faut revenir sur le report de l'âge légal de la retraite à 64 ans.",th:"Retraites",c:"Abroger la réforme de 2023, voire permettre un départ plus tôt."},
+{t:"Il faut rétablir un impôt sur la fortune (type ISF).",th:"Impôts",c:"Taxer davantage les très hauts patrimoines."},
+{t:"Il faut réduire fortement l'immigration, y compris légale.",th:"Immigration",c:"Quotas, durcissement des titres de séjour, droit du sol…"},
+{t:"La France doit construire de nouveaux réacteurs nucléaires.",th:"Énergie",c:"Relancer le nucléaire plutôt que d'en sortir."},
+{t:"Il faut durcir les peines : peines planchers, plus de places de prison.",th:"Sécurité",c:"Une réponse pénale plus sévère, notamment pour les récidivistes."},
+{t:"Il faut renforcer l'Europe, notamment avec une défense européenne commune.",th:"Europe",c:"Plus d'intégration européenne plutôt que plus de souveraineté nationale."},
+{t:"La France doit poursuivre son soutien militaire à l'Ukraine.",th:"International",c:"Livraisons d'armes et aide militaire."},
+{t:"Il faut réduire le temps de travail (vers 32 heures ou 4 jours sans perte de salaire).",th:"Travail",c:"Travailler moins pour le même salaire."},
+{t:"Il faut instaurer le référendum d'initiative citoyenne (RIC).",th:"Institutions",c:"Permettre aux citoyens de déclencher un référendum."},
+{t:"L'écologie doit primer, quitte à ajouter des contraintes (pesticides, aérien, voitures thermiques en 2035).",th:"Écologie",c:"Plus de règles environnementales, même si elles pèsent sur l'économie."}
+];
+const PF="https://presidentielle-france.fr/candidats/";
+// positions: -2 contre … +2 pour, null = non documenté
+const C=[
+{n:"Nathalie Arthaud",p:"Lutte ouvrière",s:"http://www.nathalie-arthaud.info/",g:"https://www.lutte-ouvriere.org/",gl:"Programme (lutte-ouvriere.org)",f:PF+"nathalie-arthaud/",q:"le SMIC à 2 000 euros nets par mois",qs:"franceinfo, 22 mai 2026",qk:1,v:[2,2,-2,null,null,null,null,2,null,null]},
+{n:"Gabriel Attal",p:"Renaissance",s:"https://attalpresident.fr/",g:"https://attalpresident.fr/programme",gl:"Programme 2027",f:PF+"gabriel-attal/",q:"Le soutien à l'Ukraine, ce n'est pas une opération humanitaire pour se faire plaisir, c'est notre défense à nous",qs:"franceinfo, 15 octobre 2026",qk:1,v:[-2,-2,0,2,2,2,2,-1,-2,1]},
+{n:"Nicolas Dupont-Aignan",p:"Debout la France",s:"https://www.dupontaignan.fr/",g:"https://www.debout-la-france.fr/wp-content/uploads/2022/07/100-Decisions-pour-la-France_VFIN.pdf",gl:"Programme 2022 (PDF)",f:PF+"nicolas-dupont-aignan/",q:"Baisser la TVA sur l'énergie (électricité, gaz, carburants)",qs:"programme « 100 décisions pour la France » (2022)",qk:0,v:[null,null,2,2,2,null,null,null,2,-1]},
+{n:"Raphaël Glucksmann",p:"Place publique",s:"https://glucks2027.fr/",g:"https://place-publique.eu/",gl:"L'Acte I (place-publique.eu)",f:PF+"raphael-glucksmann/",q:"Instaurer un impôt minimum sur les très hauts patrimoines",qs:"programme européen 2024, repris par sa fiche",qk:0,v:[null,2,-1,null,null,2,2,1,null,2]},
+{n:"Marine Le Pen",p:"Rassemblement national",s:"https://mlafrance.fr/",g:"https://rassemblementnational.fr/",gl:"Programmes RN (2022, 2024)",f:PF+"marine-le-pen/",q:"Baisser la TVA sur l'énergie (électricité, gaz, carburants)",qs:"mlafrance.fr, programme",qk:0,v:[2,null,2,2,2,-2,null,-2,2,-2],x:"Condamnée en appel le 7 juillet 2026 ; pourvoi en cassation en cours, elle reste éligible à ce jour."},
+{n:"David Lisnard",p:"Nouvelle Énergie",s:"https://www.lisnard2027.fr/",g:"https://www.unenouvelleenergie.fr/notre-programme/",gl:"Programme Nouvelle Énergie",f:"https://votons-2027.fr/candidats/lisnard/programme",q:"un socle de pension minimale par répartition pour tous les retraités",qs:"programme Nouvelle Énergie",qk:0,v:[-2,null,2,1,2,-1,null,-1,null,-1]},
+{n:"Jean-Luc Mélenchon",p:"La France insoumise",s:"https://melenchon.fr/",g:"https://avenirencommun.fr/",gl:"L'Avenir en commun 2027",f:PF+"jean-luc-melenchon/",q:"Si les gens votent pour moi et que je suis président de la République on sortira du nucléaire",qs:"21 News, 28 mai 2026",qu:"https://www.21news.be/melenchon-si-je-suis-elu-president-on-sortira-du-nucleaire/",qk:1,v:[2,2,-2,-2,-2,-2,-1,2,2,2]},
+{n:"Édouard Philippe",p:"Horizons",s:"https://www.edouardphilippe.fr/",g:"https://www.edouardphilippe.fr/programme",gl:"Programme 2027",f:PF+"edouard-philippe/",q:"Il faut admettre que l'immigration est trop importante",qs:"franceinfo, 8 octobre 2026",qk:1,v:[-2,-2,2,2,2,2,2,-2,-2,-2]},
+{n:"Bruno Retailleau",p:"Les Républicains",s:"https://avecretailleau.fr/",g:"https://avecretailleau.fr/projet",gl:"Le projet 2027",f:PF+"bruno-retailleau/",q:"Réduire fortement l'immigration, y compris légale",qs:"position affichée, fiche candidat",qk:0,v:[-2,-2,2,2,2,-1,null,-2,-2,-2]},
+{n:"Fabien Roussel",p:"Parti communiste français",s:"https://rousselfabien.com/",g:"https://fabienroussel2022.fr/",gl:"Programme 2022 (2027 à venir)",f:PF+"fabien-roussel/",q:"Augmenter fortement le SMIC et les bas salaires",qs:"programme « La France des jours heureux » (2022)",qk:0,v:[2,2,-1,2,-1,-2,null,2,2,1]},
+{n:"Marine Tondelier",p:"Les Écologistes",s:"https://lesecologistes.fr/",g:"https://lesecologistes.fr/",gl:"Projet 2027 (557 mesures)",f:PF+"marine-tondelier/",q:"Légaliser l'aide à mourir pour les malades incurables qui la demandent",qs:"position affichée, fiche candidate",qk:0,v:[2,2,-2,-2,-2,2,2,2,2,2]},
+{n:"Éric Zemmour",p:"Reconquête",s:"https://www.ericzemmour.fr/",g:"https://www.ericzemmour.fr/",gl:"Programme (2022, 2027 à venir)",f:PF+"eric-zemmour/",q:"Réduire fortement l'immigration, y compris légale",qs:"programme 2022",qk:0,v:[-2,-2,2,2,2,-1,-2,-2,2,-2]}
+];
+const ALL=[["Nathalie Arthaud","Lutte ouvrière","http://www.nathalie-arthaud.info/"],["François Asselineau","Union populaire républicaine"],["Gabriel Attal","Renaissance","https://attalpresident.fr/"],["Delphine Batho","Génération écologie"],["Olivier Becht","Sans étiquette"],["Xavier Bertrand","Nous France","https://nousfrance.fr/"],["Augustin Billetdoux","Sans étiquette"],["Juan Branco","Les Ruches"],["Bernard Cazeneuve","Sans étiquette (La Convention)","https://bc2027.fr/"],["Joël Chevé","La France adulte"],["Christian Collovati","Sans étiquette"],["Dominique de Villepin","La France humaniste"],["Nicolas Dupont-Aignan","Debout la France","https://www.dupontaignan.fr/"],["Sylvain Pierre Durif","Sans étiquette"],["Clara Egger","Solution démocratique"],["Raphaël Glucksmann","Place publique","https://glucks2027.fr/"],["Anasse Kazib","Révolution permanente"],["Selma Labib","NPA-Révolutionnaires"],["Francis Lalanne","Sans étiquette"],["Jean Lassalle","Résistons"],["Marine Le Pen","Rassemblement national","https://mlafrance.fr/"],["Jean-François Legendre","À nous maintenant"],["David Lisnard","Nouvelle Énergie","https://www.lisnard2027.fr/"],["Mira Markovic","Parti animaliste"],["Benoît Mathieu","Sans étiquette"],["Jean-Luc Mélenchon","La France insoumise","https://melenchon.fr/"],["Antoine Mikolajczak","Équinoxe"],["Manolo Mlekuz","Trajectoire"],["Édouard Philippe","Horizons","https://www.edouardphilippe.fr/"],["Florian Philippot","Les Patriotes"],["Gilles Platret","Sans étiquette"],["Natacha Polony","Sans étiquette"],["Bruno Retailleau","Les Républicains","https://avecretailleau.fr/"],["Teddy Riner","Sans étiquette"],["Erwan Rohou","Mouvement écologiste indépendant"],["Fabien Roussel","Parti communiste français","https://rousselfabien.com/"],["Marine Tondelier","Les Écologistes","https://lesecologistes.fr/"],["Éric Zemmour","Reconquête","https://www.ericzemmour.fr/"]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=n=>n.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const ini=n=>{const w=n.replace(/^(de|Le) /,"").split(/[\s-]+/);return (n.split(" ")[0][0]+(n.split(" ").slice(-1)[0][0])).toUpperCase()};
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
+const avStyle=n=>`background:hsl(${hue(n)} 38% 38%)`;
+// photos : sites officiels de campagne (récupérées le 6/12/2026), recadrées en carré
+const PH={"Nathalie Arthaud":"nathalie-arthaud.info","Gabriel Attal":"attalpresident.fr","Xavier Bertrand":"nousfrance.fr","Bernard Cazeneuve":"bc2027.fr","Nicolas Dupont-Aignan":"debout-la-france.fr","Raphaël Glucksmann":"glucks2027.fr","Marine Le Pen":"mlafrance.fr","David Lisnard":"unenouvelleenergie.fr","Jean-Luc Mélenchon":"melenchon.fr","Édouard Philippe":"edouardphilippe.fr","Bruno Retailleau":"avecretailleau.fr","Fabien Roussel":"rousselfabien.com","Éric Zemmour":"ericzemmour.fr"};
+const av=n=>PH[n]?`<img class="av" src="img/${slug(n)}.jpg" alt="Photo de ${esc(n)}" title="Photo : ${esc(PH[n])}" loading="lazy" width="64" height="64">`:`<div class="av" style="${avStyle(n)}" aria-hidden="true">${ini(n)}</div>`;
+const L=["Pas du tout d'accord","Plutôt pas d'accord","Sans avis","Plutôt d'accord","Tout à fait d'accord"];
+const PL=v=>v==null?"Non documenté":["Contre","Plutôt contre","Mitigé","Plutôt pour","Pour"][v+2];
+const tagC=v=>v==null?"background:var(--line);color:var(--mute)":v>0?"background:var(--blue2);color:var(--blue)":v<0?"background:light-dark(#fde5e6,#3a1c22);color:var(--red)":"background:var(--line);color:var(--ink)";
+
+let A=Array(10).fill(undefined),W=Array(10).fill(1),i=0;
+try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){A=s.A;W=s.W;}}catch(e){}
+const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A,W}))}catch(e){}};
+
+const envs=document.getElementById("envs"),cnt=document.getElementById("cnt");
+envs.innerHTML=Q.map((_,k)=>{const x=95+(k%5)*44,y=300-Math.floor(k/5)*34,r=(k*37%21)-10;return `<g class="env" id="e${k}" style="opacity:0;transform:translateY(-200px)"><g transform="translate(${x} ${y}) rotate(${r})"><rect x="-26" y="-16" width="52" height="34" rx="3" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/><path d="M-26 -16 L0 4 L26 -16" fill="none" stroke="var(--blue)" stroke-width="2"/></g></g>`}).join("");
+function urne(){let n=0;A.forEach((a,k)=>{const e=document.getElementById("e"+k);const on=a!==undefined;if(on)n++;e.style.opacity=on?1:0;e.style.transform=on?"translateY(0)":"translateY(-200px)"});cnt.textContent=n+" / 10"}
+
+const qbox=document.getElementById("qbox");
+function renderQ(){
+ const q=Q[i];
+ qbox.innerHTML=`<div class="prog"><i style="width:${(i/10)*100}%"></i></div>
+ <div class="qmeta"><span>Question ${i+1} sur 10</span><span>${esc(q.th)}</span></div>
+ <h2 class="qt">${esc(q.t)}</h2><p class="qctx">${esc(q.c)}</p>
+ <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,k)=>`<button class="opt${A[i]===k-2?" on":""}" role="radio" aria-checked="${A[i]===k-2}" data-v="${k-2}"><span class="dot" style="color:${k<2?"var(--red)":k>2?"var(--blue)":"var(--mute)"};${A[i]===k-2?"background:currentColor":""}"></span>${l}</button>`).join("")}</div>
+ <div class="qfoot"><button class="star${W[i]>1?" on":""}" id="st" aria-pressed="${W[i]>1}">${W[i]>1?"★ Ça compte beaucoup":"☆ Ça compte beaucoup pour moi"}</button><span class="sp"></span>
+ ${i>0?'<button class="link" id="pv">← Précédente</button>':""}<button class="link" id="sk">Passer</button></div>`;
+ qbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A[i]=+b.dataset.v;save();urne();next()});
+ document.getElementById("st").onclick=()=>{W[i]=W[i]>1?1:2;save();renderQ()};
+ const pv=document.getElementById("pv");if(pv)pv.onclick=()=>{i--;renderQ()};
+ document.getElementById("sk").onclick=()=>{A[i]=null;save();urne();next()};
+}
+function next(){setTimeout(()=>{if(i<9){i++;renderQ()}else results()},220)}
+
+function score(c){let s=0,w=0,n=0;Q.forEach((_,k)=>{const a=A[k],p=c.v[k];if(a==null||p==null)return;const wt=W[k];s+=wt*(1-Math.abs(a-p)/4);w+=wt;n++});return{pct:Math.round(100*(s+0.5)/(w+1)),n}}
+
+function results(){
+ const answered=A.filter(a=>a!=null).length;
+ qbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">C'est dans l'urne ✓</h2><p class="qctx">${answered} réponse${answered>1?"s":""} sur 10.</p><div class="qfoot"><button class="btn" id="see">Voir mes résultats</button><button class="link" id="re">Recommencer</button></div>`;
+ document.getElementById("re").onclick=reset;document.getElementById("see").onclick=()=>document.getElementById("res").scrollIntoView({behavior:"smooth"});
+ const R=C.map(c=>({c,...score(c)})).sort((a,b)=>b.pct-a.pct||b.n-a.n);
+ const best=R[0].pct,tops=R.filter(r=>r.pct>=best-3).slice(0,3),rest=R.filter(r=>!tops.includes(r));
+ const box=document.getElementById("resbox");
+ if(answered<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez à au moins 3 questions pour obtenir un résultat parlant.</p><button class="btn" id="re2">Reprendre le quiz</button>`;document.getElementById("res").style.display="block";document.getElementById("re2").onclick=reset;return}
+ const card=(r,top)=>{const c=r.c;return `<article class="ballot${top?" top":""}">
+  <div class="bh">${av(c.n)}<div><div class="bn">${esc(c.n)}</div><div class="bp">${esc(c.p)} · ${r.n} sujet${r.n>1?"s":""} comparé${r.n>1?"s":""}</div></div><div class="pct">${r.pct}%</div></div>
+  <blockquote>« ${esc(c.q)} »<small>${c.qk?"Citation":"Extrait du programme / position affichée"} · ${c.qu?`<a href="${c.qu}">${esc(c.qs)}</a>`:esc(c.qs)}</small></blockquote>
+  ${c.x?`<p class="note">${esc(c.x)}</p>`:""}
+  <div class="links"><a href="${c.g}">📄 ${esc(c.gl)}</a><a href="${c.s}">Site officiel</a><a href="${c.f}">Source des positions</a></div>
+  <details${top?" open":""}><summary>Vos réponses comparées aux siennes</summary>
+  <table class="cmp"><thead><tr><th>Sujet</th><th>Vous</th><th>${esc(c.n.split(" ").slice(-1)[0])}</th></tr></thead><tbody>${Q.map((q,k)=>{const a=A[k],p=c.v[k];const m=a==null||p==null?"":Math.abs(a-p)<=1?" ✓":Math.abs(a-p)>=3?" ✗":"";return `<tr><td>${esc(q.th)}${W[k]>1?" ★":""}</td><td><span class="tag" style="${tagC(a)}">${a==null?"Passé":PL(a)}</span></td><td><span class="tag" style="${tagC(p)}">${PL(p)}</span>${m}</td></tr>`}).join("")}</tbody></table></details></article>`};
+ box.innerHTML=`<h2 class="res-h">${tops.length>1?"Les programmes les plus proches de vos valeurs":"Le programme le plus proche de vos valeurs"}</h2>
+ <p class="note">Taux d'accord sur les sujets où vous avez répondu et où la position du candidat est documentée. Un écart de quelques points n'est pas significatif.</p>
+ <div class="ballots">${tops.map(r=>card(r,true)).join("")}</div>
+ <h3 style="font-size:22px;margin-top:34px">Le classement complet</h3>
+ <div class="rank">${R.map(r=>`<div class="row"><span class="who">${av(r.c.n)}${esc(r.c.n)}</span><div class="bar" role="img" aria-label="${r.pct}%"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b></div>`).join("")}</div>
+ <details><summary>Voir le détail des autres candidat·e·s</summary><div class="ballots">${rest.map(r=>card(r,false)).join("")}</div></details>
+ <div class="qfoot" style="margin-top:22px"><button class="btn" id="cp">Copier mon résultat</button><button class="btn ghost" id="re3">Refaire le quiz</button><span id="cpm" class="note"></span></div>`;
+ document.getElementById("res").style.display="block";
+ document.getElementById("re3").onclick=reset;
+ document.getElementById("cp").onclick=async()=>{const t="Ma Boussole 2027 : "+R.slice(0,3).map(r=>r.c.n+" "+r.pct+"%").join(", ");try{await navigator.clipboard.writeText(t);document.getElementById("cpm").textContent="Copié !"}catch(e){document.getElementById("cpm").textContent=t}};
+ setTimeout(()=>document.getElementById("res").scrollIntoView({behavior:"smooth"}),250);
+}
+function reset(){A=Array(10).fill(undefined);W=Array(10).fill(1);i=0;save();urne();document.getElementById("res").style.display="none";renderQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
+
+document.getElementById("go").onclick=()=>document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+const fi=A.findIndex(a=>a===undefined);i=fi<0?9:fi;urne();
+if(fi<0)results();else renderQ();
+
+/* ===== Quiz 2 : valeurs ===== */
+// Axes : + = côté droit de la barre. Le profil des candidats est déduit de leurs positions v[] (indices des questions Q).
+const AX=[
+{k:"E",t:"Économie",l:"Liberté économique",r:"Égalité, redistribution",from:[[0,1],[1,1],[7,1]]},
+{k:"A",t:"Ordre",l:"Libertés individuelles",r:"Autorité, sécurité",from:[[4,1]]},
+{k:"N",t:"Nation",l:"Ouverture, Europe",r:"Identité, souveraineté",from:[[2,1],[5,-1]]},
+{k:"V",t:"Planète",l:"Croissance d'abord",r:"Écologie d'abord",from:[[9,1]]},
+{k:"D",t:"Démocratie",l:"Élus et expertise",r:"Décision directe des citoyens",from:[[8,1]]}
+];
+const VQ=[
+{t:"Les écarts de revenus et de patrimoine sont aujourd'hui trop grands en France.",a:"E",s:1},
+{t:"Chacun devrait pouvoir garder l'essentiel de ce qu'il gagne, même si les écarts se creusent.",a:"E",s:-1},
+{t:"Quand il faut choisir, mieux vaut protéger par l'État que laisser faire le marché.",a:"E",s:1},
+{t:"Pour bien vivre ensemble, le respect de l'ordre et de l'autorité passe avant tout.",a:"A",s:1},
+{t:"Mieux vaut un coupable en liberté qu'un innocent en prison.",a:"A",s:-1},
+{t:"On peut restreindre certaines libertés si c'est pour mieux assurer la sécurité.",a:"A",s:1},
+{t:"La France doit d'abord préserver son identité, sa culture et ses traditions.",a:"N",s:1},
+{t:"La diversité des origines et des cultures est une richesse pour le pays.",a:"N",s:-1},
+{t:"Face aux grandes puissances, on est plus fort ensemble en Europe que seul.",a:"N",s:-1},
+{t:"Il faudra consommer moins, quitte à renoncer à une part de notre confort.",a:"V",s:1},
+{t:"Le progrès technique résoudra l'essentiel des problèmes d'environnement.",a:"V",s:-1},
+{t:"Les citoyens devraient trancher directement les grandes questions, pas seulement les élus.",a:"D",s:1},
+{t:"Gouverner demande des compétences : il faut laisser les élus et les experts décider.",a:"D",s:-1}
+];
+const NV=VQ.length;
+const cAxis=c=>AX.map(x=>{const v=x.from.map(([k,sg])=>c.v[k]==null?null:c.v[k]*sg).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+let VA=Array(NV).fill(undefined),vi=0;
+try{const s=JSON.parse(localStorage.getItem("b27v")||"null");if(s&&s.length===NV)VA=s}catch(e){}
+const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify(VA))}catch(e){}};
+const uAxis=()=>AX.map(x=>{const v=VQ.map((q,k)=>q.a===x.k&&VA[k]!=null?VA[k]*q.s:null).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+const vbox=document.getElementById("vbox");
+function vRender(){
+ const q=VQ[vi],ax=AX.find(x=>x.k===q.a);
+ vbox.innerHTML=`<div class="prog"><i style="width:${(vi/NV)*100}%"></i></div>
+ <div class="qmeta"><span>Valeur ${vi+1} sur ${NV}</span><span>${esc(ax.t)}</span></div>
+ <h2 class="qt">${esc(q.t)}</h2>
+ <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,k)=>`<button class="opt${VA[vi]===k-2?" on":""}" role="radio" aria-checked="${VA[vi]===k-2}" data-v="${k-2}"><span class="dot" style="color:${k<2?"var(--red)":k>2?"var(--blue)":"var(--mute)"};${VA[vi]===k-2?"background:currentColor":""}"></span>${l}</button>`).join("")}</div>
+ <div class="qfoot"><span class="sp"></span>${vi>0?'<button class="link" id="vpv">← Précédente</button>':""}<button class="link" id="vsk">Passer</button></div>`;
+ vbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{VA[vi]=+b.dataset.v;vsave();vNext()});
+ const pv=document.getElementById("vpv");if(pv)pv.onclick=()=>{vi--;vRender()};
+ document.getElementById("vsk").onclick=()=>{VA[vi]=null;vsave();vNext()};
+}
+function vNext(){setTimeout(()=>{if(vi<NV-1){vi++;vRender()}else vResults(true)},220)}
+const pos=v=>`${((v+2)/4)*100}%`;
+function vResults(scroll){
+ const ans=VA.filter(a=>a!=null).length,U=uAxis(),box=document.getElementById("vresbox"),sec=document.getElementById("vres");
+ vbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">Profil calculé ✓</h2><p class="qctx">${ans} réponse${ans>1?"s":""} sur ${NV}.</p><div class="qfoot"><button class="btn" id="vsee">Voir mon profil</button><button class="link" id="vre">Recommencer</button></div>`;
+ document.getElementById("vre").onclick=vReset;document.getElementById("vsee").onclick=()=>sec.scrollIntoView({behavior:"smooth"});
+ sec.style.display="block";
+ if(U.filter(u=>u!=null).length<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez au moins sur 3 des 5 axes pour obtenir un profil.</p><button class="btn" id="vre2">Reprendre</button>`;document.getElementById("vre2").onclick=vReset;return}
+ const R=C.map(c=>{const ca=cAxis(c);let s=0,w=0;AX.forEach((_,k)=>{if(U[k]==null||ca[k]==null)return;s+=1-Math.abs(U[k]-ca[k])/4;w++});return{c,ca,n:w,pct:Math.round(100*(s+0.5)/(w+1))}}).sort((a,b)=>b.pct-a.pct||b.n-a.n);
+ const top=R.slice(0,3);
+ const word=v=>v==null?"non renseigné":Math.abs(v)<0.5?"au centre":Math.abs(v)<1.25?"plutôt":"nettement";
+ box.innerHTML=`<h2 class="res-h">Votre profil de valeurs</h2>
+ <p class="note">Votre position sur chaque axe (pastille « Vous ») et celle des 3 candidat·e·s les plus proches. Leur profil est déduit de leurs positions de programme du quiz 1 : c'est une lecture indicative, pas leur parole.</p>
+ <div class="leg">${top.map(r=>`<span>${av(r.c.n)}${esc(r.c.n)} · ${r.pct}%</span>`).join("")}</div>
+ <div class="axes">${AX.map((x,k)=>`<div class="axis"><h4>${esc(x.t)}</h4><div class="ends"><span>← ${esc(x.l)}</span><span>${esc(x.r)} →</span></div>
+ <div class="track">${(()=>{const seen={};return top.filter(r=>r.ca[k]!=null).map(r=>{const key=Math.round(r.ca[k]*4);const o=seen[key]=(seen[key]||0)+1;return `<span class="mk" style="left:${pos(r.ca[k])};margin-left:${(o-1)*(r.ca[k]>0?-24:24)}px" title="${esc(r.c.n)}">${av(r.c.n)}</span>`}).join("")})()}${U[k]!=null?`<span class="mk you" style="left:${pos(U[k])}">Vous</span>`:""}</div>
+ <p>${U[k]==null?"Vous n'avez pas répondu sur cet axe.":`Vous êtes ${word(U[k])}${Math.abs(U[k])<0.5?"":" côté « "+esc(U[k]>0?x.r:x.l)+" »"}.`}</p></div>`).join("")}</div>
+ <h3 style="font-size:22px;margin-top:34px">Les candidat·e·s les plus proches de vos valeurs</h3>
+ <div class="rank">${R.map(r=>`<div class="row"><span class="who">${av(r.c.n)}${esc(r.c.n)}</span><div class="bar" role="img" aria-label="${r.pct}%"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b></div>`).join("")}</div>
+ <p class="note" style="margin-top:14px">Taux de proximité sur les axes où vous avez répondu et où le profil du candidat peut être déduit (un candidat avec peu d'axes documentés est ramené vers 50 %). Comparez avec le <a href="#quiz">quiz programmes</a> : un écart entre les deux résultats est fréquent et intéressant.</p>
+ <div class="qfoot" style="margin-top:18px"><button class="btn" id="vcp">Copier mon résultat</button><button class="btn ghost" id="vre3">Refaire le quiz valeurs</button><span id="vcpm" class="note"></span></div>`;
+ document.getElementById("vre3").onclick=vReset;
+ document.getElementById("vcp").onclick=async()=>{const t="Mes valeurs, Boussole 2027 : "+top.map(r=>r.c.n+" "+r.pct+"%").join(", ");try{await navigator.clipboard.writeText(t);document.getElementById("vcpm").textContent="Copié !"}catch(e){document.getElementById("vcpm").textContent=t}};
+ if(scroll)setTimeout(()=>sec.scrollIntoView({behavior:"smooth"}),250);
+}
+function vReset(){VA=Array(NV).fill(undefined);vi=0;vsave();document.getElementById("vres").style.display="none";vRender();document.getElementById("valeurs").scrollIntoView({behavior:"smooth"})}
+{const f=VA.findIndex(a=>a===undefined);vi=f<0?NV-1:f;if(f<0)vResults(false);else vRender()}
+
+const grid=document.getElementById("grid");
+function drawGrid(f=""){const t=slug(f);grid.innerHTML=ALL.filter(x=>!t||slug(x[0]+" "+x[1]).includes(t)).map(([n,p,u])=>{const inQ=C.some(c=>c.n===n);return `<div class="card">${av(n)}<div><h3>${esc(n)}</h3><p>${esc(p)}${inQ?" · dans le quiz":""}</p><a href="${u||PF+slug(n)+"/"}">${u?"Site et programme officiels":"Fiche et programme"} →</a></div></div>`}).join("")||'<p class="note">Aucun résultat.</p>'}
+drawGrid();document.getElementById("q").oninput=e=>drawGrid(e.target.value);
+}
+</script>
+</body>
+</html>
