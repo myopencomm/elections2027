@@ -6,13 +6,15 @@ Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte cr�
 
 ## Structure (index.html)
 
-- `Q` : les 10 affirmations (texte, thème, contexte).
-- `C` : les 12 candidat·e·s notés. `v` = positions sur les 10 questions, de -2 (contre) à +2 (pour), `null` = non documenté (la question est ignorée pour ce candidat).
+- `Q` : les 24 affirmations du quiz programmes (texte, thème, contexte), avec `lv` (niveau : 1 Essentiel = 10, 2 Approfondi = 17, 3 Complet = 24) et `d` (« En savoir plus » : définition, état du droit, chiffres sourcés). Une question n'entre dans le quiz que si au moins 5 des 11 candidat·e·s ont une position documentée.
+- `CALL` : les candidat·e·s suivis ; `C` = ceux comparés dans le quiz (sans `out`). `v` = positions sur les 24 questions, de -2 (contre) à +2 (pour), `null` = non documenté (ignoré dans le score). `out` + `ou` : candidat·e retiré·e du quiz, avec la raison et la source (Tondelier, soutien à Mélenchon le 30/11/2026).
+- `SRC` : pour chaque candidat·e et chaque sujet, l'extrait du programme et son lien (relevé le 6/12/2026 sur les pages officielles), affiché dans le tableau comparatif (« Voir le détail »).
   Liens : `s` site officiel, `g` programme, `f` source des positions, `q`/`qs`/`qu` citation, source et URL, `qk` 1 = vraie citation, 0 = extrait de programme ou position affichée.
 - `ALL` : les 38 déclaré·e·s au 6/12/2026 (nom, parti, site officiel s'il est connu, sinon fiche presidentielle-france.fr).
 - Score : accord = 1 - |réponse - position| / 4, poids x2 si « compte beaucoup », lissé vers 50 % : (somme + 0,5) / (poids + 1).
-- Les réponses sont gardées dans localStorage (clés `b27` et `b27v`). Rien n'est envoyé à un serveur.
-- Quiz valeurs : `AX` (5 axes, `from` = questions de `Q` et signe servant à déduire le profil des candidats), `VQ` (13 affirmations, axe `a`, sens `s`). Profil utilisateur = moyenne réponse x sens par axe ; proximité = 1 - |écart| / 4, même lissage que le quiz 1.
+- Les réponses sont gardées dans localStorage (clés `b27` = réponses, poids et niveau du quiz 1 ; `b27v` = réponses et niveau du quiz 2 ; `b27c` = candidats du tableau). Rien n'est envoyé à un serveur.
+- Couleurs neutres pour les positions (`tagC`, `PL`) : gris plein pour « pour », contour pour « contre », signes ++/+/=/−/−− ; jamais bleu/rouge, qui évoquent la droite et la gauche.
+- Quiz valeurs : `AX` (5 axes, `from` = questions de `Q` et signe servant à déduire le profil des candidats), `VQ` (26 affirmations, axe `a`, sens `s`, niveau `lv` : 13 essentielles, 13 plus nuancées). Profil utilisateur = moyenne réponse x sens par axe ; proximité = 1 - |écart| / 4, même lissage que le quiz 1.
 - Tableau comparatif (`#comparer`, `drawCmp()`) : 10 sujets x candidat·e·s choisis (sélection gardée dans localStorage `b27c`), ligne « Vous » si le quiz 1 est fait, état du programme et nombre de sujets documentés.
 - État du programme (`MAT`) : 3 = programme 2027 publié, 2 = en construction, 1 = pas encore de programme 2027. Constat daté du 6/12/2026, vérifié sur les pages programme ; à mettre à jour à chaque publication.
 - Cohérence des chiffres (`COH`) : par candidat `[niveau 0-3, résumé, mesures, note]`, chaque mesure = `[sujet, chiffre 1, source 1, url 1, chiffre 2, source 2, url 2, verdict]` avec verdict `=` `≈` `↗` `≠` `…`. Affiché dans le tableau comparatif, les cartes de résultat et la liste `#coherence`.
@@ -34,7 +36,7 @@ Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte cr�
 ## Mise à jour régulière (procédure)
 
 1. Pages programme officielles : nouvelles publications ? Mettre à jour `MAT` (état du programme) et les liens `g`.
-2. Positions `v` du quiz : revoir les candidat·e·s dont le programme 2027 est sorti.
+2. Positions `v` et extraits `SRC` : relire les pages programme (surtout celles des candidat·e·s sans programme 2027 complet) ; ajouter une question au niveau Complet seulement si au moins 5 candidat·e·s ont une position documentée.
 3. Relevé `COH` : pour chaque candidat·e, rechercher les déclarations récentes sur les mesures déjà relevées et en ajouter une ou deux ; garder seulement des sources datées et fiables (programme, presse nationale), noter les agrégateurs douteux comme non retenus.
 4. Changer `MAJ`, puis push sur main (déploiement automatique).
 
@@ -45,7 +47,8 @@ Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte cr�
 - Vérifier chaque position avec les programmes officiels 2027 dès leur publication (Le Pen, Zemmour, Roussel, Dupont-Aignan, Lisnard…).
 - Vérifier les fiches douteuses du site tiers (Roussel sur l'immigration, Glucksmann sur l'OTAN).
 - Ajouter Villepin, Cazeneuve et Bertrand au quiz quand leurs positions seront publiques.
-- Mettre à jour Tondelier après le vote des adhérent·e·s des Écologistes (10 au 13/12/2026).
+- Après le vote des Écologistes (13/12/2026) : retirer définitivement Tondelier de la liste ou la réintégrer (`out`).
+- Positions encore manquantes : Arthaud (le dépliant 2026 n'a pas pu être lu), Zemmour et Le Pen (pas de programme 2027) ; viser 50 questions quand les programmes seront plus détaillés.
 - Vérifier que les liens de fiches construits automatiquement (petits candidats) existent bien.
 - Photos manquantes : Villepin (dominiquedevillepin.fr est un domaine squatté sans rapport, lien retiré), petits candidats.
 - Le profil « valeurs » des candidats est déduit de leurs positions de programme : à affiner quand les programmes 2027 seront publiés.

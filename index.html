@@ -122,11 +122,22 @@ header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .star{min-height:44px;border-radius:8px;border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;color:var(--ink);padding:8px 14px}
 .star.on{border-style:solid;border-color:var(--red);color:var(--red);font-weight:600}
 .sp{flex:1}
+.opt .sc{display:inline-flex;gap:3px;flex:none}.opt .sc i{width:5px;height:16px;border-radius:2px;background:var(--line)}.opt .sc i.on{background:var(--ink)}
+.opt.on .sc i{background:color-mix(in srgb,var(--paper) 30%,transparent)}.opt.on .sc i.on{background:var(--paper)}
+.more{margin:0 0 18px;border:1px solid var(--line);border-radius:8px;padding:2px 14px}.more summary{min-height:42px;font-size:15px}
+.more.open{border:0;padding:0;margin:0 0 12px}
+.more dl{margin:4px 0 12px}.more dt{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-top:10px}.more dd{margin:3px 0 0;font-size:15px}.more ul{margin:0;padding-left:18px}.more li{margin:3px 0}.more small a{color:var(--mute)}
+.lvl{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.lvl button{min-height:52px;padding:6px 14px;border:0;background:transparent;color:var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
+.lvl button:last-child{border-right:0}.lvl button b{font-weight:600;font-size:15px}.lvl button small{font-size:12px;color:var(--mute)}
+.lvl button[aria-pressed=true]{background:var(--cream);color:var(--night)}.lvl button[aria-pressed=true] small{color:#3c3f55}
 .link{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 6px}
 </style>
 <section class="band" id="quiz"><div class="wrap qgrid">
-<div class="qside rv"><p class="lab">quiz 1 · programmes</p><h2 style="font-size:clamp(36px,5vw,64px)">10 mesures, <em>votre avis.</em></h2>
-<p class="note" style="margin-top:18px">Dites si vous êtes d'accord, marquez ce qui compte le plus pour vous. Environ 3 minutes, sources à l'appui pour chaque candidat·e.</p><div class="deco r" aria-hidden="true"></div></div>
+<div class="qside rv"><p class="lab">quiz 1 · programmes</p><h2 style="font-size:clamp(36px,5vw,64px)">Les mesures, <em>votre avis.</em></h2>
+<p class="note" style="margin-top:18px">Dites si vous êtes d'accord, marquez ce qui compte le plus pour vous. Commencez par l'essentiel (3 minutes) ou allez plus loin.</p>
+<div id="lvl1" style="margin-top:20px"></div>
+<p class="note" style="font-size:13px;margin-top:10px">Une question n'est posée que si au moins 5 des 11 candidat·e·s ont une position documentée : le quiz ne va pas plus loin que les programmes.</p><div class="deco r" aria-hidden="true"></div></div>
 <div class="quiz rv" id="qbox" aria-live="polite"></div>
 </div></section>
 
@@ -175,19 +186,21 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
 .axes{display:grid;gap:18px;margin-top:22px}
 .axes{gap:0}.axis{border-top:1px solid var(--line);padding:18px 0 14px}
 .axis h4{margin:0 0 4px;font-size:20px;font-weight:500;letter-spacing:-.02em}
-.ends{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
-.track{position:relative;height:44px;margin:6px 14px}
-.track::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mute),var(--line) 50%,var(--mute))}
-.mk{position:absolute;top:4px;transform:translateX(-50%);display:grid;place-items:center}
-.mk.you{width:38px;height:38px;border-radius:50%;background:var(--fr-red);color:#fff;font-size:11px;font-weight:700;z-index:2;border:3px solid var(--bg)}
+.ends{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--mute)}.ends span{max-width:46%}.ends span:last-child{text-align:right}
+.track{position:relative;height:84px;margin:10px 20px 4px}
+.track::before{content:"";position:absolute;left:0;right:0;top:40px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mute),var(--line) 50%,var(--mute))}.track::after{content:"";position:absolute;left:50%;top:32px;width:1px;height:20px;background:var(--mute)}
+.mk{position:absolute;top:0;transform:translateX(-50%);display:grid;place-items:center}.mk.cand{top:50px}
+.mk.you{width:40px;height:34px;border-radius:8px;background:var(--cream);color:var(--night);font-size:12px;font-weight:700;z-index:2}.mk.you::after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--cream);border-bottom:0}
 .mk img,.mk .av{width:34px;height:34px;font-size:11px}
 .mk .av,.mk img{border:2px solid var(--bg)}
-.axis p{margin:6px 0 0;font-size:14px}
+.axis p{margin:6px 0 0;font-size:15px}
+@media(max-width:600px){.axis h4{font-size:19px}.ends{font-size:13px}.track{margin:10px 18px 4px}.mk img,.mk .av{width:30px;height:30px}.lvl{display:flex}.lvl button{flex:1}}
 .leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px}.leg span{display:flex;align-items:center;gap:6px}.leg .av,.leg img{width:28px;height:28px;font-size:11px}
 </style>
 <section class="band" id="valeurs"><div class="wrap qgrid">
-<div class="qside rv"><p class="lab">quiz 2 · valeurs</p><h2 style="font-size:clamp(36px,5vw,64px)">13 affirmations, <em>vos valeurs.</em></h2>
-<p class="note" style="margin-top:18px">Des idées générales, sans mesure précise. On en tire votre profil sur 5 axes (égalité, autorité, identité, écologie, démocratie), comparé à celui des candidat·e·s, déduit de leurs positions de programme.</p><div class="deco b" aria-hidden="true"></div></div>
+<div class="qside rv"><p class="lab">quiz 2 · valeurs</p><h2 style="font-size:clamp(36px,5vw,64px)">Des idées, <em>vos valeurs.</em></h2>
+<p class="note" style="margin-top:18px">Des idées générales, sans mesure précise. On en tire votre profil sur 5 axes (égalité, autorité, identité, écologie, démocratie), comparé à celui des candidat·e·s, déduit de leurs positions de programme. Le niveau « Approfondi » ajoute des affirmations plus nuancées, qui obligent à arbitrer.</p>
+<div id="lvlv" style="margin-top:20px"></div><div class="deco b" aria-hidden="true"></div></div>
 <div class="quiz rv" id="vbox" aria-live="polite"></div>
 </div></section>
 <section class="band" id="vres" style="display:none"><div class="wrap" id="vresbox"></div></section>
@@ -206,6 +219,18 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
 .ctab td small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .ctab tr.you td{background:var(--blue2)}.ctab tr.you td:first-child{background:var(--blue2)}
 .ctab .mat{white-space:normal}
+.cmpbar{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.tog{min-height:44px;display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:6px 16px 6px 8px}
+.tog .sw{width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;transition:background .2s}.tog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.tog[aria-pressed=true]{border-color:var(--cream)}.tog[aria-pressed=true] .sw{background:var(--cream)}.tog[aria-pressed=true] .sw::after{transform:translateX(14px);background:var(--night)}
+.rowbtn{all:unset;cursor:pointer;display:block;width:100%}.rowbtn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.rowbtn small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.rowbtn .more-l{display:block;font-size:12px;margin-top:6px;color:var(--blue);font-weight:600}
+.dv{display:inline-block;margin-left:6px;font-size:11px;padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);font-weight:600;vertical-align:2px}
+.ctab tr.qrow.open td{border-bottom:0}
+.ctab tr.det td{position:static;background:color-mix(in srgb,var(--ink) 4%,var(--paper));box-shadow:none;max-width:none}
+.detin{position:sticky;left:12px;max-width:min(860px,calc(100vw - 72px));padding:6px 4px 12px}
+.ctab tr.det td small,.detin small{display:inline!important;font-size:12px}
+.detin .grp{display:grid;gap:10px;margin-top:6px}.detin .gl ul{margin:6px 0 0;padding-left:18px}.detin .gl li{margin:4px 0;font-size:14px}.detin .gl small{color:var(--mute)}.dyou{margin:4px 0 10px}
 .cohlist{display:grid;gap:8px;margin-top:14px}
 .cohlist{gap:0}.cohc{border-top:1px solid var(--line);padding:6px 0;margin:0}.cohc:last-child{border-bottom:1px solid var(--line)}.cohc summary{font-size:18px;letter-spacing:-.015em}
 .cohc summary{gap:10px;flex-wrap:wrap}.cohc .who img,.cohc .who .av{width:32px;height:32px}
@@ -218,6 +243,9 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <p class="note">Les 10 grands sujets. Choisissez les candidat·e·s à comparer ; si vous avez fait le quiz, votre colonne « Vous » s'affiche. Chaque colonne renvoie au programme et à la source.</p></div>
 <div class="chips" id="chips" role="group" aria-label="Candidat·e·s à comparer"></div>
 <div class="qfoot" style="margin-top:0"><button class="link" id="selall">Tout afficher</button><button class="link" id="selnone">Tout retirer</button></div>
+<div class="cmpbar"><div id="lvl2"></div><button class="tog" id="divtog" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Seulement les divergences</button></div>
+<p class="note" id="divinfo" style="margin:10px 0 0"></p>
+<p class="note" style="font-size:13px;margin:6px 0 0">Cliquez sur un sujet pour voir le détail : définition, loi actuelle, chiffres, et la position de chacun·e avec sa source.</p>
 <div class="cmpwrap"><table class="ctab" id="ctab"></table></div>
 <p class="note" style="margin-top:14px"><b>État du programme</b> : un constat au 6 décembre 2026, sans jugement sur le fond. ●●● programme 2027 publié et présenté comme complet ; ●●○ programme en construction ou publié par morceaux ; ●○○ pas encore de programme 2027 (positions tirées de programmes précédents). Il sera mis à jour à mesure des publications.</p>
 <div class="sh rv" style="margin-top:clamp(64px,8vw,112px)"><div><p class="lab">relevé de cohérence</p><h3 id="coherence" style="font-size:clamp(32px,4.6vw,56px)">Les chiffres racontent-ils <em>la même chose&nbsp;?</em></h3></div></div>
@@ -240,7 +268,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <div class="gh rv"><div><p class="lab">les candidat·e·s</p><h2>38 déclaré·e·s, <em>une liste.</em></h2><p class="note">Liste au 6 décembre 2026, par ordre alphabétique. Elle évoluera jusqu'au dépôt des 500 parrainages. Photos reprises des sites officiels de campagne (ou du site du parti) quand elles y sont publiées ; sinon, initiales. Chaque lien mène au site officiel ou, à défaut, à une fiche indépendante.</p></div>
 <input class="search" id="q" type="search" placeholder="Chercher un nom ou un parti" aria-label="Chercher un candidat"></div>
 <div class="grid" id="grid"></div>
-<p class="note" style="margin-top:18px">Pressenti mais non déclaré : François Hollande (PS). Se sont retiré·e·s : Clémentine Autain, Karim Bouamrane, Jérôme Guedj, Ségolène Royal, François Ruffin. Marine Tondelier est investie sous réserve du vote des adhérent·e·s des Écologistes (10 au 13 décembre 2026, <a href="https://www.data.gouv.fr/datasets/candidats-a-lelection-presidentielle-2027-liste-partis-et-sources">data.gouv.fr</a>).</p>
+<p class="note" style="margin-top:18px">Pressenti mais non déclaré : François Hollande (PS). Se sont retiré·e·s : Clémentine Autain, Karim Bouamrane, Jérôme Guedj, Ségolène Royal, François Ruffin. Marine Tondelier a annoncé le 30 novembre 2026 un accord avec La France insoumise pour soutenir Jean-Luc Mélenchon ; sa candidature dépend du vote des adhérent·e·s des Écologistes (10 au 13 décembre 2026, <a href="https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html">franceinfo</a>). Elle n'est plus comparée dans le quiz.</p>
 </div></section>
 
 <style>
@@ -251,7 +279,9 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <section class="band" id="methode"><div class="wrap" style="max-width:900px">
 <p class="lab rv">méthode</p><h2 class="rv">Comment ça marche, <em>et ses limites.</em></h2>
 <ul class="note" style="font-size:15px">
-<li>Le quiz compare vos réponses aux positions des <b>12 candidat·e·s</b> dont les positions sont suffisamment documentées et publiques sur ces 10 sujets. Les autres apparaissent dans la liste ci-dessus, sans être notés.</li>
+<li>Le quiz compare vos réponses aux positions des <b>11 candidat·e·s</b> dont les positions sont suffisamment documentées. Les autres apparaissent dans la liste ci-dessus, sans être notés.</li>
+<li><b>Trois niveaux</b> : Essentiel (10 questions), Approfondi (17), Complet (24). Une question n'entre dans le quiz que si au moins 5 des 11 candidat·e·s ont une position documentée ; les positions des sujets ajoutés ont été relevées le 6 décembre 2026 sur les pages programme officielles, avec un extrait et un lien pour chacune (tableau comparatif, « Voir le détail »).</li>
+<li><b>Couleurs neutres</b> : les réponses sont représentées en gris (plein pour « pour », contour pour « contre »), car le bleu et le rouge évoquent la droite et la gauche.</li>
 <li>Chaque position est codée de « contre » à « pour » d'après les programmes officiels, déclarations et fiches de suivi indépendantes (<a href="https://presidentielle-france.fr/candidats/">presidentielle-france.fr</a>, <a href="https://votons-2027.fr/candidats/lisnard/programme">votons-2027.fr</a>). Quand une position n'est pas documentée, la question est ignorée pour ce candidat, pas devinée.</li>
 <li>Plusieurs programmes 2027 ne sont pas encore publiés : certaines positions reprennent les programmes 2022 ou 2024 du candidat ou de son parti. Vérifiez toujours via les liens.</li>
 <li>Le score est un taux d'accord (100 % = mêmes réponses partout). Un sujet marqué « compte beaucoup » pèse double. Un candidat avec peu de sujets documentés est ramené vers 50 % pour éviter les scores trompeurs.</li>
@@ -277,34 +307,110 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 
 <script>
 {
+// Niveaux du quiz : lv 1 = Essentiel (10), 2 = Approfondi (17), 3 = Complet (24).
+// Règle : une question n'entre dans le quiz que si au moins 5 des 11 candidat·e·s ont une position documentée.
+// d = « En savoir plus » : définition, état du droit, chiffres sourcés (vérifiés le 6/12/2026).
+const LEG="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356/";
 const Q=[
-{t:"Il faut revenir sur le report de l'âge légal de la retraite à 64 ans.",th:"Retraites",c:"Abroger la réforme de 2023, voire permettre un départ plus tôt."},
-{t:"Il faut rétablir un impôt sur la fortune (type ISF).",th:"Impôts",c:"Taxer davantage les très hauts patrimoines."},
-{t:"Il faut réduire fortement l'immigration, y compris légale.",th:"Immigration",c:"Quotas, durcissement des titres de séjour, droit du sol…"},
-{t:"La France doit construire de nouveaux réacteurs nucléaires.",th:"Énergie",c:"Relancer le nucléaire plutôt que d'en sortir."},
-{t:"Il faut durcir les peines : peines planchers, plus de places de prison.",th:"Sécurité",c:"Une réponse pénale plus sévère, notamment pour les récidivistes."},
-{t:"Il faut renforcer l'Europe, notamment avec une défense européenne commune.",th:"Europe",c:"Plus d'intégration européenne plutôt que plus de souveraineté nationale."},
-{t:"La France doit poursuivre son soutien militaire à l'Ukraine.",th:"International",c:"Livraisons d'armes et aide militaire."},
-{t:"Il faut réduire le temps de travail (vers 32 heures ou 4 jours sans perte de salaire).",th:"Travail",c:"Travailler moins pour le même salaire."},
-{t:"Il faut instaurer le référendum d'initiative citoyenne (RIC).",th:"Institutions",c:"Permettre aux citoyens de déclencher un référendum."},
-{t:"L'écologie doit primer, quitte à ajouter des contraintes (pesticides, aérien, voitures thermiques en 2035).",th:"Écologie",c:"Plus de règles environnementales, même si elles pèsent sur l'économie."}
+{lv:1,t:"Il faut revenir sur le report de l'âge légal de la retraite à 64 ans.",th:"Retraites",c:"Abroger la réforme de 2023, voire permettre un départ plus tôt.",
+ d:{def:"L'âge légal est l'âge minimal pour partir à la retraite ; le taux plein dépend aussi du nombre de trimestres cotisés.",loi:"La loi du 14 avril 2023 prévoyait de passer de 62 à 64 ans d'ici 2030. La loi de financement de la Sécurité sociale pour 2026 (30 décembre 2025) a suspendu ce calendrier jusqu'en janvier 2028 : l'âge légal est gelé à 62 ans et 9 mois.",fig:[["Âge légal gelé à 62 ans et 9 mois jusqu'en janvier 2028","vie-publique.fr (LFSS 2026)","https://www.vie-publique.fr/loi/300445-loi-de-financement-de-la-securite-sociale-2026-retraites-lfss"]]}},
+{lv:1,t:"Il faut rétablir un impôt sur la fortune (type ISF).",th:"Impôts",c:"Taxer davantage les très hauts patrimoines.",
+ d:{def:"L'impôt de solidarité sur la fortune (ISF) taxait chaque année l'ensemble du patrimoine au-delà de 1,3 million d'euros.",loi:"Supprimé au 1er janvier 2018, il a été remplacé par l'impôt sur la fortune immobilière (IFI), qui ne porte plus que sur l'immobilier.",fig:[["IFI : patrimoine immobilier net supérieur à 1,3 M€","service-public.gouv.fr","https://www.service-public.gouv.fr/particuliers/vosdroits/F138"]]}},
+{lv:1,t:"Il faut réduire fortement l'immigration, y compris légale.",th:"Immigration",c:"Quotas, durcissement des titres de séjour, droit du sol…",
+ d:{def:"L'immigration légale correspond aux titres de séjour délivrés (études, famille, travail, motifs humanitaires).",loi:"Dernière grande loi : loi du 26 janvier 2024 « pour contrôler l'immigration, améliorer l'intégration ».",fig:[["384 230 premiers titres de séjour délivrés en 2025 (+11 %), dont environ 118 000 pour études","ministère de l'Intérieur (DGEF)","https://www.immigration.interieur.gouv.fr/documentation/etudes-et-statistiques/titres-de-sejour-en-2025-protections-subsidiaires-ont-plus-que-double.html"],["4,47 millions de titres de séjour valides fin 2025","vie-publique.fr","https://www.vie-publique.fr/en-bref/301795-immigration-les-chiffres-2025"]]}},
+{lv:1,t:"La France doit construire de nouveaux réacteurs nucléaires.",th:"Énergie",c:"Relancer le nucléaire plutôt que d'en sortir.",
+ d:{def:"Le nucléaire produit l'essentiel de l'électricité française. Les EPR2 sont des réacteurs de nouvelle génération.",loi:"Un programme de 6 réacteurs EPR2 a été lancé en 2022, 8 autres sont à l'étude. La loi du 22 juin 2023 accélère les procédures de construction.",fig:[]}},
+{lv:1,t:"Il faut durcir les peines : peines planchers, plus de places de prison.",th:"Sécurité",c:"Une réponse pénale plus sévère, notamment pour les récidivistes.",
+ d:{def:"Les peines planchers sont des peines minimales que le juge doit prononcer, sauf décision motivée, notamment en cas de récidive.",loi:"Créées en 2007, supprimées en 2014. Les prisons sont en forte surpopulation.",fig:[["91 511 détenus pour 63 434 places au 1er novembre 2026 (densité de 144 %)","ministère de la Justice","https://www.justice.gouv.fr/sites/default/files/2026-11/mesure_mensuelle_01112026.pdf"]]}},
+{lv:1,t:"Il faut renforcer l'Europe, notamment avec une défense européenne commune.",th:"Europe",c:"Plus d'intégration européenne plutôt que plus de souveraineté nationale.",
+ d:{def:"Une défense européenne commune suppose de mettre en commun budgets, industrie d'armement ou commandement entre pays de l'UE.",loi:"Les traités prévoient une clause d'assistance mutuelle (article 42.7 du traité sur l'Union européenne), mais la défense reste une compétence des États.",fig:[]}},
+{lv:1,t:"La France doit poursuivre son soutien militaire à l'Ukraine.",th:"International",c:"Livraisons d'armes et aide militaire.",
+ d:{def:"Le soutien militaire comprend la livraison d'armes et de munitions, la formation de soldats et le financement d'achats.",loi:"Il relève des décisions du gouvernement, et de l'Union européenne pour les financements communs.",fig:[]}},
+{lv:1,t:"Il faut réduire le temps de travail (vers 32 heures ou 4 jours sans perte de salaire).",th:"Travail",c:"Travailler moins pour le même salaire.",
+ d:{def:"La durée légale du travail est de 35 heures par semaine ; au-delà, ce sont des heures supplémentaires.",loi:"Fixée par les lois Aubry (1998 et 2000). La semaine de 4 jours existe déjà dans certaines entreprises, à durée de travail égale.",fig:[]}},
+{lv:1,t:"Il faut instaurer le référendum d'initiative citoyenne (RIC).",th:"Institutions",c:"Permettre aux citoyens de déclencher un référendum.",
+ d:{def:"Le RIC permettrait à un nombre donné de citoyens de déclencher eux-mêmes un référendum, sans passer par le Parlement ni le Président.",loi:"Il n'existe pas en France. Le référendum d'initiative partagée (article 11 de la Constitution) exige le soutien d'un cinquième des parlementaires et d'un dixième des électeurs inscrits.",fig:[["185 parlementaires et près de 5 millions d'électeurs pour un référendum d'initiative partagée","Constitution, article 11",LEG]]}},
+{lv:1,t:"L'écologie doit primer, quitte à ajouter des contraintes (pesticides, aérien, voitures thermiques en 2035).",th:"Écologie",c:"Plus de règles environnementales, même si elles pèsent sur l'économie.",
+ d:{def:"Exemples de contraintes : limiter les pesticides, taxer ou restreindre l'avion, arrêter la vente de voitures neuves à moteur thermique.",loi:"Un règlement européen de 2023 prévoit la fin des ventes de voitures neuves émettant du CO2 en 2035. Un assouplissement est en discussion : la commission environnement du Parlement européen a voté le 4 novembre 2026 un objectif de -87,5 %.",fig:[["Vote en commission ENVI du 4 novembre 2026 (48 pour, 30 contre)","Motorsactu","https://motorsactu.com/parlement-europeen-envi-co2-2035-objectif-87-5-pourcent-vote/?amp=1"]]}},
+{lv:2,t:"Il faut réduire le nombre de fonctionnaires.",th:"Fonction publique",c:"Par des départs non remplacés ou des suppressions de postes dans l'État, les collectivités ou les hôpitaux.",
+ d:{def:"La fonction publique a trois versants : l'État, les collectivités territoriales et les hôpitaux.",loi:"Les effectifs sont fixés chaque année par les lois de finances (État) et par chaque collectivité.",fig:[]}},
+{lv:2,t:"Il faut baisser les droits de succession.",th:"Héritage",c:"Alléger l'impôt payé par les héritiers, en particulier entre parents et enfants.",
+ d:{def:"Les droits de succession sont l'impôt payé par les héritiers sur ce qu'ils reçoivent.",loi:"Entre parent et enfant, un abattement de 100 000 € par enfant s'applique, puis un barème progressif de 5 % à 45 %.",fig:[["Abattement de 100 000 € par enfant, taux de 5 % à 45 %","service-public.gouv.fr","https://www.service-public.gouv.fr/particuliers/vosdroits/F14198"]]}},
+{lv:2,t:"Il faut réduire fortement les dépenses publiques pour rétablir les comptes.",th:"Dépenses publiques",c:"Baisser nettement la dépense de l'État et de la Sécurité sociale pour réduire déficit et dette.",
+ d:{def:"Le déficit public est l'écart annuel entre dépenses et recettes publiques ; la dette en est l'accumulation.",loi:"Les règles européennes visent un déficit sous 3 % du PIB ; le gouvernement vise ce seuil en 2029.",fig:[["Déficit public 2025 : 152,5 Md€, soit 5,1 % du PIB","vie-publique.fr (Insee)","https://www.vie-publique.fr/en-bref/302659-1525-milliards-deuros-de-deficit-public-en-2025"],["Dette publique : 119,0 % du PIB au 2e trimestre 2026","Insee","https://www.insee.fr/fr/statistiques/9053525"]]}},
+{lv:2,t:"Il faut continuer à développer l'éolien et le solaire.",th:"Éolien et solaire",c:"Poursuivre l'installation d'éoliennes et de panneaux solaires.",
+ d:{def:"Éolien et solaire produisent une électricité bas-carbone, mais variable selon le vent et l'ensoleillement.",loi:"La loi du 10 mars 2023 vise à accélérer leur déploiement ; les objectifs sont fixés par la programmation pluriannuelle de l'énergie (PPE).",fig:[]}},
+{lv:2,t:"Il faut réguler l'installation des médecins contre les déserts médicaux.",th:"Santé",c:"Limiter l'installation des nouveaux médecins là où il y en a déjà beaucoup.",
+ d:{def:"Réguler l'installation, c'est limiter la possibilité pour un médecin de s'installer dans une zone déjà bien dotée.",loi:"Les médecins libéraux choisissent aujourd'hui librement leur lieu d'installation. Une proposition de loi de régulation (dite « Garot ») a été adoptée par l'Assemblée le 7 mai 2025 ; au Sénat, son examen est resté inachevé le 11 juin 2026.",fig:[["Proposition de loi Garot : examen inachevé au Sénat","Le Quotidien du médecin","https://www.lequotidiendumedecin.fr/liberal-soins-de-ville/exercice/ppl-garot-exit-la-coercition-le-senat-adopte-un-amenagement-la-liberte-dinstallation-mais-lexamen"]]}},
+{lv:2,t:"Il faut augmenter fortement le budget de la défense.",th:"Défense",c:"Dépenser nettement plus pour les armées et l'industrie de défense.",
+ d:{def:"La loi de programmation militaire (LPM) fixe le budget des armées sur plusieurs années.",loi:"La LPM 2024-2030 a été actualisée en 2026 (environ 436 Md€ sur la période), avec l'objectif de porter l'effort de défense à 5 % du PIB d'ici 2035.",fig:[["Budget de la défense : étapes et objectifs","vie-publique.fr","https://www.vie-publique.fr/eclairage/284741-budget-de-la-defense-les-etapes-pour-le-porter-5-du-pib"]]}},
+{lv:2,t:"Il faut durcir les règles de l'assurance chômage.",th:"Chômage",c:"Réduire la durée ou le montant des allocations, renforcer les obligations des demandeurs d'emploi.",
+ d:{def:"L'assurance chômage verse une allocation aux salariés qui perdent leur emploi, sous conditions de durée de travail.",loi:"Plusieurs réformes depuis 2019 ont durci les règles. Depuis le 1er septembre 2026, après une rupture conventionnelle, l'indemnisation des moins de 55 ans est limitée à 15 mois (contre 18).",fig:[["15 mois maximum après une rupture conventionnelle (moins de 55 ans)","code.travail.gouv.fr","https://code.travail.gouv.fr/actualite/rupture-conventionnelle-et-chomage-les-nouvelles-durees-dindemnisation-a-partir-du-1er-septembre-2026"]]}},
+{lv:3,t:"Il faut augmenter fortement le SMIC, au-delà des revalorisations automatiques.",th:"SMIC",c:"Une hausse décidée par l'État, en plus des hausses automatiques liées à l'inflation.",
+ d:{def:"Le SMIC est le salaire minimum légal. Il est revalorisé automatiquement chaque année, et en cours d'année si l'inflation dépasse 2 %.",loi:"Revalorisé de 2,41 % au 1er juin 2026, sans « coup de pouce ».",fig:[["1 867,02 € brut par mois pour 35 h (environ 1 478 € net) depuis le 1er juin 2026","info.gouv.fr","https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026"]]}},
+{lv:3,t:"Il faut supprimer le droit du sol.",th:"Nationalité",c:"Un enfant né en France de parents étrangers ne pourrait plus devenir français de ce seul fait.",
+ d:{def:"Un enfant né en France de parents étrangers peut devenir français à sa majorité s'il y a vécu (droit du sol simple) ; il est français dès la naissance si un parent est lui-même né en France (double droit du sol).",loi:"Articles 19-3 et 21-7 du Code civil. Des règles plus restrictives s'appliquent à Mayotte depuis 2018, renforcées en 2025.",fig:[]}},
+{lv:3,t:"Il faut changer de Constitution et passer à une VIe République.",th:"Constitution",c:"Remplacer la Constitution de 1958 par une nouvelle Constitution.",
+ d:{def:"Passer à une VIe République, c'est adopter une nouvelle Constitution, pas seulement réviser celle du 4 octobre 1958.",loi:"La Constitution se révise par son article 89 : par référendum, ou par le Parlement réuni en Congrès à la majorité des 3/5.",fig:[["Révision : 3/5 des suffrages exprimés au Congrès","Constitution, article 89",LEG]]}},
+{lv:3,t:"Le droit français doit primer sur le droit européen.",th:"Souveraineté",c:"En cas de conflit, la loi française l'emporterait sur les règles européennes.",
+ d:{def:"La primauté du droit européen signifie qu'en cas de conflit, la règle européenne l'emporte sur la loi nationale.",loi:"L'article 55 de la Constitution donne aux traités une autorité supérieure aux lois ; la Constitution reste au sommet. Faire primer la loi française reviendrait à remettre en cause les engagements actuels de la France dans l'UE.",fig:[["Article 55 de la Constitution","Légifrance",LEG]]}},
+{lv:3,t:"La France doit sortir du marché européen de l'électricité.",th:"Électricité",c:"Fixer les prix de l'électricité au niveau national plutôt qu'au sein du marché européen.",
+ d:{def:"Le marché européen relie les réseaux et fixe les prix de gros selon la dernière centrale appelée, souvent au gaz.",loi:"Règlement européen 2019/943. Le dispositif ARENH (vente d'électricité nucléaire à prix fixe) a pris fin le 31 décembre 2025.",fig:[]}},
+{lv:3,t:"Il faut rétablir un service militaire ou national obligatoire.",th:"Service national",c:"Un service obligatoire pour tous les jeunes, militaire ou civil.",
+ d:{def:"Le service militaire obligatoire est suspendu depuis la loi de 1997 ; seule la journée défense et citoyenneté (JDC) reste obligatoire.",loi:"Un nouveau service national, militaire et volontaire, de 10 mois, a démarré le 31 août 2026 avec 3 000 jeunes de 18 à 25 ans.",fig:[["3 000 volontaires en 2026, objectif de 50 000 par an en 2035","info.gouv.fr","https://www.info.gouv.fr/actualite/service-national-ce-qu-il-faut-retenir"]]}},
+{lv:3,t:"Il faut instaurer l'uniforme (tenue unique) à l'école.",th:"École",c:"Une tenue commune obligatoire pour les élèves, au moins à l'école ou au collège.",
+ d:{def:"La tenue unique est un vêtement commun imposé aux élèves d'un établissement.",loi:"Une expérimentation a été lancée à la rentrée 2024 dans des établissements volontaires ; il n'y a pas d'obligation nationale.",fig:[]}}
 ];
 const PF="https://presidentielle-france.fr/candidats/";
-// positions: -2 contre … +2 pour, null = non documenté
-const C=[
-{n:"Nathalie Arthaud",p:"Lutte ouvrière",s:"http://www.nathalie-arthaud.info/",g:"https://www.lutte-ouvriere.org/",gl:"Programme (lutte-ouvriere.org)",f:PF+"nathalie-arthaud/",q:"le SMIC à 2 000 euros nets par mois",qs:"franceinfo, 22 mai 2026",qk:1,v:[2,2,-2,null,null,null,null,2,null,null]},
-{n:"Gabriel Attal",p:"Renaissance",s:"https://attalpresident.fr/",g:"https://attalpresident.fr/programme",gl:"Programme 2027",f:PF+"gabriel-attal/",q:"Le soutien à l'Ukraine, ce n'est pas une opération humanitaire pour se faire plaisir, c'est notre défense à nous",qs:"franceinfo, 15 octobre 2026",qk:1,v:[-2,-2,0,2,2,2,2,-1,-2,1]},
-{n:"Nicolas Dupont-Aignan",p:"Debout la France",s:"https://www.dupontaignan.fr/",g:"https://www.debout-la-france.fr/wp-content/uploads/2022/07/100-Decisions-pour-la-France_VFIN.pdf",gl:"Programme 2022 (PDF)",f:PF+"nicolas-dupont-aignan/",q:"Baisser la TVA sur l'énergie (électricité, gaz, carburants)",qs:"programme « 100 décisions pour la France » (2022)",qk:0,v:[null,null,2,2,2,null,null,null,2,-1]},
-{n:"Raphaël Glucksmann",p:"Place publique",s:"https://glucks2027.fr/",g:"https://place-publique.eu/",gl:"L'Acte I (place-publique.eu)",f:PF+"raphael-glucksmann/",q:"Instaurer un impôt minimum sur les très hauts patrimoines",qs:"programme européen 2024, repris par sa fiche",qk:0,v:[null,2,-1,null,null,2,2,1,null,2]},
-{n:"Marine Le Pen",p:"Rassemblement national",s:"https://mlafrance.fr/",g:"https://rassemblementnational.fr/",gl:"Programmes RN (2022, 2024)",f:PF+"marine-le-pen/",q:"Baisser la TVA sur l'énergie (électricité, gaz, carburants)",qs:"mlafrance.fr, programme",qk:0,v:[2,null,2,2,2,-2,null,-2,2,-2],x:"Condamnée en appel le 7 juillet 2026 ; pourvoi en cassation en cours, elle reste éligible à ce jour."},
-{n:"David Lisnard",p:"Nouvelle Énergie",s:"https://www.lisnard2027.fr/",g:"https://www.unenouvelleenergie.fr/notre-programme/",gl:"Programme Nouvelle Énergie",f:"https://votons-2027.fr/candidats/lisnard/programme",q:"un socle de pension minimale par répartition pour tous les retraités",qs:"programme Nouvelle Énergie",qk:0,v:[-2,null,2,1,2,-1,null,-1,null,-1]},
-{n:"Jean-Luc Mélenchon",p:"La France insoumise",s:"https://melenchon.fr/",g:"https://melenchon2027.fr/programme",gl:"L'Avenir en commun 2027",f:PF+"jean-luc-melenchon/",q:"Si les gens votent pour moi et que je suis président de la République on sortira du nucléaire",qs:"21 News, 28 mai 2026",qu:"https://www.21news.be/melenchon-si-je-suis-elu-president-on-sortira-du-nucleaire/",qk:1,v:[2,2,-2,-2,-2,-2,-1,2,2,2]},
-{n:"Édouard Philippe",p:"Horizons",s:"https://www.edouardphilippe.fr/",g:"https://www.edouardphilippe.fr/programme",gl:"Programme 2027",f:PF+"edouard-philippe/",q:"Il faut admettre que l'immigration est trop importante",qs:"franceinfo, 8 octobre 2026",qk:1,v:[-2,-2,2,2,2,2,2,-2,-2,-2]},
-{n:"Bruno Retailleau",p:"Les Républicains",s:"https://avecretailleau.fr/",g:"https://avecretailleau.fr/projet",gl:"Le projet 2027",f:PF+"bruno-retailleau/",q:"Réduire fortement l'immigration, y compris légale",qs:"position affichée, fiche candidat",qk:0,v:[-2,-2,2,2,2,-1,null,-2,-2,-2]},
-{n:"Fabien Roussel",p:"Parti communiste français",s:"https://rousselfabien.com/",g:"https://fabienroussel2022.fr/",gl:"Programme 2022 (2027 à venir)",f:PF+"fabien-roussel/",q:"Augmenter fortement le SMIC et les bas salaires",qs:"programme « La France des jours heureux » (2022)",qk:0,v:[2,2,-1,2,-1,-2,null,2,2,1]},
-{n:"Marine Tondelier",p:"Les Écologistes",s:"https://marinetondelier.fr/",g:"https://marinetondelier.fr/programme-2027",gl:"Projet 2027 (557 mesures)",f:PF+"marine-tondelier/",q:"Légaliser l'aide à mourir pour les malades incurables qui la demandent",qs:"position affichée, fiche candidate",qk:0,v:[2,2,-2,-2,-2,2,2,2,2,2]},
-{n:"Éric Zemmour",p:"Reconquête",s:"https://www.ericzemmour.fr/",g:"https://www.ericzemmour.fr/",gl:"Programme (2022, 2027 à venir)",f:PF+"eric-zemmour/",q:"Réduire fortement l'immigration, y compris légale",qs:"programme 2022",qk:0,v:[-2,-2,2,2,2,-1,-2,-2,2,-2]}
+const GA="https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",GR="https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf";
+const RP="https://fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions",DLF="https://www.debout-la-france.fr/projet/";
+const _=null;
+// positions : -2 contre … +2 pour, null = non documenté. Ordre des 24 sujets = ordre de Q.
+const CALL=[
+{n:"Nathalie Arthaud",p:"Lutte ouvrière",s:"http://www.nathalie-arthaud.info/",g:"https://www.lutte-ouvriere.org/",gl:"Programme (lutte-ouvriere.org)",f:PF+"nathalie-arthaud/",q:"le SMIC à 2 000 euros nets par mois",qs:"franceinfo, 22 mai 2026",qk:1,
+ v:[2,2,-2,_,_,_,_,2,_,_, _,_,_,_,_,_,_, 2,_,_,-1,_,_,_]},
+{n:"Gabriel Attal",p:"Renaissance",s:"https://attalpresident.fr/",g:"https://attalpresident.fr/programme",gl:"Programme 2027 (173 mesures)",f:PF+"gabriel-attal/",q:"Le soutien à l'Ukraine, ce n'est pas une opération humanitaire pour se faire plaisir, c'est notre défense à nous",qs:"franceinfo, 15 octobre 2026",qk:1,
+ v:[0,-2,0,2,1,2,2,-1,0,-1, 2,0,2,2,_,1,1, _,_,0,_,_,1,_]},
+{n:"Nicolas Dupont-Aignan",p:"Debout la France",s:"https://www.dupontaignan.fr/",g:"https://www.debout-la-france.fr/notre-projet/",gl:"Projet 2027 (par thèmes)",f:PF+"nicolas-dupont-aignan/",q:"Baisser la TVA sur l'énergie (électricité, gaz, carburants)",qs:"programme « 100 décisions pour la France » (2022)",qk:0,
+ v:[1,_,2,2,2,-2,-2,_,2,-2, 0,2,1,-2,1,2,_, 1,2,0,2,2,2,2]},
+{n:"Raphaël Glucksmann",p:"Place publique",s:"https://glucks2027.fr/",g:"https://place-publique.eu/pages/6mRSwq5tuSrSi68Cw1IADX/l-acte-i",gl:"Acte I et Révolution écologique (2026)",f:PF+"raphael-glucksmann/",q:"Nous investirons, sur la durée du quinquennat, 200 milliards d'euros d'argent public",qs:"livret « Révolution écologique », novembre 2026",qu:GR,qk:0,
+ v:[2,1,-2,1,-1,2,2,1,2,2, -1,-1,0,2,_,1,-2, 1,_,1,-2,0,0,_]},
+{n:"Marine Le Pen",p:"Rassemblement national",s:"https://mlafrance.fr/",g:"https://mlafrance.fr/programme",gl:"Programme 2022 (2027 à venir)",f:PF+"marine-le-pen/",q:"Baisser la TVA sur l'énergie (électricité, gaz, carburants)",qs:"mlafrance.fr, programme",qk:0,
+ v:[2,0,2,2,2,-2,_,-2,2,-2, 0,2,_,-2,0,2,_, _,2,_,_,2,_,2],x:"Condamnée en appel le 7 juillet 2026 ; pourvoi en cassation en cours, elle reste éligible à ce jour."},
+{n:"David Lisnard",p:"Nouvelle Énergie",s:"https://www.lisnard2027.fr/",g:"https://www.unenouvelleenergie.fr/notre-programme/",gl:"Programme Nouvelle Énergie",f:"https://votons-2027.fr/candidats/lisnard/programme",q:"un socle de pension minimale par répartition pour tous les retraités",qs:"programme Nouvelle Énergie",qk:0,
+ v:[-2,-2,2,2,2,0,2,-2,2,-2, 2,2,2,-1,-2,2,1, _,1,-1,1,_,_,_]},
+{n:"Jean-Luc Mélenchon",p:"La France insoumise",s:"https://melenchon.fr/",g:"https://melenchon2027.fr/programme",gl:"L'Avenir en commun 2027",f:PF+"jean-luc-melenchon/",q:"Si les gens votent pour moi et que je suis président de la République on sortira du nucléaire",qs:"21 News, 28 mai 2026",qu:"https://www.21news.be/melenchon-si-je-suis-elu-president-on-sortira-du-nucleaire/",qk:1,
+ v:[2,2,-2,-2,-2,0,-1,2,2,2, -2,-2,-2,2,2,-1,-2, 2,_,2,1,2,2,-2]},
+{n:"Édouard Philippe",p:"Horizons",s:"https://www.edouardphilippe.fr/",g:"https://www.edouardphilippe.fr/programme",gl:"Programme 2027",f:PF+"edouard-philippe/",q:"Il faut admettre que l'immigration est trop importante",qs:"franceinfo, 8 octobre 2026",qk:1,
+ v:[-2,-2,2,2,2,2,2,-2,-2,-1, 2,1,2,2,1,1,2, _,0,_,_,-1,2,0]},
+{n:"Bruno Retailleau",p:"Les Républicains",s:"https://avecretailleau.fr/",g:"https://avecretailleau.fr/projet",gl:"Le projet 2027",f:PF+"bruno-retailleau/",q:"Supprimer le droit du sol.",qs:"projet 2027, thème immigration",qu:"https://avecretailleau.fr/projet/theme/immigration",qk:0,
+ v:[0,-2,2,2,2,0,_,-2,0,-2, 2,2,2,-2,2,_,2, _,2,0,-1,-1,_,2]},
+{n:"Fabien Roussel",p:"Parti communiste français",s:"https://fabienroussel2027.fr/",g:RP,gl:"Propositions 2027",f:PF+"fabien-roussel/",q:"Porter le SMIC à 2 200 € brut",qs:"propositions 2027",qu:RP,qk:0,
+ v:[2,2,-1,2,-1,0,_,2,2,1, -2,-1,-2,2,2,-2,-2, 2,_,_,_,2,_,_]},
+{n:"Marine Tondelier",p:"Les Écologistes",s:"https://marinetondelier.fr/",g:"https://marinetondelier.fr/programme-2027",gl:"Projet 2027 (557 mesures)",f:PF+"marine-tondelier/",q:"",qs:"",qk:0,
+ v:[2,2,-2,-2,-2,2,2,2,2,2, _,_,_,_,_,_,_, _,_,_,_,_,_,_],
+ out:"A annoncé le 30 novembre 2026 un accord avec La France insoumise pour « faire campagne pour que Jean-Luc Mélenchon gagne » ; sa candidature dépend du vote des adhérent·e·s des Écologistes (10 au 13 décembre). Elle n'est donc plus comparée dans le quiz.",
+ ou:"https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html"},
+{n:"Éric Zemmour",p:"Reconquête",s:"https://www.ericzemmour.fr/",g:"https://www.ericzemmour.fr/priorites",gl:"Priorités (2027 à venir)",f:PF+"eric-zemmour/",q:"Arrêter l'immigration légale et illégale en reprenant le contrôle de nos frontières.",qs:"ericzemmour.fr, priorités",qu:"https://www.ericzemmour.fr/priorites",qk:0,
+ v:[-2,-2,2,2,2,-1,-2,-2,2,-2, _,2,2,_,_,_,_, _,_,_,_,_,_,_]}
 ];
+const C=CALL.filter(c=>!c.out);
+// Sources par sujet : [extrait, lien, précision, 1 = résumé et non citation]. Relevé sur les pages officielles le 6/12/2026.
+const AT="https://attalpresident.fr/programme/mesures/",EP="https://www.edouardphilippe.fr/programme/",ML="https://melenchon2027.fr/programme/livre/",BR="https://avecretailleau.fr/projet/",NE="https://www.unenouvelleenergie.fr/",MLP="https://mlafrance.fr/programme",EZ="https://www.ericzemmour.fr/priorites";
+const SRC={
+"Gabriel Attal":{0:["Supprimer l'âge légal de départ et ne garder que la durée de cotisation",AT+"retraite-duree-cotisation"],2:["mettre en place une immigration choisie par système à points",AT+"immigration-systeme-a-points"],3:["sécuriser le programme de 14 EPR",AT+"plan-messmer-2"],4:["faire construire de nouvelles places de prison par une loi d'exception",AT+"prisons-operation-interet-national"],5:["augmenter la part européenne des achats de défense français",AT+"preference-europeenne-defense"],7:["Encourager la semaine en quatre jours là où c'est possible, à nombre d'heures mensuelles constant",AT+"semaine-quatre-jours"],8:["Une journée par an consacrée à des référendums sur les grands choix du pays",AT+"journee-referendaire-annuelle"],9:["Une écologie qui propose des solutions plutôt que des punitions",AT+"diviser-par-deux-les-emissions"],10:["Supprimer cent mille postes dans l'État et les collectivités, par départs volontaires et non-remplacement",AT+"cent-mille-postes-en-moins"],11:["s'engage à ne pas augmenter la fiscalité sur l'héritage",AT+"aucune-hausse-impot-heritage"],12:["un effort de 150 milliards d'euros d'économies",AT+"cent-mille-postes-en-moins"],13:["L'hydraulique, le solaire, l'éolien […] doivent accélérer aussi",AT+"plan-messmer-2"],15:["La souveraineté ne se décrète pas, elle se finance",AT+"livre-blanc-defense-2027"],16:["Une réforme de l'assurance chômage qui […] dégage cinq milliards d'euros d'économies",AT+"reforme-assurance-chomage-cinq-milliards"],19:["Une grande réforme institutionnelle, la plus importante depuis 1958, soumise au vote des Français",AT+"reforme-institutionnelle-referendum"],22:["Chaque jeune donne au moins un mois de son temps […] avant ses 25 ans",AT+"mois-engagement-civique-jeunes"]},
+"Édouard Philippe":{0:["Porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans",EP+"retraites"],1:["supprimer l'impôt sur la fortune immobilière (IFI) sur ces logements",EP+"logement"],2:["Diviser l'immigration légale par deux",EP+"immigration"],3:["lancer 8 EPR supplémentaires, en plus des 6 déjà prévus",EP+"energie"],4:["Construire 30 000 places de prison pour les peines courtes",EP+"justice"],5:["une France capable de se défendre au sein d'une Europe plus forte",EP+"defense"],6:["La France prendra toute sa part dans le soutien financier et opérationnel à l'Ukraine",EP+"defense"],7:["permettre aux entreprises de fixer librement leur temps de travail",EP+"travail"],9:["investir dans le nucléaire, l'électrification, la rénovation et le fret plutôt que multiplier les contraintes",EP+"energie"],10:["Réduire de 250 000 le nombre de postes de fonctionnaires sur le quinquennat",EP+"comptes-publics"],11:["doubler les plafonds de donation du vivant aux enfants et aux petits-enfants",EP+"entreprises"],12:["Ramener le déficit sous 2,5 % […], soit près de 150 milliards d'économies",EP+"comptes-publics"],13:["Relancer le nucléaire et développer les renouvelables là où elles sont efficaces",EP+"energie"],14:["Régulation de l'installation des médecins si la concertation échoue",EP+"sante"],15:["une nouvelle loi de programmation militaire (LPM), celle de la massification",EP+"defense"],16:["Limiter à 12 mois l'indemnisation chômage des moins de 50 ans",EP+"travail"],18:["propose d'y suspendre le droit du sol",EP+"immigration"],21:["Faire de l'Europe une puissance énergétique",EP+"energie"],22:["Le rétablissement d'un service national obligatoire et universel",EP+"defense"],23:["laisser ce choix à chaque établissement",EP+"ecole"]},
+"Jean-Luc Mélenchon":{0:["Abroger la réforme Macron passant l'âge de départ à la retraite à 64 ans",ML+"mettre-en-securite-sociale/chapitre1"],1:["Rétablir et renforcer l'impôt de solidarité sur la fortune (ISF)",ML+"une-economie-au-service-des-besoins/chapitre2"],3:["arrêter le programme de nouveau nucléaire (EPR2)",ML+"pour-une-bifurcation-ecologique-et-sociale/chapitre3"],4:["Sortir de la logique du tout carcéral",ML+"fonder-la-6e-republique/chapitre2"],5:["La précision et l'organisation de la clause de défense mutuelle entre États membres",ML+"un-monde-ordonne/chapitre1"],7:["passer aux 32 heures dans les métiers pénibles ou de nuit",ML+"mettre-en-securite-sociale/chapitre1"],8:["Instaurer le référendum d'initiative citoyenne (RIC)",ML+"fonder-la-6e-republique/chapitre1"],9:["Supprimer les lignes aériennes intérieures quand l'alternative en train est inférieure à quatre heures",ML+"pour-une-bifurcation-ecologique-et-sociale/chapitre3"],10:["recruter davantage de fonctionnaires",ML+"fonder-la-6e-republique/chapitre2"],11:["Augmenter les droits de succession sur les plus hauts patrimoines",ML+"une-economie-au-service-des-besoins/chapitre2"],12:["La dette publique est instrumentalisée pour justifier les saignées budgétaires à répétition",ML+"une-economie-au-service-des-besoins/chapitre3"],13:["Planifier le passage à 100 % d'énergies renouvelables",ML+"pour-une-bifurcation-ecologique-et-sociale/chapitre3"],14:["Réguler l'installation des médecins",ML+"le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"],15:["Rejeter le tribut, exigé par les États-Unis, de 5 % du PIB consacré aux dépenses de défense",ML+"un-monde-ordonne/chapitre2"],16:["Annuler les réformes Macron sur l'éligibilité et les méthodes de calcul",ML+"mettre-en-securite-sociale/chapitre1"],17:["Porter immédiatement le SMIC mensuel à 1 700 euros net",ML+"une-economie-au-service-des-besoins/chapitre2"],19:["Passer à une 6e République",ML+"fonder-la-6e-republique/chapitre1"],20:["elle appliquera, en revanche, sans aucune concession, le programme choisi démocratiquement par son peuple",ML+"un-monde-ordonne/chapitre1"],21:["La sortie coordonnée du marché européen de l'énergie",ML+"un-monde-ordonne/chapitre1"],22:["Mettre en place une conscription citoyenne de neuf mois",ML+"le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"],23:["Mettre fin à l'expérimentation de l'uniforme",ML+"le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"]},
+"Bruno Retailleau":{0:["Pouvoir partir dès 63 ans, à 65 ans pour un taux plein garanti",BR+"theme/retraites"],2:["Limiter strictement l'immigration de travail",BR+"theme/immigration"],3:["Construire les EPR2 dans les coûts et délais prévus",BR+"theme/electricite"],4:["Les peines plancher, la réforme de l'excuse de minorité, l'expulsion des étrangers condamnés",BR+"theme/institutions"],5:["L'Europe n'est pas un alibi : c'est un levier quand elle protège, une ligne rouge quand elle empêche de protéger",BR+"faq"],7:["Depuis quarante ans, on a promis aux Français qu'ils vivraient mieux en travaillant moins",BR+"theme/travail"],8:["Abaisser le seuil du référendum d'initiative partagée",BR+"theme/institutions"],9:["Supprimer le principe de précaution par référendum",BR+"theme/institutions"],10:["150 000 départs non remplacés et 150 000 agents redéployés grâce à l'IA","https://www.politiquematin.fr/debat-ia-bfmtv-retailleau-150000-postes-fonctionnaires-4-decembre-2026","débat BFMTV du 4/12/2026",1],11:["allègement de la fiscalité des successions pour les classes moyennes",BR+"faq"],12:["Réduire le déficit pour retrouver notre souveraineté – 146 Md€",BR+"theme/comptes-publics"],13:["Nous abrogerons immédiatement le volet électricité de la PPE 3",BR+"theme/electricite"],14:["Le projet mise sur la régulation de l'installation là où l'offre manque",BR+"faq"],16:["Réduire les durées et plafonner les allocations chômage",BR+"theme/travail"],18:["Supprimer le droit du sol",BR+"theme/immigration"],19:["Dès mon élection, je soumettrai au peuple une révision de notre Constitution",BR+"theme/institutions"],20:["Le droit de l'Union restera au-dessus de nos lois, sinon ce serait un Frexit juridique dont je ne veux pas",BR+"theme/institutions"],21:["Le projet distingue ce qui se négocie (prix de l'électricité, clauses miroirs, préférence européenne)",BR+"faq"],23:["l'uniforme généralisé au collège",BR+"faq"]},
+"David Lisnard":{0:["la norme de l'âge légal de 65 ans est un impératif national urgent",NE+"notre-programme/reussir-une-nouvelle-ambition-francaise/"],1:["supprimer les droits de mutation, l'IFI et les droits de succession en ligne directe",NE+"questions/quel-candidat-veut-supprimer-les-droits-de-succession/"],2:["Diviser par huit la délivrance de titres de séjour",NE+"notre-programme/immigration/"],3:["construction d'EPR de nouvelle génération, déploiement de mini-réacteurs nucléaires",NE+"notre-programme/generer-un-renouveau-civique/"],4:["rétablir les peines planchers pour les récidivistes",NE+"notre-programme/securite/"],5:["Ni le fédéralisme ni le repli vers des États-Nations isolés ne sont des solutions",NE+"notre-programme/etre-maitre-de-notre-destin/"],6:["l'urgence pour l'Ukraine, c'est d'envoyer des armes",NE+"questions/quelle-est-la-position-de-david-lisnard-sur-la-guerre-en-ukraine/"],7:["les incitations à travailler davantage doivent stimuler la capacité de croissance française",NE+"notre-programme/reussir-une-nouvelle-ambition-francaise/"],8:["un véritable référendum d'initiative populaire",NE+"questions/quel-candidat-propose-des-referendums/"],9:["bien plus que sur la décroissance, les contraintes et les anathèmes",NE+"notre-programme/generer-un-renouveau-civique/"],10:["en ne remplaçant plus l'ensemble des cinq cent mille départs annuels",NE+"questions/quel-candidat-veut-reduire-le-nombre-de-fonctionnaires/"],11:["la transmission des entreprises doit être totalement libérée des droits de succession",NE+"questions/quel-candidat-veut-supprimer-les-droits-de-succession/"],12:["il est possible de les réduire de 8 points de PIB en 10 ans",NE+"notre-programme/etre-maitre-de-notre-destin/"],13:["mettre un terme à cette gabegie en faisant rentrer ces projets dans le droit commun",NE+"notre-programme/generer-un-renouveau-civique/"],14:["garantir la liberté d'installation des médecins, sans contrainte",NE+"questions/comment-david-lisnard-compte-t-il-lutter-contre-les-deserts-medicaux/"],15:["il faut augmenter le budget de la défense […] c'est incontournable",NE+"questions/quel-candidat-veut-renforcer-l-armee/"],16:["Dégressivité, et puis parallèlement renforcer la vraie formation",NE+"questions/quel-candidat-veut-reformer-l-assurance-chomage/"],18:["Mettre fin à l'automaticité du droit du sol",NE+"notre-programme/immigration/"],19:["Pour un fonctionnement rénové des institutions de la Vème République",NE+"notre-programme/etre-maitre-de-notre-destin/"],20:["revoir partiellement la hiérarchie des normes",NE+"notre-programme/etre-maitre-de-notre-destin/"]},
+"Marine Le Pen":{0:["Refuser tout allongement de l'âge de départ à la retraite",MLP,"programme 2022"],1:["Supprimer l'IFI […] et créer un IFF, impôt sur la fortune financière",MLP,"programme 2022"],2:["Mettre fin à l'immigration de peuplement et au regroupement familial",MLP,"programme 2022"],4:["Rétablir les peines planchers",MLP,"programme 2022"],8:["Instaurer le Référendum d'Initiative Citoyenne",MLP,"programme 2022"],10:["Supprimer les ARS et réduire à 10 % les postes administratifs dans les hôpitaux",MLP,"programme 2022"],11:["Supprimer les impôts sur l'héritage direct pour les familles modestes et les classes moyennes",MLP,"programme 2022"],13:["Arrêter les projets éoliens et démanteler progressivement les parcs existants",MLP,"programme 2022"],14:["Agir contre les déserts médicaux grâce à des incitations financières fortes",MLP,"programme 2022"],15:["Porter le budget de la défense à 55 milliards d'euros à l'horizon 2027",MLP,"programme 2022"],18:["Supprimer le droit du sol",MLP,"programme 2022"],21:["Sortir du marché européen de l'électricité pour retrouver des prix décents",MLP,"programme 2022"],23:["l'instauration d'un uniforme au primaire et au collège",MLP,"programme 2022"]},
+"Éric Zemmour":{1:["la fin des droits de succession et de l'impôt sur la fortune",EZ],2:["Arrêter l'immigration légale et illégale en reprenant le contrôle de nos frontières",EZ],4:["construction de 100 000 places de prison en 24 mois",EZ],11:["la fin des droits de succession et de l'impôt sur la fortune",EZ],12:["Nous avons le seul programme de baisses des dépenses qui permette de combler le déficit public","https://www.ericzemmour.fr/"]},
+"Fabien Roussel":{0:["demande l'abrogation totale de la réforme de 2023","https://fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans"],1:["L'impôt sur la fortune sera rétabli","https://www.pcf.fr/moyen_1","programme 2022"],3:["la construction de 20 EPR2 et de 12 petits réacteurs d'ici 2050",RP],5:["une sécurité européenne indépendante, fondée sur la coopération et la sécurité collective",RP],7:["La semaine de travail passera à 32 heures, sans diminution de salaires","https://www.pcf.fr/objectif_1","programme 2022"],10:["RECRUTEMENT DE 500 000 FONCTIONNAIRES","https://www.pcf.fr/"],11:["Sa progressivité sera fortement accentuée","https://www.pcf.fr/moyen_1","programme 2022"],12:["exigera donc des dépenses de l'ordre de 300 milliards, chaque année","https://www.pcf.fr/moyen_1","programme 2022"],13:["en s'appuyant autant sur les énergies renouvelables que sur le nucléaire",RP],14:["un·e médecin ne devra s'installer que si un·e autre part à la retraite","https://www.pcf.fr/objectif_2","programme 2022"],15:["propose de geler les budgets militaires","https://fabienroussel2027.fr/pages/1Ni5oujyvBwkMrkTRjSRVv/gel-des-budgets-militaires"],16:["Les demandeuses et demandeurs d'emploi retrouveront leurs droits","https://www.pcf.fr/objectif_1","programme 2022"],17:["Porter le SMIC à 2 200 € brut",RP],21:["Pour baisser les prix de 30 %, il propose de sortir de ce marché",RP]},
+"Nicolas Dupont-Aignan":{0:["Maintenir l'âge minimum de départ à la retraite et la durée de cotisations aux niveaux actuels",DLF+"retraites/"],2:["Limiter strictement le regroupement familial",DLF+"immigration-et-assimilation/"],3:["Les programmes de construction des EPR2 et de déploiement des petits réacteurs modulaires",DLF+"economie-travail/"],4:["Réinstaurer et élargir les peines plancher",DLF+"justice/"],5:["Remplacer l'Union européenne par une communauté des nations libres",DLF+"affaires-europeennes/"],6:["Mettre fin aux aides à l'Ukraine",DLF+"economie-travail/"],8:["Instaurer le référendum d'initiative citoyenne constituant (RIC)",DLF+"refonder-et-moraliser-notre-democratie/"],9:["tombés sous les fourches croisées d'une écologie punitive",DLF+"environnement-energie/"],10:["Supprimer progressivement les agences d'État : ADEME, ARS…",DLF+"economie-travail/"],11:["Supprimer les droits de succession sur la résidence principale",DLF+"economie-travail/"],12:["il est possible d'économiser 40 milliards par an au terme de 5 ans",DLF+"economie-travail/"],13:["Supprimer les aides de l'État à l'installation des éoliennes et des panneaux solaires",DLF+"economie-travail/"],14:["s'engageront à s'installer dans une zone sous-dotée pendant leurs 5 premières années",DLF+"sante/"],15:["augmenter notre budget de défense pour atteindre […] 2,5 % du PIB",DLF+"defense/"],17:["Augmenter le SMIC à 1600 euros net",DLF+"economie-travail/"],18:["Supprimer le droit du sol via un référendum",DLF+"immigration-et-assimilation/"],19:["L'esprit de la Ve République a été trahi par les partis",DLF+"refonder-et-moraliser-notre-democratie/"],20:["Rétablir la primauté du droit national sur le droit européen",DLF+"affaires-europeennes/"],21:["Sortir du marché européen de l'électricité en rétablissant un prix national",DLF+"affaires-europeennes/"],22:["Instaurer un service national civique obligatoire de trois mois",DLF+"defense/"],23:["Uniforme obligatoire, niveau de langage minimum et vouvoiement",DLF+"instruction-publique/"]},
+"Raphaël Glucksmann":{0:["Abroger la réforme Macron de 2023",GA,"Acte I"],1:["contribution exceptionnelle pour l'investissement climatique sur les plus hauts patrimoines",GR,"Révolution écologique, 2026"],2:["Abroger la loi immigration de 2024",GA,"Acte I"],3:["Conforter le rôle du nucléaire […] et la construction à temps de nouvelles unités",GA,"Acte I"],4:["Lutter contre la surpopulation carcérale en adaptant les peines aux profils des détenus",GA,"Acte I"],5:["la France doit devenir le pilier et le moteur d'une défense européenne intégrée",GA,"Acte I"],6:["Augmenter drastiquement l'aide militaire à l'Ukraine",GA,"Acte I"],8:["Instaurer un droit d'initiative citoyenne, permettant de déclencher […] des référendums",GA,"Acte I"],9:["nous mettrons fin aux exonérations fiscales sur le carburant pour les vols intérieurs",GR,"Révolution écologique, 2026"],10:["recruter là où les besoins sont criants",GA,"Acte I"],11:["rééquilibrer la répartition de la taxation entre le travail, le capital, l'héritage et les retraites",GA,"Acte I"],12:["Assainir durablement les finances publiques par une trajectoire crédible de désendettement",GA,"Acte I"],13:["au moins doubler, d'ici 2035, les capacités installées de production d'énergie renouvelable",GR,"Révolution écologique, 2026"],15:["La liberté de la France a un prix, nous allons l'assumer",GA,"Acte I"],16:["Abroger la réforme Macron de l'assurance chômage",GA,"Acte I"],17:["Augmenter le SMIC à 1600 euros net dans les deux ans",GA,"Acte I"],19:["une assemblée constituante pour changer la Constitution",GA,"Acte I"],20:["notre ambition fédérale pour l'Europe",GA,"Acte I"],21:["Fixer une partie de la facture […] sur le coût de production […] et non plus sur un prix de marché",GA,"Acte I"],22:["recréer un rite de passage républicain et universel autour de la majorité pour remplacer le service militaire",GA,"Acte I"]},
+"Nathalie Arthaud":{17:["le SMIC à 2 000 euros nets par mois","","franceinfo, 22/05/2026"],20:["Le rétablissement des frontières nationales se traduirait par une régression économique et sociale","https://www.lutte-ouvriere.org/portail/qui-sommes-nous/qui-sommes-nous-europe","texte de Lutte ouvrière"]}
+};
+
 // Maturité du programme au 6/12/2026 (constat sans jugement) : 3 = programme 2027 publié, 2 = en construction, 1 = pas encore de programme 2027
 const MAT={
 "Gabriel Attal":[3,"Programme 2027 publié (173 mesures)"],
@@ -312,12 +418,12 @@ const MAT={
 "Jean-Luc Mélenchon":[3,"L'Avenir en commun 2027 publié"],
 "Bruno Retailleau":[3,"Projet 2027 publié, par thèmes"],
 "David Lisnard":[3,"Programme 2027 publié par son mouvement (site de campagne pas encore ouvert)"],
-"Marine Tondelier":[3,"Projet 2027 du parti publié (557 mesures), investiture en cours"],
+"Marine Tondelier":[3,"Projet 2027 du parti publié (557 mesures) ; soutien annoncé à Jean-Luc Mélenchon le 30/11/2026"],
 "Raphaël Glucksmann":[2,"« Acte I » publié, la suite est annoncée"],
 "Nicolas Dupont-Aignan":[2,"Projet 2027 publié thème par thème, pas encore complet"],
 "Marine Le Pen":[1,"Pas encore de programme 2027 : positions de 2022 et 2024"],
 "Éric Zemmour":[1,"Pas encore de programme 2027 : positions de 2022"],
-"Fabien Roussel":[1,"Pas encore de programme 2027 : positions de 2022"],
+"Fabien Roussel":[2,"Propositions 2027 publiées (fabienroussel2027.fr), programme complet à venir"],
 "Nathalie Arthaud":[1,"Pas de programme 2027 dédié : programme permanent de Lutte ouvrière"]
 };
 const MATL=["","Pas encore publié","En construction","Programme 2027 publié"];
@@ -358,17 +464,18 @@ const COH={
  ["Fonctionnaires","500 000 départs par an non tous remplacés","FAQ Nouvelle Énergie","https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reduire-le-nombre-de-fonctionnaires/","440 000","chiffre donné auparavant (presse)","https://electionpresidentielle2027.com/actu/programme-lisnard-2027-economies-csg-retraites/","↗"],
  ["Retraites","âge légal à 65 ans","programme","https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/","relèvement de l'âge, FAQ alignée sur 65 ans le 27/11/2026","BFMTV, 22/11/2026 (Économie Matin)","https://www.economiematin.fr/david-lisnard-retraites-capitalisation-65-ans-bfmtv","≈"]],
  ""],
-"Fabien Roussel":[2,"Le montant du SMIC a changé plusieurs fois ; programme 2027 pas encore arrêté.",[
- ["SMIC","1 500 € net","programme 2022","https://fabienroussel2022.fr/","2 000 € brut (≈ 1 560 € net), puis 1 700 € net selon les sources","Fête de l'Humanité 2025, fiches 2026 (L'Hémicycle)","https://lhemicycle.com/candidat/fabien-roussel/","≠"],
- ["Retraites","retour à 60 ans","programme 2022","https://fabienroussel2022.fr/","retour à 60 ans","fiches 2026 (France-Vote)","https://www.france-vote.fr/candidats/fabien-roussel","="]],
- ""],
+"Fabien Roussel":[3,"Montant du SMIC relevé au fil du temps, de façon assumée ; mêmes positions sur les retraites.",[
+ ["SMIC","1 500 € net","programme 2022 « La France des jours heureux »","","2 200 € brut (≈ 1 740 € net)","propositions 2027","https://fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions","↗"],
+ ["Retraites","abrogation de la réforme 2023 et retour à 60 ans","propositions 2027","https://fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans","retour à 60 ans","programme 2022 (France-Vote)","https://www.france-vote.fr/candidats/fabien-roussel","="]],
+ "Un montant de 1 700 € net cité par un site tiers n'a pas été retenu. Programme 2027 complet pas encore publié."],
 "Marine Le Pen":[1,"Écarts sur les retraites, y compris au sein du RN.",[
  ["Retraites","retour à 62 ans (60 ans pour les carrières longues)","débat du Medef, 27/08/2026 (JDN)","https://www.journaldunet.com/business/action-publique/1554113-marine-le-pen-maintient-le-retour-a-la-retraite-a-62-ans/","départ entre 60 et 62 ans selon l'âge du premier emploi","présentation du RN, 17/11/2026 (Senioractu)","https://www.senioractu.com/Retraites-au-RN-Bardella-et-Le-Pen-ne-sont-plus-d-accord-sur-votre-age-de-depart_a27759.html","≠"],
  ["Retraites (RN)","maintien du retour à 62 ans","Marine Le Pen","https://www.journaldunet.com/business/action-publique/1554113-marine-le-pen-maintient-le-retour-a-la-retraite-a-62-ans/","abandon de la mesure, au profit de la capitalisation","Jordan Bardella (L'Essentiel de l'Éco)","https://lessentieldeleco.fr/8209-bardella-le-pen-la-rupture-est-consommee/","≠"]],
  "Pas encore de programme 2027."],
-"Raphaël Glucksmann":[0,"Pas assez de chiffres : l'« Acte I » (42 chantiers) n'est pas chiffré.",[
- ["Hauts patrimoines","effort fiscal ciblé, sans taux","Acte I","https://place-publique.eu/pages/6mRSwq5tuSrSi68Cw1IADX/l-acte-i","2 % sur les multimillionnaires","article de 2025 (Regards)","https://regards.fr/glucksmann-la-longue-route-vers-la-social-democratie/","…"]],
- "La suite du projet est annoncée."],
+"Raphaël Glucksmann":[3,"Les deux documents publiés vont dans le même sens ; le projet reste peu chiffré.",[
+ ["Hauts patrimoines","« effort fiscal nouveau, ciblé sur les très hauts patrimoines », sans montant","Acte I (2025)",GA,"contribution exceptionnelle d'une seule année, 50 Md€","Révolution écologique (novembre 2026)",GR,"↗"],
+ ["Nucléaire","« la construction à temps de nouvelles unités »","Acte I (2025)",GA,"« Nous prolongerons et sécuriserons les réacteurs nucléaires existants »","Révolution écologique (novembre 2026)",GR,"≈"]],
+ "D'autres mesures et leur chiffrage sont annoncés « dans les prochaines semaines » (novembre 2026)."],
 "Nicolas Dupont-Aignan":[0,"Pas assez de chiffres comparables : projet publié thème par thème.",[],
  "Seul le livret « Immigration et assimilation » (27 mesures, mars 2026) est publié en entier."],
 "Éric Zemmour":[0,"Pas encore de chiffres 2027 publiés.",[
@@ -380,7 +487,7 @@ const cohTag=n=>{const m=COH[n];if(!m)return"";const k=m[0];const c=["background
 const VERD={"=":"identique","≈":"compatible","↗":"changement assumé","≠":"chiffres différents","…":"annoncé, pas encore écrit"};
 const cohDetail=n=>{const m=COH[n];if(!m)return"";return `<p class="note" style="margin:6px 0">${esc(m[1])}${m[3]?" "+esc(m[3]):""}</p>${m[2].length?`<table class="cmp coh"><thead><tr><th>Mesure</th><th>Source 1</th><th>Source 2</th><th>Verdict</th></tr></thead><tbody>${m[2].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}<small>${r[3]?`<a href="${r[3]}">${esc(r[2])}</a>`:esc(r[2])}</small></td><td>${esc(r[4])}<small>${r[6]?`<a href="${r[6]}">${esc(r[5])}</a>`:esc(r[5])}</small></td><td><b>${esc(r[7])}</b> ${VERD[r[7]]}</td></tr>`).join("")}</tbody></table>`:""}`};
 document.querySelectorAll(".maj").forEach(e=>e.textContent=MAJ);
-const ALL=[["Nathalie Arthaud","Lutte ouvrière","http://www.nathalie-arthaud.info/"],["François Asselineau","Union populaire républicaine"],["Gabriel Attal","Renaissance","https://attalpresident.fr/"],["Delphine Batho","Génération écologie"],["Olivier Becht","Sans étiquette"],["Xavier Bertrand","Nous France","https://nousfrance.fr/"],["Augustin Billetdoux","Sans étiquette"],["Juan Branco","Les Ruches"],["Bernard Cazeneuve","Sans étiquette (La Convention)","https://bc2027.fr/"],["Joël Chevé","La France adulte"],["Christian Collovati","Sans étiquette"],["Dominique de Villepin","La France humaniste"],["Nicolas Dupont-Aignan","Debout la France","https://www.dupontaignan.fr/"],["Sylvain Pierre Durif","Sans étiquette"],["Clara Egger","Solution démocratique"],["Raphaël Glucksmann","Place publique","https://glucks2027.fr/"],["Anasse Kazib","Révolution permanente"],["Selma Labib","NPA-Révolutionnaires"],["Francis Lalanne","Sans étiquette"],["Jean Lassalle","Résistons"],["Marine Le Pen","Rassemblement national","https://mlafrance.fr/"],["Jean-François Legendre","À nous maintenant"],["David Lisnard","Nouvelle Énergie","https://www.lisnard2027.fr/"],["Mira Markovic","Parti animaliste"],["Benoît Mathieu","Sans étiquette"],["Jean-Luc Mélenchon","La France insoumise","https://melenchon.fr/"],["Antoine Mikolajczak","Équinoxe"],["Manolo Mlekuz","Trajectoire"],["Édouard Philippe","Horizons","https://www.edouardphilippe.fr/"],["Florian Philippot","Les Patriotes"],["Gilles Platret","Sans étiquette"],["Natacha Polony","Sans étiquette"],["Bruno Retailleau","Les Républicains","https://avecretailleau.fr/"],["Teddy Riner","Sans étiquette"],["Erwan Rohou","Mouvement écologiste indépendant"],["Fabien Roussel","Parti communiste français","https://rousselfabien.com/"],["Marine Tondelier","Les Écologistes","https://marinetondelier.fr/"],["Éric Zemmour","Reconquête","https://www.ericzemmour.fr/"]];
+const ALL=[["Nathalie Arthaud","Lutte ouvrière","http://www.nathalie-arthaud.info/"],["François Asselineau","Union populaire républicaine"],["Gabriel Attal","Renaissance","https://attalpresident.fr/"],["Delphine Batho","Génération écologie"],["Olivier Becht","Sans étiquette"],["Xavier Bertrand","Nous France","https://nousfrance.fr/"],["Augustin Billetdoux","Sans étiquette"],["Juan Branco","Les Ruches"],["Bernard Cazeneuve","Sans étiquette (La Convention)","https://bc2027.fr/"],["Joël Chevé","La France adulte"],["Christian Collovati","Sans étiquette"],["Dominique de Villepin","La France humaniste"],["Nicolas Dupont-Aignan","Debout la France","https://www.dupontaignan.fr/"],["Sylvain Pierre Durif","Sans étiquette"],["Clara Egger","Solution démocratique"],["Raphaël Glucksmann","Place publique","https://glucks2027.fr/"],["Anasse Kazib","Révolution permanente"],["Selma Labib","NPA-Révolutionnaires"],["Francis Lalanne","Sans étiquette"],["Jean Lassalle","Résistons"],["Marine Le Pen","Rassemblement national","https://mlafrance.fr/"],["Jean-François Legendre","À nous maintenant"],["David Lisnard","Nouvelle Énergie","https://www.lisnard2027.fr/"],["Mira Markovic","Parti animaliste"],["Benoît Mathieu","Sans étiquette"],["Jean-Luc Mélenchon","La France insoumise","https://melenchon.fr/"],["Antoine Mikolajczak","Équinoxe"],["Manolo Mlekuz","Trajectoire"],["Édouard Philippe","Horizons","https://www.edouardphilippe.fr/"],["Florian Philippot","Les Patriotes"],["Gilles Platret","Sans étiquette"],["Natacha Polony","Sans étiquette"],["Bruno Retailleau","Les Républicains","https://avecretailleau.fr/"],["Teddy Riner","Sans étiquette"],["Erwan Rohou","Mouvement écologiste indépendant"],["Fabien Roussel","Parti communiste français","https://fabienroussel2027.fr/"],["Marine Tondelier","Les Écologistes","https://marinetondelier.fr/"],["Éric Zemmour","Reconquête","https://www.ericzemmour.fr/"]];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=n=>n.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -391,8 +498,9 @@ const avStyle=n=>`background:hsl(${hue(n)} 38% 38%)`;
 const PH={"Nathalie Arthaud":"nathalie-arthaud.info","Gabriel Attal":"attalpresident.fr","Xavier Bertrand":"nousfrance.fr","Bernard Cazeneuve":"bc2027.fr","Nicolas Dupont-Aignan":"debout-la-france.fr","Raphaël Glucksmann":"glucks2027.fr","Marine Le Pen":"mlafrance.fr","David Lisnard":"unenouvelleenergie.fr","Jean-Luc Mélenchon":"melenchon.fr","Édouard Philippe":"edouardphilippe.fr","Bruno Retailleau":"avecretailleau.fr","Fabien Roussel":"rousselfabien.com","Éric Zemmour":"ericzemmour.fr","Marine Tondelier":"marinetondelier.fr"};
 const av=n=>PH[n]?`<img class="av" src="img/${slug(n)}.jpg" alt="Photo de ${esc(n)}" title="Photo : ${esc(PH[n])}" loading="lazy" width="64" height="64">`:`<div class="av" style="${avStyle(n)}" aria-hidden="true">${ini(n)}</div>`;
 const L=["Pas du tout d'accord","Plutôt pas d'accord","Sans avis","Plutôt d'accord","Tout à fait d'accord"];
-const PL=v=>v==null?"Non documenté":["Contre","Plutôt contre","Mitigé","Plutôt pour","Pour"][v+2];
-const tagC=v=>v==null?"background:var(--line);color:var(--mute)":v>0?"background:var(--blue2);color:var(--blue)":v<0?"background:light-dark(#fde5e6,#3a1c22);color:var(--red)":"background:var(--line);color:var(--ink)";
+const PL=v=>v==null?"Non documenté":["−− Contre","− Plutôt contre","= Mitigé","+ Plutôt pour","++ Pour"][v+2];
+// couleurs neutres (pas de bleu ni de rouge, qui évoquent la gauche et la droite) : « pour » = plein, « contre » = contour
+const tagC=v=>v==null?"color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)":v===2?"background:var(--ink);color:var(--paper)":v===1?"background:color-mix(in srgb,var(--ink) 16%,transparent);color:var(--ink)":v===0?"background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)":v===-1?"box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)":"box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink);font-weight:800";
 
 /* ===== Partage : image story / post générée en canvas ===== */
 const SITE="https://ma-boussole-2027.vercel.app";
@@ -464,7 +572,7 @@ async function drawCard(cv,fmt,d){
   d.axes.forEach(a=>{
    x.fillStyle="#5b5f78";x.font=`600 ${P.al}px 'Inter Tight', system-ui`;x.textAlign="left";x.fillText(a.l,ax0,y+P.al+6);x.textAlign="right";x.fillText(a.r,ax0+aw,y+P.al+6);
    const ly=y+P.al+(st?30:22);x.fillStyle="#d9dae4";rr(x,ax0,ly-5,aw,10,5);x.fill();
-   if(a.u!=null){const px=ax0+aw*(a.u+2)/4;x.fillStyle="#e1000f";x.beginPath();x.arc(px,ly,st?17:13,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=5;x.stroke()}
+   if(a.u!=null){const px=ax0+aw*(a.u+2)/4;x.fillStyle="#0b0e26";x.beginPath();x.arc(px,ly,st?17:13,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=5;x.stroke()}
    y+=P.ah;
   });
  }
@@ -504,9 +612,17 @@ function shareBlock(id,d,text){
  }};
 }
 
-let A=Array(10).fill(undefined),W=Array(10).fill(1),i=0;
-try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){A=s.A;W=s.W;}}catch(e){}
-const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A,W}))}catch(e){}};
+const LVN=["","Essentiel","Approfondi","Complet"];
+let A=Array(Q.length).fill(undefined),W=Array(Q.length).fill(1),M=1,i=0;
+try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){s.A.forEach((a,k)=>{if(k<Q.length)A[k]=a});(s.W||[]).forEach((w,k)=>{if(k<Q.length)W[k]=w});if(s.M)M=s.M}}catch(e){}
+const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A,W,M}))}catch(e){}};
+const SUB=()=>Q.map((q,k)=>q.lv<=M?k:-1).filter(k=>k>=0);
+// sélecteur de niveau, partagé entre le quiz et le tableau comparatif
+function lvlHTML(id){return `<div class="lvl" role="group" aria-label="Niveau de détail">${[1,2,3].map(n=>`<button data-l="${n}" aria-pressed="${M===n}"><b>${LVN[n]}</b><small>${Q.filter(q=>q.lv<=n).length} questions</small></button>`).join("")}</div>`}
+function drawLvl(){["lvl1","lvl2"].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML=lvlHTML(id);el.querySelectorAll("button").forEach(b=>b.onclick=()=>setLvl(+b.dataset.l))})}
+function setLvl(n){if(n===M)return;M=n;save();drawLvl();urne();const S=SUB(),f=S.findIndex(k=>A[k]===undefined);if(f<0){i=S.length-1;results(false)}else{i=f;document.getElementById("res").style.display="none";renderQ()}if(typeof drawCmp==="function")drawCmp()}
+const more=(k,open)=>{const d=Q[k].d;if(!d)return"";const body=`<dl>${d.def?`<dt>Définition</dt><dd>${esc(d.def)}</dd>`:""}${d.loi?`<dt>Où en est-on ?</dt><dd>${esc(d.loi)}</dd>`:""}${d.fig&&d.fig.length?`<dt>Chiffres et sources</dt><dd><ul>${d.fig.map(f=>`<li>${esc(f[0])} <small>· ${f[2]?`<a href="${f[2]}" target="_blank" rel="noopener">${esc(f[1])}</a>`:esc(f[1])}</small></li>`).join("")}</ul></dd>`:""}</dl>`;return open?`<div class="more open">${body}</div>`:`<details class="more"><summary>En savoir plus : définition, loi actuelle, chiffres</summary>${body}</details>`};
+const scale=k=>`<span class="sc" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j===k?"on":""}"></i>`).join("")}</span>`;
 
 const cnt=document.getElementById("cnt"),speed=document.getElementById("speed");
 // Haut de page : bloc rouge (en haut à droite) et bloc bleu (en bas à gauche) traversés de lignes ; 10 lignes crème = 10 réponses
@@ -518,30 +634,31 @@ speed.innerHTML=`<defs>
 <linearGradient id="gw"><stop offset="0" stop-color="#f1ece1" stop-opacity="0"/><stop offset=".5" stop-color="#f1ece1"/><stop offset="1" stop-color="#f1ece1" stop-opacity="0"/></linearGradient></defs>
 <g id="gR">${Array.from({length:17},(_,k)=>`<rect class="ln lr" x="200" y="${40+k*13}" width="830" height="1.6" fill="url(#gr)" style="animation-delay:${k*40}ms"/>`).join("")}<rect class="blk" x="700" y="40" width="330" height="210" fill="url(#grb)"/></g>
 <g id="gB">${Array.from({length:17},(_,k)=>`<rect class="ln lb" x="170" y="${262+k*13}" width="820" height="1.6" fill="url(#gb)" style="animation-delay:${300+k*40}ms"/>`).join("")}<rect class="blk" x="170" y="262" width="320" height="210" fill="url(#gbb)"/></g>
-<g id="gW">${Q.map((_,k)=>`<rect class="ln lw pg" id="e${k}" x="330" y="${206+k*9}" width="540" height="2" fill="url(#gw)" style="animation-delay:${700+k*50}ms"/>`).join("")}</g>`;
-function urne(){let n=0;A.forEach((a,k)=>{const on=a!==undefined;if(on)n++;document.getElementById("e"+k).classList.toggle("on",on)});cnt.textContent=n+" / 10"}
+<g id="gW">${Array.from({length:10},(_,k)=>`<rect class="ln lw pg" id="e${k}" x="330" y="${206+k*9}" width="540" height="2" fill="url(#gw)" style="animation-delay:${700+k*50}ms"/>`).join("")}</g>`;
+function urne(){const S=SUB(),n=S.filter(k=>A[k]!==undefined).length,lit=Math.round(10*n/S.length);for(let k=0;k<10;k++)document.getElementById("e"+k).classList.toggle("on",k<lit);cnt.textContent=n+" / "+S.length}
 
 const qbox=document.getElementById("qbox");
 function renderQ(){
- const q=Q[i];
- qbox.innerHTML=`<div class="prog"><i style="width:${(i/10)*100}%"></i></div>
- <div class="qmeta"><span><b>${String(i+1).padStart(2,"0")}</b>/10 <span class="sr">question</span></span><span>${esc(q.th)}</span></div>
+ const S=SUB(),k=S[i],q=Q[k];
+ qbox.innerHTML=`<div class="prog"><i style="width:${(i/S.length)*100}%"></i></div>
+ <div class="qmeta"><span><b>${String(i+1).padStart(2,"0")}</b>/${S.length} <span class="sr">question</span></span><span>${esc(q.th)}</span></div>
  <h2 class="qt">${esc(q.t)}</h2><p class="qctx">${esc(q.c)}</p>
- <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,k)=>`<button class="opt${A[i]===k-2?" on":""}" role="radio" aria-checked="${A[i]===k-2}" data-v="${k-2}"><span class="dot" style="color:${k<2?"var(--red)":k>2?"var(--blue)":"var(--mute)"};${A[i]===k-2?"background:currentColor":""}"></span>${l}</button>`).join("")}</div>
- <div class="qfoot"><button class="star${W[i]>1?" on":""}" id="st" aria-pressed="${W[i]>1}">${W[i]>1?"★ Ça compte beaucoup":"☆ Ça compte beaucoup pour moi"}</button><span class="sp"></span>
+ ${more(k)}
+ <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,j)=>`<button class="opt${A[k]===j-2?" on":""}" role="radio" aria-checked="${A[k]===j-2}" data-v="${j-2}">${scale(j)}${l}</button>`).join("")}</div>
+ <div class="qfoot"><button class="star${W[k]>1?" on":""}" id="st" aria-pressed="${W[k]>1}">${W[k]>1?"★ Ça compte beaucoup":"☆ Ça compte beaucoup pour moi"}</button><span class="sp"></span>
  ${i>0?'<button class="link" id="pv">← Précédente</button>':""}<button class="link" id="sk">Passer</button></div>`;
- qbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A[i]=+b.dataset.v;save();urne();next()});
- document.getElementById("st").onclick=()=>{W[i]=W[i]>1?1:2;save();renderQ()};
+ qbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A[k]=+b.dataset.v;save();urne();next()});
+ document.getElementById("st").onclick=()=>{W[k]=W[k]>1?1:2;save();renderQ()};
  const pv=document.getElementById("pv");if(pv)pv.onclick=()=>{i--;renderQ()};
- document.getElementById("sk").onclick=()=>{A[i]=null;save();urne();next()};
+ document.getElementById("sk").onclick=()=>{A[k]=null;save();urne();next()};
 }
-function next(){setTimeout(()=>{if(i<9){i++;renderQ()}else results()},220)}
+function next(){setTimeout(()=>{if(i<SUB().length-1){i++;renderQ()}else results()},220)}
 
-function score(c){let s=0,w=0,n=0;Q.forEach((_,k)=>{const a=A[k],p=c.v[k];if(a==null||p==null)return;const wt=W[k];s+=wt*(1-Math.abs(a-p)/4);w+=wt;n++});return{pct:Math.round(100*(s+0.5)/(w+1)),n}}
+function score(c){let s=0,w=0,n=0;SUB().forEach(k=>{const a=A[k],p=c.v[k];if(a==null||p==null)return;const wt=W[k];s+=wt*(1-Math.abs(a-p)/4);w+=wt;n++});return{pct:Math.round(100*(s+0.5)/(w+1)),n}}
 
 function results(scroll=true){
- const answered=A.filter(a=>a!=null).length;
- qbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">C'est dans l'urne ✓</h2><p class="qctx">${answered} réponse${answered>1?"s":""} sur 10.</p><div class="qfoot"><button class="btn" id="see">Voir mes résultats</button><button class="link" id="re">Recommencer</button></div>`;
+ const S=SUB(),answered=S.filter(k=>A[k]!=null).length;
+ qbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">C'est dans l'urne ✓</h2><p class="qctx">${answered} réponse${answered>1?"s":""} sur ${S.length} (niveau « ${LVN[M]} »).</p><div class="qfoot"><button class="btn" id="see">Voir mes résultats</button><button class="link" id="re">Recommencer</button></div>`;
  document.getElementById("re").onclick=reset;document.getElementById("see").onclick=()=>document.getElementById("res").scrollIntoView({behavior:"smooth"});
  const R=C.map(c=>({c,...score(c)})).sort((a,b)=>b.pct-a.pct||b.n-a.n);
  const sh=shareBlock("sh1",{kind:"prog",top:R.slice(0,3).map(r=>({n:r.c.n,p:r.c.p,pct:r.pct}))},"🗳️ Ma Boussole 2027 (quiz programmes) : "+R.slice(0,3).map((r,k)=>["🥇","🥈","🥉"][k]+" "+r.c.n+" "+r.pct+" %").join("  ")+"\nEt vous, quel programme vous ressemble ?");
@@ -555,7 +672,7 @@ function results(scroll=true){
   <div class="links"><a href="${c.g}">📄 ${esc(c.gl)}</a><a href="${c.s}">Site officiel</a><a href="${c.f}">Source des positions</a></div>
   <details><summary>Cohérence de ses chiffres (relevé du ${MAJ})</summary>${cohDetail(c.n)}</details>
   <details${top?" open":""}><summary>Vos réponses comparées aux siennes</summary>
-  <table class="cmp"><thead><tr><th>Sujet</th><th>Vous</th><th>${esc(c.n.split(" ").slice(-1)[0])}</th></tr></thead><tbody>${Q.map((q,k)=>{const a=A[k],p=c.v[k];const m=a==null||p==null?"":Math.abs(a-p)<=1?" ✓":Math.abs(a-p)>=3?" ✗":"";return `<tr><td>${esc(q.th)}${W[k]>1?" ★":""}</td><td><span class="tag" style="${tagC(a)}">${a==null?"Passé":PL(a)}</span></td><td><span class="tag" style="${tagC(p)}">${PL(p)}</span>${m}</td></tr>`}).join("")}</tbody></table></details></article>`};
+  <table class="cmp"><thead><tr><th>Sujet</th><th>Vous</th><th>${esc(c.n.split(" ").slice(-1)[0])}</th></tr></thead><tbody>${S.map(k=>{const q=Q[k],a=A[k],p=c.v[k];const m=a==null||p==null?"":Math.abs(a-p)<=1?" ✓":Math.abs(a-p)>=3?" ✗":"";return `<tr><td>${esc(q.th)}${W[k]>1?" ★":""}</td><td><span class="tag" style="${tagC(a)}">${a==null?"Passé":PL(a)}</span></td><td><span class="tag" style="${tagC(p)}">${PL(p)}</span>${m}</td></tr>`}).join("")}</tbody></table></details></article>`};
  box.innerHTML=`<h2 class="res-h">${tops.length>1?"Les programmes les plus proches de vos valeurs":"Le programme le plus proche de vos valeurs"}</h2>
  <p class="note">Taux d'accord sur les sujets où vous avez répondu et où la position du candidat est documentée. Un écart de quelques points n'est pas significatif.</p>
  <div class="ballots">${tops.map(r=>card(r,true)).join("")}</div>
@@ -571,59 +688,75 @@ function results(scroll=true){
  
  if(scroll)setTimeout(()=>document.getElementById("res").scrollIntoView({behavior:"smooth"}),250);
 }
-function reset(){A=Array(10).fill(undefined);W=Array(10).fill(1);i=0;save();urne();document.getElementById("res").style.display="none";renderQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
+function reset(){A=Array(Q.length).fill(undefined);W=Array(Q.length).fill(1);i=0;save();urne();document.getElementById("res").style.display="none";renderQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
 
 document.getElementById("go").onclick=()=>document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
-const fi=A.findIndex(a=>a===undefined);i=fi<0?9:fi;urne();
+drawLvl();
+const S0=SUB(),fi=S0.findIndex(k=>A[k]===undefined);i=fi<0?S0.length-1:fi;urne();
 if(fi<0)results(false);else renderQ();
 
 /* ===== Quiz 2 : valeurs ===== */
-// Axes : + = côté droit de la barre. Le profil des candidats est déduit de leurs positions v[] (indices des questions Q).
+// Axes : + = côté droit. Le profil des candidats est déduit de leurs positions du quiz 1 (indice dans Q, sens).
 const AX=[
-{k:"E",t:"Économie",l:"Liberté économique",r:"Égalité, redistribution",from:[[0,1],[1,1],[7,1]]},
-{k:"A",t:"Ordre",l:"Libertés individuelles",r:"Autorité, sécurité",from:[[4,1]]},
-{k:"N",t:"Nation",l:"Ouverture, Europe",r:"Identité, souveraineté",from:[[2,1],[5,-1]]},
-{k:"V",t:"Planète",l:"Croissance d'abord",r:"Écologie d'abord",from:[[9,1]]},
+{k:"E",t:"Économie",l:"Liberté économique",r:"Égalité, redistribution",from:[[0,1],[1,1],[7,1],[10,-1],[11,-1],[12,-1],[16,-1],[17,1]]},
+{k:"A",t:"Ordre",l:"Libertés individuelles",r:"Autorité, sécurité",from:[[4,1],[23,1]]},
+{k:"N",t:"Nation",l:"Ouverture, Europe",r:"Identité, souveraineté",from:[[2,1],[5,-1],[18,1],[20,1]]},
+{k:"V",t:"Planète",l:"Croissance d'abord",r:"Écologie d'abord",from:[[9,1],[13,1]]},
 {k:"D",t:"Démocratie",l:"Élus et expertise",r:"Décision directe des citoyens",from:[[8,1]]}
 ];
+// lv 1 = Essentiel (13), lv 2 = Approfondi (26 : affirmations plus nuancées, avec un coût ou un dilemme)
 const VQ=[
-{t:"Les écarts de revenus et de patrimoine sont aujourd'hui trop grands en France.",a:"E",s:1},
-{t:"Chacun devrait pouvoir garder l'essentiel de ce qu'il gagne, même si les écarts se creusent.",a:"E",s:-1},
-{t:"Quand il faut choisir, mieux vaut protéger par l'État que laisser faire le marché.",a:"E",s:1},
-{t:"Pour bien vivre ensemble, le respect de l'ordre et de l'autorité passe avant tout.",a:"A",s:1},
-{t:"Mieux vaut un coupable en liberté qu'un innocent en prison.",a:"A",s:-1},
-{t:"On peut restreindre certaines libertés si c'est pour mieux assurer la sécurité.",a:"A",s:1},
-{t:"La France doit d'abord préserver son identité, sa culture et ses traditions.",a:"N",s:1},
-{t:"La diversité des origines et des cultures est une richesse pour le pays.",a:"N",s:-1},
-{t:"Face aux grandes puissances, on est plus fort ensemble en Europe que seul.",a:"N",s:-1},
-{t:"Il faudra consommer moins, quitte à renoncer à une part de notre confort.",a:"V",s:1},
-{t:"Le progrès technique résoudra l'essentiel des problèmes d'environnement.",a:"V",s:-1},
-{t:"Les citoyens devraient trancher directement les grandes questions, pas seulement les élus.",a:"D",s:1},
-{t:"Gouverner demande des compétences : il faut laisser les élus et les experts décider.",a:"D",s:-1}
+{lv:1,t:"Les écarts de revenus et de patrimoine sont aujourd'hui trop grands en France.",a:"E",s:1},
+{lv:1,t:"Chacun devrait pouvoir garder l'essentiel de ce qu'il gagne, même si les écarts se creusent.",a:"E",s:-1},
+{lv:1,t:"Quand il faut choisir, mieux vaut protéger par l'État que laisser faire le marché.",a:"E",s:1},
+{lv:1,t:"Pour bien vivre ensemble, le respect de l'ordre et de l'autorité passe avant tout.",a:"A",s:1},
+{lv:1,t:"Mieux vaut un coupable en liberté qu'un innocent en prison.",a:"A",s:-1},
+{lv:1,t:"On peut restreindre certaines libertés si c'est pour mieux assurer la sécurité.",a:"A",s:1},
+{lv:1,t:"La France doit d'abord préserver son identité, sa culture et ses traditions.",a:"N",s:1},
+{lv:1,t:"La diversité des origines et des cultures est une richesse pour le pays.",a:"N",s:-1},
+{lv:1,t:"Face aux grandes puissances, on est plus fort ensemble en Europe que seul.",a:"N",s:-1},
+{lv:1,t:"Il faudra consommer moins, quitte à renoncer à une part de notre confort.",a:"V",s:1},
+{lv:1,t:"Le progrès technique résoudra l'essentiel des problèmes d'environnement.",a:"V",s:-1},
+{lv:1,t:"Les citoyens devraient trancher directement les grandes questions, pas seulement les élus.",a:"D",s:1},
+{lv:1,t:"Gouverner demande des compétences : il faut laisser les élus et les experts décider.",a:"D",s:-1},
+{lv:2,t:"Une société juste garantit surtout les mêmes chances au départ, pas forcément les mêmes résultats à l'arrivée.",a:"E",s:-1},
+{lv:2,t:"Les très hauts patrimoines devraient contribuer davantage, même si certains risquent de quitter la France.",a:"E",s:1},
+{lv:2,t:"Les aides sociales devraient davantage dépendre d'efforts en retour (formation, activité).",a:"E",s:-1},
+{lv:2,t:"Dans les quartiers difficiles, il faut d'abord plus de prévention et d'éducateurs que de répression.",a:"A",s:-1},
+{lv:2,t:"La vidéosurveillance de l'espace public, y compris par l'intelligence artificielle, est un prix acceptable pour plus de sécurité.",a:"A",s:1},
+{lv:2,t:"L'école doit d'abord transmettre la discipline et le respect des règles.",a:"A",s:1},
+{lv:2,t:"Un étranger qui travaille et paie ses impôts en France depuis des années devrait pouvoir être régularisé facilement.",a:"N",s:-1},
+{lv:2,t:"La France devrait pouvoir refuser une décision européenne si elle va contre la volonté des Français.",a:"N",s:1},
+{lv:2,t:"Les nouveaux arrivants doivent adopter le mode de vie français plutôt que garder le leur.",a:"N",s:1},
+{lv:2,t:"Il est acceptable d'interdire un vol en avion quand le train fait le trajet en moins de 4 heures.",a:"V",s:1},
+{lv:2,t:"Le pouvoir d'achat doit passer avant la transition écologique, même si elle ralentit.",a:"V",s:-1},
+{lv:2,t:"Des citoyens tirés au sort devraient pouvoir proposer des lois au Parlement.",a:"D",s:1},
+{lv:2,t:"Sur un sujet complexe, un référendum simplifie trop le débat pour être une bonne façon de décider.",a:"D",s:-1}
 ];
-const NV=VQ.length;
 const cAxis=c=>AX.map(x=>{const v=x.from.map(([k,sg])=>c.v[k]==null?null:c.v[k]*sg).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
-let VA=Array(NV).fill(undefined),vi=0;
-try{const s=JSON.parse(localStorage.getItem("b27v")||"null");if(s&&s.length===NV)VA=s}catch(e){}
-const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify(VA))}catch(e){}};
-const uAxis=()=>AX.map(x=>{const v=VQ.map((q,k)=>q.a===x.k&&VA[k]!=null?VA[k]*q.s:null).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+let VA=Array(VQ.length).fill(undefined),VM=1,vi=0;
+try{const s=JSON.parse(localStorage.getItem("b27v")||"null");const arr=Array.isArray(s)?s:s&&s.A;if(arr)arr.forEach((a,k)=>{if(k<VQ.length)VA[k]=a});if(s&&s.M)VM=s.M}catch(e){}
+const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify({A:VA,M:VM}))}catch(e){}};
+const VSUB=()=>VQ.map((q,k)=>q.lv<=VM?k:-1).filter(k=>k>=0);
+const uAxis=()=>{const S=VSUB();return AX.map(x=>{const v=S.filter(k=>VQ[k].a===x.k&&VA[k]!=null).map(k=>VA[k]*VQ[k].s);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})};
+function drawVLvl(){const el=document.getElementById("lvlv");if(!el)return;el.innerHTML=`<div class="lvl" role="group" aria-label="Niveau du quiz valeurs">${[[1,"Essentiel"],[2,"Approfondi"]].map(([n,t])=>`<button data-l="${n}" aria-pressed="${VM===n}"><b>${t}</b><small>${VQ.filter(q=>q.lv<=n).length} affirmations</small></button>`).join("")}</div>`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=+b.dataset.l;if(n===VM)return;VM=n;vsave();drawVLvl();const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);if(f<0){vi=S.length-1;vResults(false)}else{vi=f;document.getElementById("vres").style.display="none";vRender()}})}
 const vbox=document.getElementById("vbox");
 function vRender(){
- const q=VQ[vi],ax=AX.find(x=>x.k===q.a);
- vbox.innerHTML=`<div class="prog"><i style="width:${(vi/NV)*100}%"></i></div>
- <div class="qmeta"><span><b>${String(vi+1).padStart(2,"0")}</b>/${NV} <span class="sr">affirmation</span></span><span>${esc(ax.t)}</span></div>
+ const S=VSUB(),k=S[vi],q=VQ[k],ax=AX.find(x=>x.k===q.a);
+ vbox.innerHTML=`<div class="prog"><i style="width:${(vi/S.length)*100}%"></i></div>
+ <div class="qmeta"><span><b>${String(vi+1).padStart(2,"0")}</b>/${S.length} <span class="sr">affirmation</span></span><span>${esc(ax.t)}</span></div>
  <h2 class="qt">${esc(q.t)}</h2>
- <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,k)=>`<button class="opt${VA[vi]===k-2?" on":""}" role="radio" aria-checked="${VA[vi]===k-2}" data-v="${k-2}"><span class="dot" style="color:${k<2?"var(--red)":k>2?"var(--blue)":"var(--mute)"};${VA[vi]===k-2?"background:currentColor":""}"></span>${l}</button>`).join("")}</div>
+ <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,j)=>`<button class="opt${VA[k]===j-2?" on":""}" role="radio" aria-checked="${VA[k]===j-2}" data-v="${j-2}">${scale(j)}${l}</button>`).join("")}</div>
  <div class="qfoot"><span class="sp"></span>${vi>0?'<button class="link" id="vpv">← Précédente</button>':""}<button class="link" id="vsk">Passer</button></div>`;
- vbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{VA[vi]=+b.dataset.v;vsave();vNext()});
+ vbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{VA[k]=+b.dataset.v;vsave();vNext()});
  const pv=document.getElementById("vpv");if(pv)pv.onclick=()=>{vi--;vRender()};
- document.getElementById("vsk").onclick=()=>{VA[vi]=null;vsave();vNext()};
+ document.getElementById("vsk").onclick=()=>{VA[k]=null;vsave();vNext()};
 }
-function vNext(){setTimeout(()=>{if(vi<NV-1){vi++;vRender()}else vResults(true)},220)}
+function vNext(){setTimeout(()=>{if(vi<VSUB().length-1){vi++;vRender()}else vResults(true)},220)}
 const pos=v=>`${((v+2)/4)*100}%`;
 function vResults(scroll){
- const ans=VA.filter(a=>a!=null).length,U=uAxis(),box=document.getElementById("vresbox"),sec=document.getElementById("vres");
- vbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">Profil calculé ✓</h2><p class="qctx">${ans} réponse${ans>1?"s":""} sur ${NV}.</p><div class="qfoot"><button class="btn" id="vsee">Voir mon profil</button><button class="link" id="vre">Recommencer</button></div>`;
+ const S=VSUB(),ans=S.filter(k=>VA[k]!=null).length,U=uAxis(),box=document.getElementById("vresbox"),sec=document.getElementById("vres");
+ vbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">Profil calculé ✓</h2><p class="qctx">${ans} réponse${ans>1?"s":""} sur ${S.length}.</p><div class="qfoot"><button class="btn" id="vsee">Voir mon profil</button><button class="link" id="vre">Recommencer</button></div>`;
  document.getElementById("vre").onclick=vReset;document.getElementById("vsee").onclick=()=>sec.scrollIntoView({behavior:"smooth"});
  sec.style.display="block";
  if(U.filter(u=>u!=null).length<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez au moins sur 3 des 5 axes pour obtenir un profil.</p><button class="btn" id="vre2">Reprendre</button>`;document.getElementById("vre2").onclick=vReset;return}
@@ -631,12 +764,13 @@ function vResults(scroll){
  const top=R.slice(0,3);
  const sh=shareBlock("sh2",{kind:"val",top:top.map(r=>({n:r.c.n,p:r.c.p,pct:r.pct})),axes:AX.map((a,k)=>({l:a.l,r:a.r,u:U[k]}))},"🧭 Mes valeurs, Boussole 2027 : "+top.map((r,k)=>["🥇","🥈","🥉"][k]+" "+r.c.n+" "+r.pct+" %").join("  ")+"\nEt vous, de qui vos valeurs vous rapprochent-elles ?");
  const word=v=>v==null?"non renseigné":Math.abs(v)<0.5?"au centre":Math.abs(v)<1.25?"plutôt":"nettement";
+ const near=k=>{if(U[k]==null)return null;const t=top.filter(r=>r.ca[k]!=null).sort((a,b)=>Math.abs(a.ca[k]-U[k])-Math.abs(b.ca[k]-U[k]));return t[0]||null};
  box.innerHTML=`<h2 class="res-h">Votre profil de valeurs</h2>
- <p class="note">Votre position sur chaque axe (pastille « Vous ») et celle des 3 candidat·e·s les plus proches. Leur profil est déduit de leurs positions de programme du quiz 1 : c'est une lecture indicative, pas leur parole.</p>
+ <p class="note">Sur chaque axe : votre position (au-dessus de la ligne) et celle des 3 candidat·e·s les plus proches (en dessous). Leur profil est déduit de leurs positions de programme : c'est une lecture indicative, pas leur parole.</p>
  <div class="leg">${top.map(r=>`<span>${av(r.c.n)}${esc(r.c.n)} · ${r.pct}%</span>`).join("")}</div>
- <div class="axes">${AX.map((x,k)=>`<div class="axis"><h4>${esc(x.t)}</h4><div class="ends"><span>← ${esc(x.l)}</span><span>${esc(x.r)} →</span></div>
- <div class="track">${(()=>{const seen={};return top.filter(r=>r.ca[k]!=null).map(r=>{const key=Math.round(r.ca[k]*4);const o=seen[key]=(seen[key]||0)+1;return `<span class="mk" style="left:${pos(r.ca[k])};margin-left:${(o-1)*(r.ca[k]>0?-24:24)}px" title="${esc(r.c.n)}">${av(r.c.n)}</span>`}).join("")})()}${U[k]!=null?`<span class="mk you" style="left:${pos(U[k])}">Vous</span>`:""}</div>
- <p>${U[k]==null?"Vous n'avez pas répondu sur cet axe.":`Vous êtes ${word(U[k])}${Math.abs(U[k])<0.5?"":" côté « "+esc(U[k]>0?x.r:x.l)+" »"}.`}</p></div>`).join("")}</div>
+ <div class="axes">${AX.map((x,k)=>{const nr=near(k);return `<div class="axis"><h4>${esc(x.t)}</h4><div class="ends"><span>← ${esc(x.l)}</span><span>${esc(x.r)} →</span></div>
+ <div class="track">${U[k]!=null?`<span class="mk you" style="left:${pos(U[k])}">Vous</span>`:""}${(()=>{const seen={};return top.filter(r=>r.ca[k]!=null).map(r=>{const key=Math.round(r.ca[k]*4);const o=seen[key]=(seen[key]||0)+1;return `<span class="mk cand" style="left:${pos(r.ca[k])};margin-left:${(o-1)*(r.ca[k]>0?-26:26)}px" title="${esc(r.c.n)}">${av(r.c.n)}</span>`}).join("")})()}</div>
+ <p>${U[k]==null?"Vous n'avez pas répondu sur cet axe.":`<b>Vous :</b> ${word(U[k])}${Math.abs(U[k])<0.5?"":" côté « "+esc(U[k]>0?x.r:x.l)+" »"}.${nr?` <span class="note">Le plus proche ici : ${esc(nr.c.n)}.</span>`:""}`}</p></div>`}).join("")}</div>
  <h3 style="font-size:22px;margin-top:34px">Les candidat·e·s les plus proches de vos valeurs</h3>
  <div class="rank">${R.map(r=>`<div class="row"><span class="who">${av(r.c.n)}${esc(r.c.n)}</span><div class="bar" role="img" aria-label="${r.pct}%"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b></div>`).join("")}</div>
  <p class="note" style="margin-top:14px">Taux de proximité sur les axes où vous avez répondu et où le profil du candidat peut être déduit (un candidat avec peu d'axes documentés est ramené vers 50 %). Comparez avec le <a href="#quiz">quiz programmes</a> : un écart entre les deux résultats est fréquent et intéressant.</p>
@@ -644,41 +778,55 @@ function vResults(scroll){
  <div class="qfoot" style="margin-top:18px"><button class="btn ghost" id="vre3">Refaire le quiz valeurs</button></div>`;
  sh.bind();
  document.getElementById("vre3").onclick=vReset;
- 
  if(scroll)setTimeout(()=>sec.scrollIntoView({behavior:"smooth"}),250);
 }
-function vReset(){VA=Array(NV).fill(undefined);vi=0;vsave();document.getElementById("vres").style.display="none";vRender();document.getElementById("valeurs").scrollIntoView({behavior:"smooth"})}
-{const f=VA.findIndex(a=>a===undefined);vi=f<0?NV-1:f;if(f<0)vResults(false);else vRender()}
+function vReset(){VA=Array(VQ.length).fill(undefined);vi=0;vsave();document.getElementById("vres").style.display="none";vRender();document.getElementById("valeurs").scrollIntoView({behavior:"smooth"})}
+drawVLvl();
+{const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);vi=f<0?S.length-1:f;if(f<0)vResults(false);else vRender()}
 
 /* ===== Tableau comparatif ===== */
-let SEL;
-try{const s=JSON.parse(localStorage.getItem("b27c")||"null");if(Array.isArray(s))SEL=new Set(s)}catch(e){}
-if(!SEL){const done=A.filter(a=>a!=null).length>=3;SEL=new Set(done?C.map(c=>({c,...score(c)})).sort((a,b)=>b.pct-a.pct).slice(0,3).map(r=>r.c.n):C.slice(0,4).map(c=>c.n))}
+let SEL,DIV=false;const OPEN=new Set();
+try{const s=JSON.parse(localStorage.getItem("b27c")||"null");if(Array.isArray(s))SEL=new Set(s.filter(n=>C.some(c=>c.n===n)))}catch(e){}
+if(!SEL||!SEL.size){const done=SUB().filter(k=>A[k]!=null).length>=3;SEL=new Set(done?C.map(c=>({c,...score(c)})).sort((a,b)=>b.pct-a.pct).slice(0,3).map(r=>r.c.n):C.slice(0,4).map(c=>c.n))}
 const chips=document.getElementById("chips"),ctab=document.getElementById("ctab");
+const srcLine=(c,k)=>{const s=SRC[c.n]?.[k];if(!s)return ` <a href="${c.f}" target="_blank" rel="noopener">source des positions</a>`;const txt=s[3]?esc(s[0]):`« ${esc(s[0])} »`;return ` ${txt}${s[2]?` <small>(${esc(s[2])})</small>`:""}${s[1]?` <a href="${s[1]}" target="_blank" rel="noopener">source</a>`:""}`};
+function detail(k,cs,you){
+ const lev=[2,1,0,-1,-2,null];
+ return `<div class="detin">${more(k,true)}
+ ${you&&A[k]!=null?`<p class="dyou"><b>Votre réponse :</b> <span class="tag" style="${tagC(A[k])}">${PL(A[k])}</span></p>`:""}
+ <div class="grp">${lev.map(v=>{const who=cs.filter(c=>(c.v[k]??null)===v);if(!who.length)return"";return `<div class="gl"><span class="tag" style="${tagC(v)}">${PL(v)}</span><ul>${who.map(c=>`<li><b>${esc(c.n)}</b>${v==null?" : aucune position trouvée dans les pages lues.":" :"+srcLine(c,k)}</li>`).join("")}</ul></div>`}).join("")}</div></div>`;
+}
 function drawCmp(){
  try{localStorage.setItem("b27c",JSON.stringify([...SEL]))}catch(e){}
+ drawLvl();
  chips.innerHTML=C.map(c=>`<button class="chip" aria-pressed="${SEL.has(c.n)}" data-n="${esc(c.n)}">${av(c.n)}${esc(c.n)}</button>`).join("");
  chips.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const n=b.dataset.n;SEL.has(n)?SEL.delete(n):SEL.add(n);drawCmp()});
- const cs=C.filter(c=>SEL.has(c.n)),you=A.some(a=>a!=null);
- if(!cs.length){ctab.innerHTML=`<tbody><tr><td>Choisissez au moins un·e candidat·e ci-dessus.</td></tr></tbody>`;return}
- const docN=c=>c.v.filter(v=>v!=null).length;
+ const tog=document.getElementById("divtog");tog.setAttribute("aria-pressed",DIV);
+ const S=SUB(),cs=C.filter(c=>SEL.has(c.n)),you=S.some(k=>A[k]!=null);
+ if(!cs.length){ctab.innerHTML=`<tbody><tr><td>Choisissez au moins un·e candidat·e ci-dessus.</td></tr></tbody>`;document.getElementById("divinfo").textContent="";return}
+ const div=k=>{const v=cs.map(c=>c.v[k]).filter(v=>v!=null);return v.length>=2&&Math.max(...v)-Math.min(...v)>=2};
+ const nd=S.filter(div).length,rows=DIV?S.filter(div):S,cols=1+(you?1:0)+cs.length;
+ document.getElementById("divinfo").textContent=cs.length<2?"Choisissez au moins 2 candidat·e·s pour voir leurs divergences.":`${nd} sujet${nd>1?"s":""} sur ${S.length} où ces candidat·e·s divergent nettement.`;
+ const docN=c=>S.filter(k=>c.v[k]!=null).length;
  ctab.innerHTML=`<thead><tr><th>Sujet</th>${you?'<th class="yc">Vous</th>':""}${cs.map(c=>`<th><span class="who">${av(c.n)}${esc(c.n)}</span><small style="color:var(--mute);font-weight:500">${esc(c.p)}</small></th>`).join("")}</tr></thead>
  <tbody>
  <tr><td><b>État du programme</b><small>au 6/12/2026</small></td>${you?'<td class="yc"></td>':""}${cs.map(c=>`<td>${matTag(c.n)}<small>${esc(MAT[c.n]?.[1]||"")}</small></td>`).join("")}</tr>
  <tr><td><b>Cohérence des chiffres</b><small>relevé du ${MAJ}</small></td>${you?'<td class="yc"></td>':""}${cs.map(c=>`<td>${cohTag(c.n)}<small>${esc(COH[c.n]?.[1]||"")} <a href="#coh-${slug(c.n)}">Détail</a></small></td>`).join("")}</tr>
- <tr><td><b>Sujets documentés</b><small>sur les 10 du quiz</small></td>${you?'<td class="yc"></td>':""}${cs.map(c=>`<td><b>${docN(c)} / 10</b></td>`).join("")}</tr>
- ${Q.map((q,k)=>`<tr><td><b>${esc(q.th)}</b><small>${esc(q.t)}</small></td>${you?`<td class="yc"><span class="tag" style="${tagC(A[k])}">${A[k]==null?"—":PL(A[k])}</span></td>`:""}${cs.map(c=>{const v=c.v[k],m=!you||A[k]==null||v==null?"":Math.abs(A[k]-v)<=1?" ✓":Math.abs(A[k]-v)>=3?" ✗":"";return `<td><span class="tag" style="${tagC(v)}">${PL(v)}</span>${m}</td>`}).join("")}</tr>`).join("")}
+ <tr><td><b>Sujets documentés</b><small>sur les ${S.length} du niveau « ${LVN[M]} »</small></td>${you?'<td class="yc"></td>':""}${cs.map(c=>`<td><b>${docN(c)} / ${S.length}</b></td>`).join("")}</tr>
+ ${rows.length?rows.map(k=>{const q=Q[k],o=OPEN.has(k);return `<tr class="qrow${o?" open":""}"><td><button class="rowbtn" data-k="${k}" aria-expanded="${o}"><b>${esc(q.th)}</b>${div(k)&&cs.length>1?'<span class="dv">divergence</span>':""}<small>${esc(q.t)}</small><span class="more-l">${o?"Masquer le détail ▴":"Voir le détail ▾"}</span></button></td>${you?`<td class="yc"><span class="tag" style="${tagC(A[k])}">${A[k]==null?"—":PL(A[k])}</span></td>`:""}${cs.map(c=>{const v=c.v[k],m=!you||A[k]==null||v==null?"":Math.abs(A[k]-v)<=1?" ✓":Math.abs(A[k]-v)>=3?" ✗":"";return `<td><span class="tag" style="${tagC(v)}">${PL(v)}</span>${m}</td>`}).join("")}</tr>${o?`<tr class="det"><td colspan="${cols}">${detail(k,cs,you)}</td></tr>`:""}`}).join(""):`<tr><td colspan="${cols}">Aucune divergence nette entre ces candidat·e·s sur ce niveau de questions.</td></tr>`}
  <tr><td><b>Pour vérifier</b></td>${you?'<td class="yc"></td>':""}${cs.map(c=>`<td><a href="${c.g}">Programme</a><br><a href="${c.f}">Source des positions</a></td>`).join("")}</tr>
  </tbody>`;
+ ctab.querySelectorAll(".rowbtn").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);drawCmp()});
 }
 document.getElementById("selall").onclick=()=>{SEL=new Set(C.map(c=>c.n));drawCmp()};
 document.getElementById("selnone").onclick=()=>{SEL=new Set();drawCmp()};
+document.getElementById("divtog").onclick=()=>{DIV=!DIV;drawCmp()};
 drawCmp();
 document.getElementById("cohlist").innerHTML=C.slice().sort((a,b)=>(COH[b.n]?.[0]??-1)-(COH[a.n]?.[0]??-1)||a.n.localeCompare(b.n)).map(c=>`<details class="cohc" id="coh-${slug(c.n)}"><summary><span class="who">${av(c.n)}${esc(c.n)}</span>${cohTag(c.n)}<span class="note" style="font-size:13px">${COH[c.n]?.[2].length||0} mesure${(COH[c.n]?.[2].length||0)>1?"s":""} vérifiée${(COH[c.n]?.[2].length||0)>1?"s":""}</span></summary>${cohDetail(c.n)}</details>`).join("");
 addEventListener("hashchange",()=>{const e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==="DETAILS")e.open=true});
 
 const grid=document.getElementById("grid");
-function drawGrid(f=""){const t=slug(f);grid.innerHTML=ALL.filter(x=>!t||slug(x[0]+" "+x[1]).includes(t)).map(([n,p,u])=>{const inQ=C.some(c=>c.n===n);return `<div class="card">${av(n)}<div><h3>${esc(n)}</h3><p>${esc(p)}${inQ?" · dans le quiz":""}</p><a href="${u||PF+slug(n)+"/"}">${u?"Site et programme officiels":"Fiche et programme"} →</a></div></div>`}).join("")||'<p class="note">Aucun résultat.</p>'}
+function drawGrid(f=""){const t=slug(f);grid.innerHTML=ALL.filter(x=>!t||slug(x[0]+" "+x[1]).includes(t)).map(([n,p,u])=>{const inQ=C.some(c=>c.n===n),out=CALL.find(c=>c.n===n&&c.out);return `<div class="card">${av(n)}<div><h3>${esc(n)}</h3><p>${esc(p)}${inQ?" · dans le quiz":""}${out?` · <a href="${out.ou}" target="_blank" rel="noopener">soutient J.-L. Mélenchon (30/11)</a>`:""}</p><a href="${u||PF+slug(n)+"/"}">${u?"Site et programme officiels":"Fiche et programme"} →</a></div></div>`}).join("")||'<p class="note">Aucun résultat.</p>'}
 drawGrid();document.getElementById("q").oninput=e=>drawGrid(e.target.value);
 }
 
