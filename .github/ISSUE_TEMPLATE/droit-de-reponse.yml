@@ -6,9 +6,9 @@ body:
     attributes:
       value: |
         Toute personne nommée ou désignée sur Boussole 2027 peut demander l'insertion d'une réponse.
-        Cette demande est **publique**. Pour une demande non publique, adressez-la à l'hébergeur
-        (Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis, ou https://vercel.com/abuse),
-        qui la transmet à l'éditeur.
+        Cette demande est **publique**. Pour une demande non publique, écrivez à maboussole2027@proton.me,
+        ou adressez-la à l'hébergeur (Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis,
+        ou https://vercel.com/abuse), qui la transmet à l'éditeur.
   - type: input
     id: qui
     attributes:

@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Demande non publique (via l'hébergeur)
-    url: https://vercel.com/abuse
-    about: "L'éditeur n'étant pas identifié publiquement, une demande non publique peut être adressée à l'hébergeur, qui la transmet."
+  - name: Demande non publique (par e-mail)
+    url: https://ma-boussole-2027.vercel.app/#mentions-legales
+    about: "Pour une demande non publique, écrivez à maboussole2027@proton.me."
