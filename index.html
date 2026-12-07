@@ -159,6 +159,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp td,.cmp th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:13px;font-weight:600;white-space:nowrap}
 .rank{display:grid;gap:6px;margin-top:22px}
+.syn .row small{grid-column:1/-1;margin-top:-4px;font-size:12px;color:var(--mute)}.syn .row:first-child b{color:var(--red)}
 .rank{gap:0}.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 60px;gap:14px;align-items:center;font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
 .bar{height:6px;background:var(--line);border-radius:1px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:1px}
 .row b{text-align:right}
@@ -205,6 +206,7 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
 <div class="quiz rv" id="vbox" aria-live="polite"></div>
 </div></section>
 <section class="band" id="vres" style="display:none"><div class="wrap" id="vresbox"></div></section>
+<section class="band" id="synth" style="display:none"><div class="wrap" id="synthbox"></div></section>
 
 <style>
 .prio{margin:4px 0 0;border-top:1px solid var(--line);padding-top:18px}
@@ -921,7 +923,7 @@ function drawRes(){
  const sh=shareBlock("sh1",{kind:"prog",top:R.slice(0,3).map(r=>({n:r.c.n,p:r.c.p,pct:r.pct}))},"🗳️ Ma Boussole 2027 (quiz programmes) : "+R.slice(0,3).map((r,k)=>["🥇","🥈","🥉"][k]+" "+r.c.n+" "+r.pct+" %").join("  ")+"\nEt vous, quel programme vous ressemble ?");
  const best=R[0].pct,tops=R.filter(r=>r.pct>=best-3).slice(0,3),rest=R.filter(r=>!tops.includes(r));
  const box=document.getElementById("resbox");
- if(answered<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez à au moins 3 questions pour obtenir un résultat parlant.</p><button class="btn" id="re2">Reprendre le quiz</button>`;document.getElementById("res").style.display="block";document.getElementById("re2").onclick=reset;return}
+ if(answered<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez à au moins 3 questions pour obtenir un résultat parlant.</p><button class="btn" id="re2">Reprendre le quiz</button>`;document.getElementById("res").style.display="block";document.getElementById("re2").onclick=reset;if(synOK)drawSynth();return}
  const card=(r,top)=>{const c=r.c;return `<article class="ballot${top?" first":""}">
   <div class="bh">${av(c.n)}<div><div class="bn">${esc(c.n)}</div><div class="bp">${esc(c.p)} · ${r.n} sujet${r.n>1?"s":""} comparé${r.n>1?"s":""}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${matTag(c.n)}${cohTag(c.n)}<span class="note" style="font-size:13px">${esc(MAT[c.n]?.[1]||"")}</span></div></div><div class="pct">${r.pct}%</div></div>
   <blockquote>« ${esc(c.q)} »<small>${c.qk?"Citation":"Extrait du programme / position affichée"} · ${c.qu?`<a href="${c.qu}">${esc(c.qs)}</a>`:esc(c.qs)}</small></blockquote>
@@ -942,7 +944,7 @@ function drawRes(){
  sh.bind();
  document.getElementById("res").style.display="block";
  document.getElementById("re3").onclick=reset;
- 
+ if(synOK)drawSynth();
 }// Priorités : jusqu'à 3 grands sujets prioritaires, autant de secondaires que voulu ; ★ question par question.
 function prioList(){
  const S=SUB(),ds=DOM.filter(d=>d.q.some(k=>S.includes(k))),np=ds.filter(d=>P[d.k]===2).length;
@@ -975,7 +977,7 @@ function results(scroll=true){
  drawRes();window.drawBilan&&window.drawBilan();
  if(scroll)setTimeout(()=>qbox.scrollIntoView({behavior:"smooth",block:"start"}),250);
 }
-function reset(){A=Array(Q.length).fill(undefined);W=Array(Q.length).fill(1);P={};i=0;save();urne();document.getElementById("res").style.display="none";renderQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
+function reset(){A=Array(Q.length).fill(undefined);W=Array(Q.length).fill(1);P={};i=0;save();urne();document.getElementById("res").style.display="none";if(synOK)drawSynth();renderQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
 
 document.getElementById("go").onclick=()=>document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
 drawLvl();
@@ -1041,6 +1043,7 @@ function vRender(){
 }
 function vNext(){setTimeout(()=>{if(vi<VSUB().length-1){vi++;vRender()}else vResults(true)},220)}
 const pos=v=>`${((v+2)/4)*100}%`;
+function vRank(U){return C.map(c=>{const ca=cAxis(c);let s=0,w=0;AX.forEach((_,k)=>{if(U[k]==null||ca[k]==null)return;s+=1-Math.abs(U[k]-ca[k])/4;w++});return{c,ca,n:w,pct:Math.round(100*(s+0.5)/(w+1))}}).sort((a,b)=>b.pct-a.pct||b.n-a.n)}
 function vResults(scroll){
  const S=VSUB(),ans=S.filter(k=>VA[k]!=null).length,U=uAxis(),box=document.getElementById("vresbox"),sec=document.getElementById("vres");
  vbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">Profil calculé ✓</h2><p class="qctx">${ans} réponse${ans>1?"s":""} sur ${S.length}.</p>
@@ -1049,8 +1052,8 @@ function vResults(scroll){
  document.getElementById("vpvq").onclick=()=>{vi=S.length-1;vRender()};
  document.getElementById("vsee").onclick=()=>sec.scrollIntoView({behavior:"smooth"});
  sec.style.display="block";
- if(U.filter(u=>u!=null).length<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez au moins sur 3 des 5 axes pour obtenir un profil.</p><button class="btn" id="vre2">Reprendre</button>`;document.getElementById("vre2").onclick=vReset;return}
- const R=C.map(c=>{const ca=cAxis(c);let s=0,w=0;AX.forEach((_,k)=>{if(U[k]==null||ca[k]==null)return;s+=1-Math.abs(U[k]-ca[k])/4;w++});return{c,ca,n:w,pct:Math.round(100*(s+0.5)/(w+1))}}).sort((a,b)=>b.pct-a.pct||b.n-a.n);
+ if(U.filter(u=>u!=null).length<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez au moins sur 3 des 5 axes pour obtenir un profil.</p><button class="btn" id="vre2">Reprendre</button>`;document.getElementById("vre2").onclick=vReset;drawSynth();return}
+ const R=vRank(U);
  const top=R.slice(0,3);
  const sh=shareBlock("sh2",{kind:"val",top:top.map(r=>({n:r.c.n,p:r.c.p,pct:r.pct})),axes:AX.map((a,k)=>({l:a.l,r:a.r,u:U[k]}))},"🧭 Mes valeurs, Boussole 2027 : "+top.map((r,k)=>["🥇","🥈","🥉"][k]+" "+r.c.n+" "+r.pct+" %").join("  ")+"\nEt vous, de qui vos valeurs vous rapprochent-elles ?");
  const word=v=>v==null?"non renseigné":Math.abs(v)<0.5?"au centre":Math.abs(v)<1.25?"plutôt":"nettement";
@@ -1068,11 +1071,26 @@ function vResults(scroll){
  <div class="qfoot" style="margin-top:18px"><a class="btn ghost" href="#bilan">Ma fiche bilan</a><button class="btn ghost" id="vre3">Refaire le quiz valeurs</button></div>`;
  sh.bind();
  document.getElementById("vre3").onclick=vReset;
+ drawSynth();
  if(scroll)setTimeout(()=>vbox.scrollIntoView({behavior:"smooth",block:"start"}),250);
 }
-function vReset(){VA=Array(VQ.length).fill(undefined);vi=0;vsave();document.getElementById("vres").style.display="none";vRender();document.getElementById("valeurs").scrollIntoView({behavior:"smooth"})}
+function vReset(){VA=Array(VQ.length).fill(undefined);vi=0;vsave();document.getElementById("vres").style.display="none";drawSynth();vRender();document.getElementById("valeurs").scrollIntoView({behavior:"smooth"})}
 drawVLvl();
 {const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);vi=f<0?S.length-1:f;if(f<0)vResults(false);else vRender()}
+// Top 3 global : moyenne, à poids égal, du taux du quiz programmes et de celui du quiz valeurs. Visible seulement si les deux quiz donnent un résultat.
+function drawSynth(){
+ const sec=document.getElementById("synth"),box=document.getElementById("synthbox");
+ const pa=SUB().filter(k=>A[k]!=null).length>=3,U=uAxis(),va=U.filter(u=>u!=null).length>=3;
+ if(!pa||!va){sec.style.display="none";box.innerHTML="";return}
+ const P1={},P2={};C.map(c=>({c,...score(c)})).forEach(r=>P1[r.c.n]=r.pct);vRank(U).forEach(r=>P2[r.c.n]=r.pct);
+ const R=C.map(c=>({c,a:P1[c.n],b:P2[c.n],pct:Math.round((P1[c.n]+P2[c.n])/2)})).sort((x,y)=>y.pct-x.pct||y.a-x.a).slice(0,3);
+ box.innerHTML=`<p class="lab">les deux quiz réunis</p><h2 class="res-h">Votre top 3 global</h2>
+ <p class="note">Moyenne, à poids égal, de vos deux résultats : mesures concrètes (quiz programmes) et grandes idées (quiz valeurs). Indicatif : quelques points d'écart ne sont pas significatifs.</p>
+ <div class="rank syn">${R.map(r=>`<div class="row"><span class="who">${av(r.c.n)}${esc(r.c.n)}</span><div class="bar" role="img" aria-label="${r.pct}%"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b><small>quiz programmes ${r.a} % · quiz valeurs ${r.b} %</small></div>`).join("")}</div>
+ <div class="qfoot" style="margin-top:18px"><a class="btn ghost" href="#res">Détail programmes</a><a class="btn ghost" href="#vres">Détail valeurs</a></div>`;
+ sec.style.display="block";
+}
+var synOK=true;drawSynth();
 
 /* ===== Fiche bilan : le profil de l'utilisateur, sans candidat ni parti ===== */
 // Pôles de chaque axe, décrits de façon symétrique (ce que défend chaque côté).
