@@ -5,6 +5,8 @@ Usage : python3 -I tools/votes.py [chemin/Scrutins.json.zip]
 Sans argument, télécharge les données ouvertes de la 17e législature
 (data.assemblee-nationale.fr). Les votes retenus sont dans tools/votes.json ;
 le bloc entre /*VOTES*/ et /*/VOTES*/ de index.html est réécrit.
+L'intitulé officiel de chaque scrutin vient des données ouvertes ; les liens
+vers le texte (dos, am, jo) sont dans votes.json.
 """
 import io, json, os, re, sys, urllib.request, zipfile
 
@@ -31,9 +33,17 @@ for v in cfg["votes"]:
             d = g["vote"]["decompteVoix"]
             G[GN[g["organeRef"]]] = [int(d["pour"]), int(d["contre"]), int(d["abstentions"])]
     tot = s["syntheseVote"]["decompte"]
-    out.append({"k": v["k"], "n": v["n"], "d": v["d"], "dt": s["dateScrutin"],
-                "ok": 1 if s["sort"]["code"] == "adopté" else 0, "t": v["t"], "no": v["no"],
-                "tot": [int(tot["pour"]), int(tot["contre"]), int(tot["abstentions"])], "G": G})
+    o = {"k": v["k"], "n": v["n"], "d": v["d"], "dt": s["dateScrutin"],
+         "ok": 1 if s["sort"]["code"] == "adopté" else 0, "t": v["t"], "no": v["no"],
+         "obj": (s.get("objet") or {}).get("libelle") or s["titre"],
+         "tot": [int(tot["pour"]), int(tot["contre"]), int(tot["abstentions"])], "G": G}
+    # Liens officiels (voir README) : dossier législatif AN, amendement voté, loi au Journal officiel
+    for f in ("dos", "am", "jo"):
+        if v.get(f):
+            o[f] = v[f]
+    if not v.get("dos"):
+        print(f"Attention : scrutin {v['n']} sans dossier législatif (champ dos)", file=sys.stderr)
+    out.append(o)
 
 js = "const VMAJ=" + json.dumps(cfg["maj"], ensure_ascii=False) + ";\nconst VOTES=[\n" + \
      ",\n".join(json.dumps(o, ensure_ascii=False, separators=(",", ":")) for o in out) + "\n];"

@@ -1,21 +1,21 @@
 {
- "maj": "7 décembre 2026",
- "votes": [
-  {"k":0,"n":468,"d":-1,"t":"Supprimer l'article qui abrogeait le report de l'âge légal à 64 ans","no":"Proposition de loi d'abrogation de la réforme de 2023. Voter pour cet amendement revenait à garder les 64 ans."},
-  {"k":0,"n":2257,"d":1,"t":"Résolution demandant l'abrogation de la réforme des retraites de 2023","no":"Texte sans valeur contraignante."},
-  {"k":1,"n":881,"d":1,"t":"Impôt plancher de 2 % sur les patrimoines de plus de 100 millions d'euros (« taxe Zucman »)","no":"Proposition de loi, première lecture."},
-  {"k":1,"n":3300,"d":1,"t":"Budget 2026 : créer la « taxe Zucman » (2 % au-delà de 100 millions d'euros de patrimoine)","no":"Amendement au projet de loi de finances pour 2026."},
-  {"k":2,"n":3260,"d":1,"t":"Résolution demandant de dénoncer l'accord franco-algérien de 1968","no":"Texte sans valeur contraignante. L'accord de 1968 fixe des règles de séjour propres aux ressortissants algériens."},
-  {"k":2,"n":2958,"d":1,"t":"Allonger la rétention des étrangers condamnés pour des faits graves, en vue de leur expulsion","no":""},
-  {"k":4,"n":1262,"d":1,"t":"Faire exécuter les peines de prison ferme, en limitant leur aménagement","no":"Proposition de loi, première lecture."},
-  {"k":4,"n":1624,"d":1,"t":"Durcir la justice des mineurs (procédures accélérées, sanctions renforcées)","no":"Texte final. Plusieurs articles ont ensuite été censurés par le Conseil constitutionnel."},
-  {"k":6,"n":988,"d":1,"t":"Résolution appelant à renforcer le soutien à l'Ukraine","no":"Texte sans valeur contraignante."},
-  {"k":9,"n":2957,"d":-1,"t":"Loi « Duplomb » : alléger les contraintes des agriculteurs, dont la réautorisation d'un pesticide (acétamipride)","no":"Texte final. La réautorisation de l'acétamipride a ensuite été censurée par le Conseil constitutionnel."},
-  {"k":9,"n":5316,"d":1,"t":"Résolution réaffirmant l'ambition climatique de la France au niveau européen","no":"Texte sans valeur contraignante."},
-  {"k":13,"n":2580,"d":-1,"t":"Moratoire sur les nouvelles installations éoliennes et solaires","no":"Amendement adopté ; le texte entier a ensuite été rejeté le 24 juin 2025."},
-  {"k":14,"n":1214,"d":1,"t":"Réguler l'installation des médecins dans les zones déjà bien dotées","no":"Article 1er de la proposition de loi transpartisane contre les déserts médicaux."},
-  {"k":15,"n":7905,"d":1,"t":"Actualisation de la loi de programmation militaire 2024-2030 (hausse des moyens des armées)","no":"Texte final."},
-  {"k":16,"n":7260,"d":1,"t":"Réduire la durée d'indemnisation chômage après une rupture conventionnelle","no":"Transpose un accord des partenaires sociaux du 25 février 2026."},
-  {"k":18,"n":1308,"d":1,"t":"Restreindre l'accès à la nationalité par le droit du sol à Mayotte","no":"Texte final. Une restriction locale, pas une suppression du droit du sol."}
+ "maj":"7 décembre 2026",
+ "votes":[
+  {"k":0,"n":468,"d":-1,"t":"Supprimer l'article qui abrogeait le report de l'âge légal à 64 ans","no":"Proposition de loi d'abrogation de la réforme de 2023. Voter pour cet amendement revenait à garder les 64 ans.","dos":"abrogation_retraite_64","am":"0613/AN/4"},
+  {"k":0,"n":2257,"d":1,"t":"Résolution demandant l'abrogation de la réforme des retraites de 2023","no":"Texte sans valeur contraignante.","dos":"abroger_reforme_retraites17"},
+  {"k":1,"n":881,"d":1,"t":"Impôt plancher de 2 % sur les patrimoines de plus de 100 millions d'euros (« taxe Zucman »)","no":"Proposition de loi, première lecture.","dos":"impot_plancher_2_pour_cent_patrimoine_ultra_riches"},
+  {"k":1,"n":3300,"d":1,"t":"Budget 2026 : créer la « taxe Zucman » (2 % au-delà de 100 millions d'euros de patrimoine)","no":"Amendement au projet de loi de finances pour 2026.","dos":"PLF_2026","am":"1906A/AN/2359"},
+  {"k":2,"n":3260,"d":1,"t":"Résolution demandant de dénoncer l'accord franco-algérien de 1968","no":"Texte sans valeur contraignante. L'accord de 1968 fixe des règles de séjour propres aux ressortissants algériens.","dos":"denoncer_accords_franco_algeriens_27_decembre_1968"},
+  {"k":2,"n":2958,"d":1,"t":"Allonger la rétention des étrangers condamnés pour des faits graves, en vue de leur expulsion","no":"","dos":"DLR5L17N51429"},
+  {"k":4,"n":1262,"d":1,"t":"Faire exécuter les peines de prison ferme, en limitant leur aménagement","no":"Proposition de loi, première lecture.","dos":"execution_peines_emprisonnement_ferme"},
+  {"k":4,"n":1624,"d":1,"t":"Durcir la justice des mineurs (procédures accélérées, sanctions renforcées)","no":"Texte final. Plusieurs articles ont ensuite été censurés par le Conseil constitutionnel.","dos":"restaurer_autorite_justice_mineurs_delinquants_et_parents","jo":["JORFTEXT000051782996","Loi n° 2025-568 du 23 juin 2025"]},
+  {"k":6,"n":988,"d":1,"t":"Résolution appelant à renforcer le soutien à l'Ukraine","no":"Texte sans valeur contraignante.","dos":"renforcement_soutien_ukraine"},
+  {"k":9,"n":2957,"d":-1,"t":"Loi « Duplomb » : alléger les contraintes des agriculteurs, dont la réautorisation d'un pesticide (acétamipride)","no":"Texte final. La réautorisation de l'acétamipride a ensuite été censurée par le Conseil constitutionnel.","dos":"DLR5L17N50819","jo":["JORFTEXT000052075814","Loi n° 2025-794 du 11 août 2025"]},
+  {"k":9,"n":5316,"d":1,"t":"Résolution réaffirmant l'ambition climatique de la France au niveau européen","no":"Texte sans valeur contraignante.","dos":"reaffirmer_ambition_climatique_France_europeen"},
+  {"k":13,"n":2580,"d":-1,"t":"Moratoire sur les nouvelles installations éoliennes et solaires","no":"Amendement adopté ; le texte entier a ensuite été rejeté le 24 juin 2025.","dos":"DLR5L16N49849","am":"1522/AN/486"},
+  {"k":14,"n":1214,"d":1,"t":"Réguler l'installation des médecins dans les zones déjà bien dotées","no":"Article 1er de la proposition de loi transpartisane contre les déserts médicaux.","dos":"contre_deserts_medicaux_17e","am":"1180/AN/55"},
+  {"k":15,"n":7905,"d":1,"t":"Actualisation de la loi de programmation militaire 2024-2030 (hausse des moyens des armées)","no":"Texte final.","dos":"PJL_actualisation_loi_programmation_militaire_annees_2024_2030_diverses_dispositions_defense","jo":["JORFTEXT000054694832","Loi n° 2026-791 du 16 août 2026"]},
+  {"k":16,"n":7260,"d":1,"t":"Réduire la durée d'indemnisation chômage après une rupture conventionnelle","no":"Transpose un accord des partenaires sociaux du 25 février 2026.","dos":"DLR5L17N53981","jo":["JORFTEXT000054237287","Loi n° 2026-470 du 11 juin 2026"]},
+  {"k":18,"n":1308,"d":1,"t":"Restreindre l'accès à la nationalité par le droit du sol à Mayotte","no":"Texte final. Une restriction locale, pas une suppression du droit du sol.","dos":"renforcer_conditions_acces_nationalite_francaise_mayotte","jo":["JORFTEXT000051582188","Loi n° 2025-412 du 12 mai 2025"]}
  ]
 }
