@@ -1,0 +1,28 @@
+name: Signaler une erreur
+description: Une position, un vote, une source, une photo ou un chiffre à corriger sur Boussole 2027
+title: "Correction : "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Cette demande est **publique** : n'y mettez pas de données personnelles.
+  - type: input
+    id: ou
+    attributes:
+      label: Où se trouve l'erreur ?
+      description: "Candidat·e, question, vote ou rubrique (ex. « Retraites, Gabriel Attal » ou « scrutin n° 468 »)"
+    validations:
+      required: true
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Qu'est-ce qui est inexact ?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source qui le montre (lien)
+      description: Programme officiel, déclaration datée, fiche de l'Assemblée…
+    validations:
+      required: true

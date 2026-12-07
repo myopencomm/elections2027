@@ -26,6 +26,8 @@ NI = {"PO840056"}  # non-inscrits : pas un groupe
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CFG = os.path.join(HERE, "votes.json")
+# Veille et jour de chaque tour de la présidentielle (outre-mer compris) : aucune mise à jour du site
+RESERVE = {"2027-04-16", "2027-04-17", "2027-04-18", "2027-04-30", "2027-05-01", "2027-05-02"}
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 # Mots qui rattachent un scrutin à un sujet du quiz (numéro de question de Q dans index.html)
@@ -132,6 +134,9 @@ def main():
     ap.add_argument("--auto", action="store_true")
     ap.add_argument("--rapport")
     a = ap.parse_args()
+    if a.auto and time.strftime("%Y-%m-%d") in RESERVE:
+        print("Veille ou jour de scrutin : pas de mise à jour du site aujourd'hui.")
+        return
     cfg = json.load(open(CFG, encoding="utf-8"))
     data = open(a.zip, "rb").read() if a.zip else urllib.request.urlopen(URL, timeout=300).read()
     z = zipfile.ZipFile(io.BytesIO(data))

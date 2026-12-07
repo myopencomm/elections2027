@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Demande non publique (via l'hébergeur)
+    url: https://vercel.com/abuse
+    about: "L'éditeur n'étant pas identifié publiquement, une demande non publique peut être adressée à l'hébergeur, qui la transmet."

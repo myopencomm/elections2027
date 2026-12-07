@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://ma-boussole-2027.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap">
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/inter-tight-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/inter-tight-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* VOICE: civique, clair, ludique sans être partisan
    IDEA: la France qui avance : des lignes de vitesse bleu-blanc-rouge, une ligne crème s'allume à chaque réponse
    PICTURE: deux blocs en dégradé (bleu, rouge) traversés de lignes horizontales, sur une nuit bleue granuleuse
@@ -99,7 +99,7 @@ header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 <div class="hbtn"><button class="btn" id="go">Quiz programmes</button><a class="btn ghost" href="#valeurs">Quiz valeurs</a></div>
 </div>
 </div>
-<div class="hmeta"><span>Données mises à jour le <span class="maj"></span> · non partisan · vos réponses restent dans votre navigateur</span><span><b>//</b> <span id="cnt">0 / 10</span> réponses · faites défiler</span></div>
+<div class="hmeta"><span>Données mises à jour le <span class="maj"></span> · non partisan · <a href="#confidentialite" style="color:inherit">vos réponses restent dans votre navigateur</a></span><span><b>//</b> <span id="cnt">0 / 10</span> réponses · faites défiler</span></div>
 </section>
 
 <style>
@@ -346,7 +346,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <li><b>État du programme</b> : constat factuel, au 6 décembre 2026, de ce que chaque candidat·e a publié (programme 2027 complet, en construction, ou pas encore). Ce n'est pas une note sur la qualité des idées.</li>
 <li><b>Quiz valeurs</b> : vos 13 réponses donnent une position sur 5 axes. Le profil de chaque candidat sur ces axes est calculé à partir de ses positions de programme (économie : retraites, ISF, temps de travail ; ordre : peines ; nation : immigration et Europe ; planète : contraintes écologiques ; démocratie : RIC). Aucune valeur n'est attribuée à un candidat sans position documentée.</li>
 <li><b>Votes à l'Assemblée</b> (relevé automatique chaque lundi, dernier le <span class="vmaj"></span>) : pour 11 sujets du quiz, nous avons retenu les scrutins publics qui portent directement sur la mesure (texte entier, article ou amendement qui la contient), sans motions de censure ni votes de procédure. La position d'un groupe sur un vote = (pour − contre) / votants, l'abstention comptant zéro ; les absents ne comptent pas, et un groupe avec moins de 2 votants n'est pas compté. Sa position sur un sujet est la moyenne de ses votes. Limites : un vote porte sur un texte précis, à un moment précis ; un groupe peut voter contre un texte qu'il juge insuffisant ou pour des raisons de stratégie. Les candidat·e·s ne sont pas tou·te·s député·e·s : on compare leur programme aux votes du groupe de leur parti. Chaque vote affiche son intitulé officiel et renvoie au texte (amendement ou dossier législatif de l'Assemblée), à la loi sur Légifrance quand elle a été promulguée, et à la fiche officielle du scrutin. Chaque lundi, les données sont relues automatiquement et les nouveaux scrutins qui touchent un sujet du quiz sont signalés ; un vote n'est ajouté qu'après relecture, car décider s'il va dans le sens d'une mesure est un choix. Sources : <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/votes">données ouvertes de l'Assemblée nationale</a>.</li>
-<li><b>Mesure d'audience</b> : le site compte ses visites de façon anonyme et sans cookie (Vercel Web Analytics : pages vues, pays, type d'appareil). Vos réponses aux quiz ne sont jamais envoyées : elles restent dans votre navigateur.</li>
+<li><b>Mesure d'audience</b> : le site compte ses visites de façon anonyme et sans cookie (Vercel Web Analytics : pages vues, pays, type d'appareil). Vos réponses aux quiz ne sont jamais envoyées : elles restent dans votre navigateur (voir <a href="#confidentialite">Confidentialité</a>).</li>
 <li>Ce n'est pas une consigne de vote : 10 questions ne résument ni une personnalité, ni une équipe, ni une capacité à gouverner.</li>
 </ul>
 </div></section>
@@ -357,10 +357,96 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 .foot .big em{font-style:normal;color:var(--red)}
 .fmeta{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:clamp(28px,4vw,48px);padding-top:16px;font-size:13px;color:var(--mute)}
 .fmeta a{color:var(--ink)}
+.lg{padding:2px 0 16px;font-size:15px;max-width:780px}
+.lg h4{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:18px 0 4px}
+.lg p,.lg li{margin:5px 0;line-height:1.55}.lg ul{padding-left:18px;margin:6px 0}
+.lg .btn{min-height:40px;padding:8px 14px;font-size:14px;margin:8px 8px 0 0}.lg .btn::after{content:none}
+.lg .st{display:block;font-size:13px;color:var(--mute);margin-top:6px;min-height:1em}
 </style>
+<section class="band" id="legal"><div class="wrap" style="max-width:900px">
+<p class="lab rv">informations légales</p><h2 class="rv">Qui publie, <em>et vos données.</em></h2>
+<p class="note">Dernière mise à jour de ces informations : 7 décembre 2026.</p>
+<div class="cohlist">
+
+<details class="cohc" id="mentions-legales"><summary><b>Mentions légales</b></summary><div class="lg">
+<h4>Éditeur</h4>
+<p>Boussole 2027 est un site d'information civique, gratuit et non partisan, édité à titre non professionnel par une personne physique. Comme la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN) le permet aux éditeurs non professionnels, son identité n'est pas publiée : elle a été communiquée à l'hébergeur.</p>
+<p>Le site n'est lié à aucun·e candidat·e, aucun parti, aucun groupe parlementaire, ni à l'Assemblée nationale. Il ne reçoit aucun financement et ne diffuse aucune publicité.</p>
+<h4>Hébergeur</h4>
+<p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis · <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a> · <a href="https://vercel.com/abuse" target="_blank" rel="noopener">signaler un contenu à l'hébergeur</a></p>
+<h4>Signaler une erreur</h4>
+<p>Une position mal codée, un vote mal résumé, un lien cassé : ouvrez une <a href="https://github.com/myopencomm/elections2027/issues/new?template=correction.yml" target="_blank" rel="noopener">demande de correction sur GitHub</a> (compte GitHub gratuit nécessaire ; la demande est publique). Les corrections sont faites dès que possible, et la date de mise à jour du site change.</p>
+<h4>Droit de réponse</h4>
+<p>Toute personne nommée ou désignée sur le site, notamment un·e candidat·e ou un parti, dispose d'un droit de réponse. Elle peut l'exercer publiquement par une <a href="https://github.com/myopencomm/elections2027/issues/new?template=droit-de-reponse.yml" target="_blank" rel="noopener">demande sur GitHub</a>, ou l'adresser à l'hébergeur (coordonnées ci-dessus), qui la transmet à l'éditeur, comme le prévoit la LCEN quand l'éditeur n'est pas identifié publiquement.</p>
+</div></details>
+
+<details class="cohc" id="confidentialite"><summary><b>Confidentialité et données personnelles</b></summary><div class="lg">
+<h4>En bref</h4>
+<p>Vos réponses aux quiz ne quittent jamais votre appareil. Le site ne dépose aucun cookie, ne vous demande ni nom ni adresse e-mail, et ne compte ses visites que de façon anonyme.</p>
+<h4>Vos réponses aux quiz</h4>
+<p>Vos résultats sont calculés dans votre navigateur. Vos réponses, l'importance donnée à chaque sujet, le niveau choisi et les candidat·e·s sélectionné·e·s dans le tableau sont enregistrés dans le stockage local de votre navigateur (localStorage), pour que vous les retrouviez à votre prochaine visite. Ils ne sont jamais envoyés à l'éditeur ni à un tiers : l'éditeur n'y a pas accès. Comme ces réponses peuvent révéler des opinions politiques, le site a été conçu pour ne pas les collecter.</p>
+<p>Ce stockage sert uniquement au service que vous utilisez ; il est donc dispensé de consentement (article 82 de la loi Informatique et Libertés). Vous pouvez l'effacer à tout moment :</p>
+<p><button class="btn ghost" id="wipe" type="button">Effacer mes réponses sur cet appareil</button><span class="st" id="wipemsg" role="status"></span></p>
+<h4>Partage de vos résultats</h4>
+<p>L'image de partage est fabriquée dans votre navigateur. Si vous la partagez, elle passe par le partage de votre téléphone ou par le réseau choisi (Facebook, WhatsApp, Instagram, TikTok), dont les règles s'appliquent alors. Rien ne transite par le site.</p>
+<h4>Mesure d'audience</h4>
+<p>Le site compte ses visites avec Vercel Web Analytics, sans cookie ni stockage sur votre appareil. Pour chaque page vue sont enregistrés : la date et l'heure, l'adresse de la page, le site d'où vous venez, le pays et la ville déduits de l'adresse IP, le type d'appareil, le système et le navigateur. Un visiteur est reconnu par une empreinte calculée à partir de la requête, effacée au bout de 24 heures ; l'adresse IP n'est pas conservée et rien ne permet de vous suivre sur d'autres sites. L'éditeur ne voit que des statistiques globales.</p>
+<p>Finalité : connaître la fréquentation du site. Base légale : intérêt légitime de l'éditeur (article 6.1.f du RGPD). Sous-traitant : Vercel Inc. (États-Unis), adhérent au cadre de protection des données UE–États-Unis (Data Privacy Framework). Si votre navigateur envoie le signal « Global Privacy Control », vos visites ne sont pas comptées. Vous pouvez aussi vous y opposer ici :</p>
+<p><button class="btn ghost" id="optout" type="button">Ne plus compter mes visites</button><span class="st" id="optmsg" role="status"></span></p>
+<h4>Hébergement</h4>
+<p>Comme tout hébergeur, Vercel traite les données techniques nécessaires pour afficher le site et le protéger (adresse IP, journaux de connexion), selon sa <a href="https://vercel.com/legal/privacy" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+<h4>Ressources externes</h4>
+<p>La police de caractères et les photos sont hébergées sur le site : votre navigateur ne contacte aucun autre service (ni Google, ni réseau social) tant que vous ne cliquez pas sur un lien. Les sites des candidat·e·s, de l'Assemblée nationale, de Légifrance ou des médias vers lesquels le site renvoie ont leurs propres règles.</p>
+<h4>Vos droits</h4>
+<p>Vous disposez de droits d'accès, de rectification, d'effacement, de limitation et d'opposition. L'éditeur ne détient aucune donnée qui permette de vous identifier. Pour les données techniques traitées par Vercel : <a href="mailto:privacy@vercel.com">privacy@vercel.com</a>. Pour toute question sur le site : <a href="https://github.com/myopencomm/elections2027/issues/new" target="_blank" rel="noopener">GitHub</a>. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
+</div></details>
+
+<details class="cohc" id="conditions"><summary><b>Conditions d'utilisation</b></summary><div class="lg">
+<p>Le site est gratuit, sans inscription et ouvert à toutes et à tous. L'utiliser vaut acceptation des conditions ci-dessous.</p>
+<h4>Un outil d'information, pas une consigne de vote</h4>
+<p>Les résultats montrent à quel point vos réponses rejoignent les positions relevées dans les programmes, les déclarations et les votes. Ils sont indicatifs : quelques questions ne résument ni un programme, ni une personnalité, ni une capacité à gouverner. Le site ne recommande aucun vote.</p>
+<h4>Ce n'est pas un sondage</h4>
+<p>Les réponses ne sont pas collectées : aucun résultat d'ensemble des utilisateurs n'est calculé ni publié. Le site n'est donc pas un sondage au sens de la loi n° 77-808 du 19 juillet 1977 relative aux sondages, et il ne publie aucune estimation des intentions de vote.</p>
+<h4>Neutralité et sources</h4>
+<p>Toutes les personnes déclarées candidates sont listées. Les positions sont codées à partir de sources publiques, citées et datées, avec la même méthode pour chacun·e (voir <a href="#methode">Méthode</a>). Les couleurs sont neutres, l'ordre est alphabétique et le code source est public. Une position qui n'est pas documentée n'est pas devinée.</p>
+<h4>Exactitude et responsabilité</h4>
+<p>L'éditeur fait son possible pour que les informations soient exactes et à jour, sans pouvoir le garantir : les programmes évoluent et une erreur reste possible. Vérifiez toujours avec les liens fournis, et signalez les erreurs (voir <a href="#mentions-legales">Mentions légales</a>). L'éditeur n'est pas responsable du contenu des sites vers lesquels il renvoie.</p>
+<h4>Propriété intellectuelle</h4>
+<p>Les textes, la méthode et le code du site appartiennent à l'éditeur ; le code est publié sur GitHub pour que chacun puisse vérifier son fonctionnement. Les extraits de programmes sont de courtes citations, avec leur source, à des fins d'information (article L. 122-5 du code de la propriété intellectuelle). Les données de l'Assemblée nationale sont réutilisées sous Licence ouverte. Les photos restent la propriété de leurs auteurs (voir <a href="#credits">Crédits</a>).</p>
+<h4>Droit applicable</h4>
+<p>Ces conditions sont soumises au droit français. Elles peuvent évoluer ; la date de mise à jour figure en tête de cette section.</p>
+</div></details>
+
+<details class="cohc" id="periode-electorale"><summary><b>Période électorale</b></summary><div class="lg">
+<p>L'élection présidentielle aura lieu le dimanche 18 avril 2027 (premier tour) et le dimanche 2 mai 2027 (second tour), selon les dates annoncées par le gouvernement ; le décret de convocation des électeurs doit encore les fixer officiellement. Pendant toute la campagne, le site s'engage à :</p>
+<ul>
+<li>ne faire la promotion d'aucun·e candidat·e, et ne recevoir aucun soutien d'un·e candidat·e ou d'un parti ;</li>
+<li>n'utiliser ni publicité payante ni contenu sponsorisé pour se faire connaître (le code électoral interdit la publicité commerciale à des fins de propagande électorale dans les six mois qui précèdent l'élection, article L. 52-1) ;</li>
+<li>ne publier aucun sondage, aucune estimation et aucun résultat ;</li>
+<li>ne pas modifier son contenu la veille et le jour de chaque tour, outre-mer compris (16 au 18 avril et 30 avril au 2 mai 2027) : le relevé automatique des votes de l'Assemblée est suspendu ces jours-là ;</li>
+<li>traiter les demandes de correction et de droit de réponse de la même façon pour tous.</li>
+</ul>
+</div></details>
+
+<details class="cohc" id="credits"><summary><b>Crédits</b></summary><div class="lg">
+<h4>Photos des candidat·e·s</h4>
+<p>Reprises de leurs sites officiels de campagne ou de parti le 6 décembre 2026 et recadrées, à des fins d'information. Droits réservés à leurs auteurs. Pour demander le retrait ou le remplacement d'une photo : <a href="https://github.com/myopencomm/elections2027/issues/new?template=correction.yml" target="_blank" rel="noopener">demande sur GitHub</a> ou hébergeur.</p>
+<ul id="credphotos"></ul>
+<h4>Données</h4>
+<ul>
+<li>Votes : <a href="https://data.assemblee-nationale.fr/" target="_blank" rel="noopener">données ouvertes de l'Assemblée nationale</a>, sous <a href="https://data.assemblee-nationale.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence ouverte</a> ; textes des lois : <a href="https://www.legifrance.gouv.fr/" target="_blank" rel="noopener">Légifrance</a>.</li>
+<li>Positions : programmes et sites officiels des candidat·e·s, cités question par question dans le tableau comparatif, et fiches de suivi de <a href="https://presidentielle-france.fr/candidats/" target="_blank" rel="noopener">presidentielle-france.fr</a> et de <a href="https://votons-2027.fr/candidats/lisnard/programme" target="_blank" rel="noopener">votons-2027.fr</a>.</li>
+</ul>
+<h4>Police et code</h4>
+<p>Police Inter Tight, © The Inter Project Authors, sous <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. <a href="https://github.com/myopencomm/elections2027" target="_blank" rel="noopener">Code source sur GitHub</a>.</p>
+</div></details>
+
+</div>
+</div></section>
+
 <footer class="foot"><div class="wrap">
 <p class="big rv" aria-hidden="true">Boussole <em>2027</em></p>
-<div class="fmeta"><span>Outil indicatif et non partisan · données mises à jour le <span class="maj"></span></span><span><a href="https://github.com/myopencomm/elections2027">code source</a> · <a href="#haut">haut de page ↑</a></span></div>
+<div class="fmeta"><span>Outil indicatif et non partisan · données mises à jour le <span class="maj"></span></span><span><a href="#mentions-legales">mentions légales</a> · <a href="#confidentialite">confidentialité</a> · <a href="#conditions">conditions</a> · <a href="#periode-electorale">période électorale</a> · <a href="#credits">crédits</a> · <a href="https://github.com/myopencomm/elections2027">code source</a> · <a href="#haut">haut ↑</a></span></div>
 </div></footer>
 
 <script>
@@ -950,6 +1036,18 @@ window.drawVotes=drawVotes;drawVotes();
 const grid=document.getElementById("grid");
 function drawGrid(f=""){const t=slug(f);grid.innerHTML=ALL.filter(x=>!t||slug(x[0]+" "+x[1]).includes(t)).map(([n,p,u])=>{const inQ=C.some(c=>c.n===n),out=CALL.find(c=>c.n===n&&c.out);return `<div class="card">${av(n)}<div><h3>${esc(n)}</h3><p>${esc(p)}${inQ?" · dans le quiz":""}${out?` · <a href="${out.ou}" target="_blank" rel="noopener">soutient J.-L. Mélenchon (30/11)</a>`:""}</p><a href="${u||PF+slug(n)+"/"}">${u?"Site et programme officiels":"Fiche et programme"} →</a></div></div>`}).join("")||'<p class="note">Aucun résultat.</p>'}
 drawGrid();document.getElementById("q").oninput=e=>drawGrid(e.target.value);
+
+// Informations légales : crédits photos, effacement des réponses, opposition à la mesure d'audience
+document.getElementById("credphotos").innerHTML=Object.keys(PH).map(n=>`<li>${esc(n)} : <a href="https://${PH[n]}" target="_blank" rel="noopener">${esc(PH[n])}</a></li>`).join("");
+document.getElementById("wipe").onclick=()=>{try{["b27","b27v","b27c"].forEach(k=>localStorage.removeItem(k))}catch(e){}document.getElementById("wipemsg").textContent="Réponses effacées de cet appareil. La page se recharge…";setTimeout(()=>location.reload(),1200)};
+{const ob=document.getElementById("optout"),om=document.getElementById("optmsg"),gpc=navigator.globalPrivacyControl===true;
+ const off=()=>{try{return localStorage.getItem("b27na")==="1"}catch(e){return false}};
+ const draw=()=>{ob.textContent=off()?"Recompter mes visites":"Ne plus compter mes visites";om.textContent=gpc?"Votre navigateur envoie le signal Global Privacy Control : vos visites ne sont pas comptées.":off()?"Vos visites ne sont plus comptées sur cet appareil.":"Vos visites sont comptées de façon anonyme."};
+ ob.onclick=()=>{try{off()?localStorage.removeItem("b27na"):localStorage.setItem("b27na","1")}catch(e){}draw()};draw()}
+// un lien vers une rubrique repliable l'ouvre, y compris au chargement de la page
+const openTo=id=>{const e=id&&document.getElementById(id);if(e&&e.tagName==="DETAILS")e.open=true;return e};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute("href").slice(1))});
+{const e=openTo(location.hash.slice(1));if(e&&e.tagName==="DETAILS")setTimeout(()=>e.scrollIntoView(),60)}
 }
 
 /* ===== Mouvement : apparitions au défilement, en-tête, menu mobile, parallaxe du haut de page ===== */
@@ -964,8 +1062,9 @@ drawGrid();document.getElementById("q").oninput=e=>drawGrid(e.target.value);
  const onScroll=()=>{tick=false;const y=scrollY;top.classList.toggle("sc",y>8);if(!still&&y<innerHeight*1.2){gR.setAttribute("transform",`translate(${y*.18} ${-y*.12})`);gB.setAttribute("transform",`translate(${-y*.18} ${y*.08})`)}};
  addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 }
+
 </script>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+(function(){try{if(localStorage.getItem("b27na")==="1")return}catch(e){}if(navigator.globalPrivacyControl===true||/^(localhost|127\.)/.test(location.hostname))return;var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.body.appendChild(s)})();</script>
 </body>
 </html>

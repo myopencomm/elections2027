@@ -1,0 +1,37 @@
+name: Droit de réponse
+description: Pour une personne ou une organisation nommée ou désignée sur le site (candidat·e, parti…)
+title: "Droit de réponse : "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Toute personne nommée ou désignée sur Boussole 2027 peut demander l'insertion d'une réponse.
+        Cette demande est **publique**. Pour une demande non publique, adressez-la à l'hébergeur
+        (Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis, ou https://vercel.com/abuse),
+        qui la transmet à l'éditeur.
+  - type: input
+    id: qui
+    attributes:
+      label: Personne ou organisation concernée
+    validations:
+      required: true
+  - type: input
+    id: qualite
+    attributes:
+      label: Vous agissez en qualité de
+      description: La personne elle-même, son équipe de campagne, son parti…
+    validations:
+      required: true
+  - type: input
+    id: passage
+    attributes:
+      label: Passage concerné
+      description: Rubrique, question ou vote, et le texte en cause
+    validations:
+      required: true
+  - type: textarea
+    id: reponse
+    attributes:
+      label: Texte de la réponse
+    validations:
+      required: true
