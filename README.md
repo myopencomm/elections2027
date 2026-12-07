@@ -27,6 +27,8 @@ Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte cr�
 
 - Site 100 % statique : n'importe quel hébergeur statique convient (ici Vercel, déploiement à chaque push sur main).
 - Aucun secret dans ce dépôt : le site est 100 % statique.
+- Mesure d'audience : Vercel Web Analytics (offre gratuite, sans cookie), activé sur le projet Vercel ; script `/_vercel/insights/script.js` en bas de index.html. Statistiques dans le tableau de bord Vercel, onglet Analytics.
+- Relevé des votes chaque lundi : `.github/workflows/votes.yml` (GitHub Actions, aucun secret : jeton GitHub du dépôt). Il lance `python3 -I tools/votes.py --auto`, qui télécharge les données ouvertes de l'Assemblée, réécrit le bloc `VOTES`, met la date du relevé (`maj`) à jour et note le dernier scrutin examiné (`vu`), puis pousse sur main (donc déploie). Les nouveaux scrutins qui touchent un sujet du quiz (mots-clés `SUJETS` dans votes.py) sont listés dans l'issue GitHub « Nouveaux votes à relire » : ils ne sont ajoutés au site qu'après relecture (étape 4 ci-dessous). Lancement manuel : onglet Actions > « Votes de l'Assemblée » > Run workflow.
 
 ## Sources des positions
 
@@ -39,7 +41,7 @@ Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte cr�
 1. Pages programme officielles : nouvelles publications ? Mettre à jour `MAT` (état du programme) et les liens `g`.
 2. Positions `v` et extraits `SRC` : relire les pages programme (surtout celles des candidat·e·s sans programme 2027 complet) ; ajouter une question au niveau Complet seulement si au moins 5 candidat·e·s ont une position documentée.
 3. Relevé `COH` : pour chaque candidat·e, rechercher les déclarations récentes sur les mesures déjà relevées et en ajouter une ou deux ; garder seulement des sources datées et fiables (programme, presse nationale), noter les agrégateurs douteux comme non retenus.
-4. Votes : chercher les nouveaux scrutins sur les sujets du quiz (texte entier, article ou amendement qui porte la mesure ; pas de motion de censure ni de vote de procédure), les ajouter dans `tools/votes.json` avec leur sens `d` et leurs liens officiels (`dos` et `am` : liens « dossier » et « amendement » de la fiche du scrutin sur assemblee-nationale.fr ; `jo` : lien Légifrance du dossier, une fois la loi promulguée), changer `maj`, puis `python3 -I tools/votes.py` (télécharge les données ouvertes de l'Assemblée et réécrit le bloc `VOTES`).
+4. Votes : partir de l'issue « Nouveaux votes à relire » (relevé du lundi), garder les scrutins qui portent directement sur une mesure du quiz (texte entier, article ou amendement qui porte la mesure ; pas de motion de censure ni de vote de procédure), les ajouter dans `tools/votes.json` avec leur sens `d` et leurs liens officiels (`dos` et `am` : liens « dossier » et « amendement » de la fiche du scrutin sur assemblee-nationale.fr ; `jo` : lien Légifrance du dossier, une fois la loi promulguée), puis `python3 -I tools/votes.py` (télécharge les données ouvertes de l'Assemblée et réécrit le bloc `VOTES`).
 5. Changer `MAJ`, puis push sur main (déploiement automatique).
 
 ## À faire

@@ -99,7 +99,7 @@ header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 <div class="hbtn"><button class="btn" id="go">Quiz programmes</button><a class="btn ghost" href="#valeurs">Quiz valeurs</a></div>
 </div>
 </div>
-<div class="hmeta"><span>Données mises à jour le <span class="maj"></span> · non partisan · rien n'est envoyé, tout reste dans votre navigateur</span><span><b>//</b> <span id="cnt">0 / 10</span> réponses · faites défiler</span></div>
+<div class="hmeta"><span>Données mises à jour le <span class="maj"></span> · non partisan · vos réponses restent dans votre navigateur</span><span><b>//</b> <span id="cnt">0 / 10</span> réponses · faites défiler</span></div>
 </section>
 
 <style>
@@ -304,7 +304,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
  <div class="vcard rv"><h3>Programme et votes du parti</h3><p class="note">Pour chaque candidat·e dont le parti a un groupe à l'Assemblée : sa position de programme, comparée à la façon dont ce groupe a voté. Un <span class="gap">écart</span> signale une différence nette (2 crans ou plus sur l'échelle de −− à ++), sans juger qui a raison : un programme peut évoluer, un vote porte sur un texte précis.</p><div class="pv" id="pvlist"></div><p class="note" id="nogrp" style="margin-top:12px;font-size:13px"></p></div>
 </div>
 <div class="sh rv" style="margin-top:clamp(48px,6vw,88px);margin-bottom:12px"><div><p class="lab">les votes relevés</p><h3 style="font-size:clamp(28px,4vw,48px)">Qui a voté quoi, <em>sujet par sujet.</em></h3></div></div>
-<p class="note">Relevé du <span class="vmaj"></span> à partir des <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/votes" target="_blank" rel="noopener">données ouvertes de l'Assemblée nationale</a> (scrutins publics d'octobre 2024 à décembre 2026). Chaque vote renvoie au texte voté et à son dossier législatif, à la loi publiée au Journal officiel quand il y en a une, et au détail officiel du scrutin, député par député.</p>
+<p class="note">Relevé automatique chaque lundi à partir des <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/votes" target="_blank" rel="noopener">données ouvertes de l'Assemblée nationale</a>, dernier relevé le <span class="vmaj"></span> (votes retenus : octobre 2024 à décembre 2026 ; un nouveau vote n'est ajouté qu'après relecture). Chaque vote renvoie au texte voté et à son dossier législatif, à la loi publiée au Journal officiel quand il y en a une, et au détail officiel du scrutin, député par député.</p>
 <div class="vleg" aria-hidden="true"><span><i style="background:var(--ink)"></i>pour</span><span><i style="background:color-mix(in srgb,var(--ink) 28%,transparent)"></i>abstention</span><span><i></i>contre</span></div>
 <div class="vcard vlist" id="vlist"></div>
 </div></section>
@@ -345,7 +345,8 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <li><b>Données mises à jour le <span class="maj"></span></b>, avec des mises à jour régulières (positions, programmes, relevé de cohérence).</li>
 <li><b>État du programme</b> : constat factuel, au 6 décembre 2026, de ce que chaque candidat·e a publié (programme 2027 complet, en construction, ou pas encore). Ce n'est pas une note sur la qualité des idées.</li>
 <li><b>Quiz valeurs</b> : vos 13 réponses donnent une position sur 5 axes. Le profil de chaque candidat sur ces axes est calculé à partir de ses positions de programme (économie : retraites, ISF, temps de travail ; ordre : peines ; nation : immigration et Europe ; planète : contraintes écologiques ; démocratie : RIC). Aucune valeur n'est attribuée à un candidat sans position documentée.</li>
-<li><b>Votes à l'Assemblée</b> (relevé du <span class="vmaj"></span>) : pour 11 sujets du quiz, nous avons retenu les scrutins publics qui portent directement sur la mesure (texte entier, article ou amendement qui la contient), sans motions de censure ni votes de procédure. La position d'un groupe sur un vote = (pour − contre) / votants, l'abstention comptant zéro ; les absents ne comptent pas, et un groupe avec moins de 2 votants n'est pas compté. Sa position sur un sujet est la moyenne de ses votes. Limites : un vote porte sur un texte précis, à un moment précis ; un groupe peut voter contre un texte qu'il juge insuffisant ou pour des raisons de stratégie. Les candidat·e·s ne sont pas tou·te·s député·e·s : on compare leur programme aux votes du groupe de leur parti. Chaque vote affiche son intitulé officiel et renvoie au texte (amendement ou dossier législatif de l'Assemblée), à la loi sur Légifrance quand elle a été promulguée, et à la fiche officielle du scrutin. Sources : <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/votes">données ouvertes de l'Assemblée nationale</a>.</li>
+<li><b>Votes à l'Assemblée</b> (relevé automatique chaque lundi, dernier le <span class="vmaj"></span>) : pour 11 sujets du quiz, nous avons retenu les scrutins publics qui portent directement sur la mesure (texte entier, article ou amendement qui la contient), sans motions de censure ni votes de procédure. La position d'un groupe sur un vote = (pour − contre) / votants, l'abstention comptant zéro ; les absents ne comptent pas, et un groupe avec moins de 2 votants n'est pas compté. Sa position sur un sujet est la moyenne de ses votes. Limites : un vote porte sur un texte précis, à un moment précis ; un groupe peut voter contre un texte qu'il juge insuffisant ou pour des raisons de stratégie. Les candidat·e·s ne sont pas tou·te·s député·e·s : on compare leur programme aux votes du groupe de leur parti. Chaque vote affiche son intitulé officiel et renvoie au texte (amendement ou dossier législatif de l'Assemblée), à la loi sur Légifrance quand elle a été promulguée, et à la fiche officielle du scrutin. Chaque lundi, les données sont relues automatiquement et les nouveaux scrutins qui touchent un sujet du quiz sont signalés ; un vote n'est ajouté qu'après relecture, car décider s'il va dans le sens d'une mesure est un choix. Sources : <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/votes">données ouvertes de l'Assemblée nationale</a>.</li>
+<li><b>Mesure d'audience</b> : le site compte ses visites de façon anonyme et sans cookie (Vercel Web Analytics : pages vues, pays, type d'appareil). Vos réponses aux quiz ne sont jamais envoyées : elles restent dans votre navigateur.</li>
 <li>Ce n'est pas une consigne de vote : 10 questions ne résument ni une personnalité, ni une équipe, ni une capacité à gouverner.</li>
 </ul>
 </div></section>
@@ -964,5 +965,7 @@ drawGrid();document.getElementById("q").oninput=e=>drawGrid(e.target.value);
  addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 }
 </script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

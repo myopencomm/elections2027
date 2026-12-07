@@ -1,0 +1,55 @@
+# Chaque lundi : relevé des votes de l'Assemblée (données ouvertes), date du relevé
+# mise à jour sur le site, et liste des nouveaux scrutins à relire dans une issue.
+# Les nouveaux votes ne sont jamais ajoutés sans relecture (voir README).
+name: Votes de l'Assemblée (chaque lundi)
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # lundi, 6 h 17 à Paris (heure d'hiver)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: votes
+  cancel-in-progress: false
+
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Relevé des données ouvertes de l'Assemblée
+        env:
+          TZ: Europe/Paris
+        run: python3 -I tools/votes.py --auto --rapport "$RUNNER_TEMP/rapport.md"
+
+      - name: Publier sur le site (push sur main = déploiement Vercel)
+        env:
+          TZ: Europe/Paris
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          git add index.html tools/votes.json
+          if git diff --cached --quiet; then echo "Rien à publier"; exit 0; fi
+          git -c user.name=myopencomm -c user.email=257884501+myopencomm@users.noreply.github.com \
+            commit -q -m "Votes : relevé automatique du $(date +%d/%m/%Y)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+
+      - name: Signaler les nouveaux votes à relire
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f="$RUNNER_TEMP/rapport.md"
+          [ -s "$f" ] || { echo "Aucun nouveau vote à relire"; exit 0; }
+          n=$(gh issue list --state open --search 'in:title "Nouveaux votes à relire"' --json number -q '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file "$f"
+          else
+            gh issue create --title "Nouveaux votes à relire" --body-file "$f"
+          fi
