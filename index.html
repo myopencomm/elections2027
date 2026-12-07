@@ -95,7 +95,7 @@ header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 <div class="hwrap">
 <h1 class="rv"><span>Quel programme 2027</span><span>vous <em>ressemble&nbsp;?</em></span></h1>
 <div class="hside rv">
-<p>Deux quiz de 3 minutes, l'un sur les mesures, l'autre sur vos valeurs. Votre fiche bilan résume ce qui compte pour vous, sans aucun nom de candidat ; comparez ensuite les programmes si vous le voulez, sources à l'appui.</p>
+<p>Deux quiz de 3 minutes, l'un sur les mesures, l'autre sur vos valeurs. Vous voyez les programmes les plus proches de vos réponses, sources à l'appui, et une fiche bilan qui résume ce qui compte pour vous, sans aucun nom de candidat.</p>
 <div class="hbtn"><button class="btn" id="go">Quiz programmes</button><a class="btn ghost" href="#valeurs">Quiz valeurs</a></div>
 </div>
 </div>
@@ -220,12 +220,7 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
 .pfine{margin-top:4px}.pfine summary{font-size:15px}
 .pfine ul{list-style:none;padding:0;margin:4px 0 0}.pfine li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
 .pfine .star{min-height:36px;min-width:44px;padding:4px 10px;flex:none}
-.ech{font-size:clamp(22px,2.4vw,28px);margin:22px 0 4px}
-.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.pick{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;min-height:96px;transition:background .2s}
-.pick b{font-size:18px;font-weight:600;letter-spacing:-.02em}.pick span{font-size:14px;color:var(--mute)}
-.pick:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
-@media(max-width:560px){.picks{grid-template-columns:1fr}.seg{width:100%}.seg button{padding:4px 6px}}
+@media(max-width:560px){.seg{width:100%}.seg button{padding:4px 6px}}
 .bctl{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .bctl .btn{min-height:44px;font-size:14px}
 .bil{border-top:1px solid var(--line);padding:24px 0}
@@ -441,7 +436,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <h4>En bref</h4>
 <p>Vos réponses aux quiz ne quittent jamais votre appareil. Le site ne dépose aucun cookie, ne vous demande ni nom ni adresse e-mail, et ne compte ses visites que de façon anonyme.</p>
 <h4>Vos réponses aux quiz</h4>
-<p>Vos résultats sont calculés dans votre navigateur. Vos réponses, vos priorités et l'importance donnée à chaque question, le niveau choisi, vos choix d'affichage et les candidat·e·s sélectionné·e·s dans le tableau sont enregistrés dans le stockage local de votre navigateur (localStorage), pour que vous les retrouviez à votre prochaine visite. Ils ne sont jamais envoyés à l'éditeur ni à un tiers : l'éditeur n'y a pas accès. Comme ces réponses peuvent révéler des opinions politiques, le site a été conçu pour ne pas les collecter.</p>
+<p>Vos résultats sont calculés dans votre navigateur. Vos réponses, vos priorités et l'importance donnée à chaque question, le niveau choisi et les candidat·e·s sélectionné·e·s dans le tableau sont enregistrés dans le stockage local de votre navigateur (localStorage), pour que vous les retrouviez à votre prochaine visite. Ils ne sont jamais envoyés à l'éditeur ni à un tiers : l'éditeur n'y a pas accès. Comme ces réponses peuvent révéler des opinions politiques, le site a été conçu pour ne pas les collecter.</p>
 <p>Ce stockage sert uniquement au service que vous utilisez ; il est donc dispensé de consentement (article 82 de la loi Informatique et Libertés). Vous pouvez l'effacer à tout moment :</p>
 <p><button class="btn ghost" id="wipe" type="button">Effacer mes réponses sur cet appareil</button><span class="st" id="wipemsg" role="status"></span></p>
 <h4>Partage de vos résultats</h4>
@@ -868,10 +863,10 @@ const DOM=[
 {k:"sa",t:"Santé et école",l:"la santé et l'école",q:[14,23]}
 ];
 const domOf=k=>DOM.find(d=>d.q.includes(k)),NPMAX=3;
-// P : importance des grands sujets (2 = prioritaire, 0.5 = secondaire, absent = normal). SC : classement des candidats affiché.
-let A=Array(Q.length).fill(undefined),W=Array(Q.length).fill(1),M=1,i=0,P={},SC=false;
-try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){s.A.forEach((a,k)=>{if(k<Q.length)A[k]=a});(s.W||[]).forEach((w,k)=>{if(k<Q.length)W[k]=w});if(s.M)M=s.M;if(s.P)DOM.forEach(d=>{if(s.P[d.k]===2||s.P[d.k]===0.5)P[d.k]=s.P[d.k]});SC=s.C===1}}catch(e){}
-const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A,W,M,P,C:SC?1:0}))}catch(e){}window.drawVotes&&window.drawVotes();window.drawBilan&&window.drawBilan()};
+// P : importance des grands sujets (2 = prioritaire, 0.5 = secondaire, absent = normal).
+let A=Array(Q.length).fill(undefined),W=Array(Q.length).fill(1),M=1,i=0,P={};
+try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){s.A.forEach((a,k)=>{if(k<Q.length)A[k]=a});(s.W||[]).forEach((w,k)=>{if(k<Q.length)W[k]=w});if(s.M)M=s.M;if(s.P)DOM.forEach(d=>{if(s.P[d.k]===2||s.P[d.k]===0.5)P[d.k]=s.P[d.k]})}}catch(e){}
+const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A,W,M,P}))}catch(e){}window.drawVotes&&window.drawVotes();window.drawBilan&&window.drawBilan()};
 // Poids d'une question : 1 ; 2 si son grand sujet est prioritaire, 0,5 s'il est secondaire ; +1 si elle est marquée ★.
 const PRIO=d=>P[d]===2?2:P[d]===0.5?0.5:1;
 const wt=k=>PRIO(domOf(k).k)+(W[k]>1?1:0);
@@ -915,10 +910,9 @@ function next(){setTimeout(()=>{if(i<SUB().length-1){i++;renderQ()}else results(
 
 function score(c){let s=0,w=0,n=0;SUB().forEach(k=>{const a=A[k],p=c.v[k];if(a==null||p==null)return;const x=wt(k);s+=x*(1-Math.abs(a-p)/4);w+=x;n++});return{pct:Math.round(100*(s+0.5)/(w+1)),n}}
 
-// Classement des candidats : affiché seulement quand l'utilisateur le demande (SC), la fiche bilan restant le premier résultat.
+// Classement des candidats : affiché dès la fin du quiz.
 function drawRes(){
  const S=SUB(),answered=S.filter(k=>A[k]!=null).length;
- if(!SC){document.getElementById("res").style.display="none";return}
  const R=C.map(c=>({c,...score(c)})).sort((a,b)=>b.pct-a.pct||b.n-a.n);
  const sh=shareBlock("sh1",{kind:"prog",top:R.slice(0,3).map(r=>({n:r.c.n,p:r.c.p,pct:r.pct}))},"🗳️ Ma Boussole 2027 (quiz programmes) : "+R.slice(0,3).map((r,k)=>["🥇","🥈","🥉"][k]+" "+r.c.n+" "+r.pct+" %").join("  ")+"\nEt vous, quel programme vous ressemble ?");
  const best=R[0].pct,tops=R.filter(r=>r.pct>=best-3).slice(0,3),rest=R.filter(r=>!tops.includes(r));
@@ -967,18 +961,17 @@ function bindPrio(){
 function results(scroll=true){
  const S=SUB(),answered=S.filter(k=>A[k]!=null).length;
  qbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">C'est dans l'urne ✓</h2><p class="qctx">${answered} réponse${answered>1?"s":""} sur ${S.length} (niveau « ${LVN[M]} »).</p>
+ <div class="qfoot"><button class="btn" id="see">Voir mes résultats</button><a class="btn ghost" href="#bilan">Ma fiche bilan, sans candidat</a></div>
  ${prioHTML()}
- <h3 class="ech">Vos résultats, au choix</h3>
- <div class="picks"><a class="pick" href="#bilan"><b>Ma fiche bilan</b><span>Votre profil et ce qui compte pour vous, sans aucun nom de candidat ni de parti.</span></a><button type="button" class="pick" id="see"><b>Les programmes les plus proches</b><span>Le classement des candidat·e·s selon vos réponses, sources à l'appui.</span></button></div>
  <div class="qfoot"><button class="link" id="pvq">← Revenir aux questions</button><button class="link" id="re">Recommencer</button></div>`;
  bindPrio();
  document.getElementById("re").onclick=reset;
  document.getElementById("pvq").onclick=()=>{i=S.length-1;renderQ()};
- document.getElementById("see").onclick=()=>{SC=true;save();drawRes();document.getElementById("res").scrollIntoView({behavior:"smooth"})};
+ document.getElementById("see").onclick=()=>document.getElementById("res").scrollIntoView({behavior:"smooth"});
  drawRes();window.drawBilan&&window.drawBilan();
  if(scroll)setTimeout(()=>qbox.scrollIntoView({behavior:"smooth",block:"start"}),250);
 }
-function reset(){A=Array(Q.length).fill(undefined);W=Array(Q.length).fill(1);P={};SC=false;i=0;save();urne();document.getElementById("res").style.display="none";renderQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
+function reset(){A=Array(Q.length).fill(undefined);W=Array(Q.length).fill(1);P={};i=0;save();urne();document.getElementById("res").style.display="none";renderQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
 
 document.getElementById("go").onclick=()=>document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
 drawLvl();
@@ -1024,9 +1017,9 @@ const VQ=[
 {lv:2,t:"Sur un sujet complexe, un référendum simplifie trop le débat pour être une bonne façon de décider.",a:"D",s:-1}
 ];
 const cAxis=c=>AX.map(x=>{const v=x.from.map(([k,sg])=>c.v[k]==null?null:c.v[k]*sg).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
-let VA=Array(VQ.length).fill(undefined),VM=1,vi=0,VSC=false;
-try{const s=JSON.parse(localStorage.getItem("b27v")||"null");const arr=Array.isArray(s)?s:s&&s.A;if(arr)arr.forEach((a,k)=>{if(k<VQ.length)VA[k]=a});if(s&&s.M)VM=s.M;VSC=!!s&&s.C===1}catch(e){}
-const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify({A:VA,M:VM,C:VSC?1:0}))}catch(e){}window.drawBilan&&window.drawBilan()};
+let VA=Array(VQ.length).fill(undefined),VM=1,vi=0;
+try{const s=JSON.parse(localStorage.getItem("b27v")||"null");const arr=Array.isArray(s)?s:s&&s.A;if(arr)arr.forEach((a,k)=>{if(k<VQ.length)VA[k]=a});if(s&&s.M)VM=s.M}catch(e){}
+const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify({A:VA,M:VM}))}catch(e){}window.drawBilan&&window.drawBilan()};
 const VSUB=()=>VQ.map((q,k)=>q.lv<=VM?k:-1).filter(k=>k>=0);
 const uAxis=()=>{const S=VSUB();return AX.map(x=>{const v=S.filter(k=>VQ[k].a===x.k&&VA[k]!=null).map(k=>VA[k]*VQ[k].s);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})};
 function drawVLvl(){const el=document.getElementById("lvlv");if(!el)return;el.innerHTML=`<div class="lvl" role="group" aria-label="Niveau du quiz valeurs">${[[1,"Essentiel"],[2,"Approfondi"]].map(([n,t])=>`<button data-l="${n}" aria-pressed="${VM===n}"><b>${t}</b><small>${VQ.filter(q=>q.lv<=n).length} affirmations</small></button>`).join("")}</div>`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=+b.dataset.l;if(n===VM)return;VM=n;vsave();drawVLvl();const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);if(f<0){vi=S.length-1;vResults(false)}else{vi=f;document.getElementById("vres").style.display="none";vRender()}})}
@@ -1047,13 +1040,11 @@ const pos=v=>`${((v+2)/4)*100}%`;
 function vResults(scroll){
  const S=VSUB(),ans=S.filter(k=>VA[k]!=null).length,U=uAxis(),box=document.getElementById("vresbox"),sec=document.getElementById("vres");
  vbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">Profil calculé ✓</h2><p class="qctx">${ans} réponse${ans>1?"s":""} sur ${S.length}.</p>
- <h3 class="ech">Vos résultats, au choix</h3>
- <div class="picks"><a class="pick" href="#bilan"><b>Ma fiche bilan</b><span>Vos valeurs sur 5 axes, sans aucun nom de candidat ni de parti.</span></a><button type="button" class="pick" id="vsee"><b>Les candidat·e·s les plus proches</b><span>Vos axes comparés au profil déduit de leurs programmes.</span></button></div>
- <div class="qfoot"><button class="link" id="vpvq">← Revenir aux affirmations</button><button class="link" id="vre">Recommencer</button></div>`;
+ <div class="qfoot"><button class="btn" id="vsee">Voir mon profil</button><a class="btn ghost" href="#bilan">Ma fiche bilan, sans candidat</a><button class="link" id="vpvq">← Revenir aux affirmations</button><button class="link" id="vre">Recommencer</button></div>`;
  document.getElementById("vre").onclick=vReset;
  document.getElementById("vpvq").onclick=()=>{vi=S.length-1;vRender()};
- document.getElementById("vsee").onclick=()=>{VSC=true;vsave();sec.style.display="block";sec.scrollIntoView({behavior:"smooth"})};
- sec.style.display=VSC?"block":"none";
+ document.getElementById("vsee").onclick=()=>sec.scrollIntoView({behavior:"smooth"});
+ sec.style.display="block";
  if(U.filter(u=>u!=null).length<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez au moins sur 3 des 5 axes pour obtenir un profil.</p><button class="btn" id="vre2">Reprendre</button>`;document.getElementById("vre2").onclick=vReset;return}
  const R=C.map(c=>{const ca=cAxis(c);let s=0,w=0;AX.forEach((_,k)=>{if(U[k]==null||ca[k]==null)return;s+=1-Math.abs(U[k]-ca[k])/4;w++});return{c,ca,n:w,pct:Math.round(100*(s+0.5)/(w+1))}}).sort((a,b)=>b.pct-a.pct||b.n-a.n);
  const top=R.slice(0,3);
@@ -1075,7 +1066,7 @@ function vResults(scroll){
  document.getElementById("vre3").onclick=vReset;
  if(scroll)setTimeout(()=>vbox.scrollIntoView({behavior:"smooth",block:"start"}),250);
 }
-function vReset(){VA=Array(VQ.length).fill(undefined);vi=0;VSC=false;vsave();document.getElementById("vres").style.display="none";vRender();document.getElementById("valeurs").scrollIntoView({behavior:"smooth"})}
+function vReset(){VA=Array(VQ.length).fill(undefined);vi=0;vsave();document.getElementById("vres").style.display="none";vRender();document.getElementById("valeurs").scrollIntoView({behavior:"smooth"})}
 drawVLvl();
 {const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);vi=f<0?S.length-1:f;if(f<0)vResults(false);else vRender()}
 
@@ -1132,7 +1123,7 @@ function drawBilan(){
  box.innerHTML=ctl+lead+imp+val+pos_+next;
  box.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{BD=b.dataset.b==="1";drawBilan()});
  document.getElementById("bprint").onclick=()=>{document.body.classList.add("pbil");window.print()};
- document.getElementById("b2res").onclick=()=>{if(!done1){document.getElementById("quiz").scrollIntoView({behavior:"smooth"});return}SC=true;save();drawRes();document.getElementById("res").scrollIntoView({behavior:"smooth"})};
+ document.getElementById("b2res").onclick=()=>{if(!done1){document.getElementById("quiz").scrollIntoView({behavior:"smooth"});return}document.getElementById("res").scrollIntoView({behavior:"smooth"})};
 }
 addEventListener("afterprint",()=>document.body.classList.remove("pbil"));
 window.drawBilan=drawBilan;drawBilan();
