@@ -70,7 +70,7 @@ header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 @media(max-width:420px){.hcta .btn:not(.menu){padding:7px 10px}}
 </style>
 <header class="top" id="top"><a class="brand" href="#haut"><span class="flag" aria-hidden="true"><i style="background:#2338ff"></i><i style="background:#f1ece1"></i><i style="background:#e1000f"></i></span>Boussole 2027</a>
-<nav id="nav" aria-label="Sections"><a href="#quiz">quiz programmes</a><a href="#valeurs">quiz valeurs</a><a href="#comparer">comparer</a><a href="#candidats">candidat·e·s</a><a href="#methode">méthode</a></nav>
+<nav id="nav" aria-label="Sections"><a href="#quiz">quiz programmes</a><a href="#valeurs">quiz valeurs</a><a href="#comparer">comparer</a><a href="#votes">votes</a><a href="#candidats">candidat·e·s</a><a href="#methode">méthode</a></nav>
 <div class="hcta"><button class="btn ghost menu" id="menu" aria-expanded="false" aria-controls="nav">menu</button><a class="btn" href="#quiz">Faire le quiz</a></div></header>
 
 <style>
@@ -254,6 +254,56 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 </div></section>
 
 <style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,3vw,32px);align-items:start}
+.vcard{background:var(--paper);border-radius:8px;padding:clamp(16px,3vw,28px);color-scheme:light;color:var(--ink)}
+.vcard h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+.vcard .note{font-size:14px}
+.grank{list-style:none;padding:0;margin:14px 0 0}
+.grank li{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.grank b{font-size:15px}.grank small{display:block;font-size:12px;color:var(--mute)}
+.grank .pc{font-size:20px;font-weight:600;text-align:right;letter-spacing:-.02em}
+.grank .bar{grid-column:1/-1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.grank .bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.vbar{display:flex;height:12px;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ink);min-width:80px}
+.vbar i{display:block;height:100%}.vbar .p{background:var(--ink)}.vbar .a{background:color-mix(in srgb,var(--ink) 28%,transparent)}
+.vleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:10px 0 0}.vleg span{display:inline-flex;align-items:center;gap:6px}.vleg i{display:inline-block;width:14px;height:10px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--ink)}
+.vlist{margin-top:14px}
+.vq summary{font-size:17px}
+.vq summary small{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:2px}
+.vote{border-top:1px solid var(--line);padding:14px 0 6px}
+.vote h4{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:4px 0}
+.vote .vm{font-size:13px;color:var(--mute)}
+.vote .vm a{color:var(--mute)}
+.vdir{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--line);margin:6px 0}
+.gtab{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 6px}
+.gtab td{padding:4px 6px 4px 0;vertical-align:middle;border:0}
+.gtab td:first-child{width:56px;font-weight:600}
+.gtab td:last-child{width:96px;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+.pv{display:grid;gap:0;margin-top:14px}
+.pv>details{border-top:1px solid var(--line);padding:6px 0}.pv>details:last-child{border-bottom:1px solid var(--line)}
+.pv summary{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;font-size:17px}
+.pv summary .note{font-size:13px}
+.pvt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 10px}
+.pvt th,.pvt td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+.pvt th{font-size:12px;color:var(--mute);font-weight:500;border-top:0}
+.pvt td small{display:block;color:var(--mute);font-size:12px}
+.gap{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:1px 6px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--ink);margin-left:6px;vertical-align:1px}
+.dvotes{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}.dvotes ul{margin:6px 0 0;padding-left:18px}.dvotes li{margin:4px 0}
+@media (max-width:560px){.pvt{font-size:13px}.gtab td:last-child{width:84px;font-size:12px}}
+</style>
+<section class="band" id="votes"><div class="wrap">
+<div class="sh rv"><div><p class="lab">à l'assemblée</p><h2>Les programmes, <em>et les votes.</em></h2></div>
+<p class="note">Les candidat·e·s promettent ; leurs partis votent déjà. Nous avons relevé <b id="vcount"></b> de l'Assemblée nationale qui portent directement sur des sujets du quiz, pour voir quels groupes votent comme vous, et si les votes d'un parti suivent le programme de sa candidate ou de son candidat.</p></div>
+<div class="vgrid">
+ <div class="vcard rv"><h3>Les groupes qui votent comme vous</h3><p class="note" id="vyou"></p><ol class="grank" id="grank"></ol></div>
+ <div class="vcard rv"><h3>Programme et votes du parti</h3><p class="note">Pour chaque candidat·e dont le parti a un groupe à l'Assemblée : sa position de programme, comparée à la façon dont ce groupe a voté. Un <span class="gap">écart</span> signale une différence nette (2 crans ou plus sur l'échelle de −− à ++), sans juger qui a raison : un programme peut évoluer, un vote porte sur un texte précis.</p><div class="pv" id="pvlist"></div><p class="note" id="nogrp" style="margin-top:12px;font-size:13px"></p></div>
+</div>
+<div class="sh rv" style="margin-top:clamp(48px,6vw,88px);margin-bottom:12px"><div><p class="lab">les votes relevés</p><h3 style="font-size:clamp(28px,4vw,48px)">Qui a voté quoi, <em>sujet par sujet.</em></h3></div></div>
+<p class="note">Relevé du <span class="vmaj"></span> à partir des <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/votes" target="_blank" rel="noopener">données ouvertes de l'Assemblée nationale</a> (scrutins publics d'octobre 2024 à décembre 2026). Chaque vote renvoie à sa fiche officielle avec le détail nominatif.</p>
+<div class="vleg" aria-hidden="true"><span><i style="background:var(--ink)"></i>pour</span><span><i style="background:color-mix(in srgb,var(--ink) 28%,transparent)"></i>abstention</span><span><i></i>contre</span></div>
+<div class="vcard vlist" id="vlist"></div>
+</div></section>
+
+<style>
 .gh{display:flex;gap:20px 40px;align-items:end;flex-wrap:wrap;justify-content:space-between;margin-bottom:8px}
 .gh h2{font-size:clamp(36px,5.6vw,72px)}
 .search{min-height:46px;font-size:16px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);width:min(340px,100%)}.search::placeholder{color:var(--mute)}
@@ -289,6 +339,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <li><b>Données mises à jour le <span class="maj"></span></b>, avec des mises à jour régulières (positions, programmes, relevé de cohérence).</li>
 <li><b>État du programme</b> : constat factuel, au 6 décembre 2026, de ce que chaque candidat·e a publié (programme 2027 complet, en construction, ou pas encore). Ce n'est pas une note sur la qualité des idées.</li>
 <li><b>Quiz valeurs</b> : vos 13 réponses donnent une position sur 5 axes. Le profil de chaque candidat sur ces axes est calculé à partir de ses positions de programme (économie : retraites, ISF, temps de travail ; ordre : peines ; nation : immigration et Europe ; planète : contraintes écologiques ; démocratie : RIC). Aucune valeur n'est attribuée à un candidat sans position documentée.</li>
+<li><b>Votes à l'Assemblée</b> (relevé du <span class="vmaj"></span>) : pour 11 sujets du quiz, nous avons retenu les scrutins publics qui portent directement sur la mesure (texte entier, article ou amendement qui la contient), sans motions de censure ni votes de procédure. La position d'un groupe sur un vote = (pour − contre) / votants, l'abstention comptant zéro ; les absents ne comptent pas, et un groupe avec moins de 2 votants n'est pas compté. Sa position sur un sujet est la moyenne de ses votes. Limites : un vote porte sur un texte précis, à un moment précis ; un groupe peut voter contre un texte qu'il juge insuffisant ou pour des raisons de stratégie. Les candidat·e·s ne sont pas tou·te·s député·e·s : on compare leur programme aux votes du groupe de leur parti. Sources : <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/votes">données ouvertes de l'Assemblée nationale</a>.</li>
 <li>Ce n'est pas une consigne de vote : 10 questions ne résument ni une personnalité, ni une équipe, ni une capacité à gouverner.</li>
 </ul>
 </div></section>
@@ -483,6 +534,45 @@ const COH={
  ""]
 };
 const COHL=["Pas assez de données","Écarts importants","Quelques écarts","Chiffres constants"];
+// Votes de l'Assemblée nationale (17e législature) : bloc réécrit par tools/votes.py à partir de tools/votes.json.
+// d = 1 : voter pour = aller dans le sens de l'affirmation du quiz ; d = -1 : voter pour = aller contre.
+/*VOTES*/
+const VMAJ="7 décembre 2026";
+const VOTES=[
+{"k":0,"n":468,"d":-1,"dt":"2024-11-28","ok":0,"t":"Supprimer l'article qui abrogeait le report de l'âge légal à 64 ans","no":"Proposition de loi d'abrogation de la réforme de 2023. Voter pour cet amendement revenait à garder les 64 ans.","tot":[100,241,1],"G":{"RN":[0,81,0],"EPR":[52,0,0],"LFI":[0,69,0],"SOC":[0,43,0],"DR":[13,0,1],"Eco":[0,33,0],"Dem":[18,0,0],"HOR":[14,0,0],"LIOT":[0,2,0],"GDR":[0,13,0],"UDR":[3,0,0]}},
+{"k":0,"n":2257,"d":1,"dt":"2025-06-05","ok":1,"t":"Résolution demandant l'abrogation de la réforme des retraites de 2023","no":"Texte sans valeur contraignante.","tot":[198,35,0],"G":{"RN":[41,0,0],"EPR":[0,11,0],"LFI":[59,0,0],"SOC":[44,0,0],"DR":[0,1,0],"Eco":[33,0,0],"Dem":[0,11,0],"HOR":[0,7,0],"LIOT":[4,3,0],"GDR":[17,0,0],"UDR":[0,2,0]}},
+{"k":1,"n":881,"d":1,"dt":"2025-02-20","ok":1,"t":"Impôt plancher de 2 % sur les patrimoines de plus de 100 millions d'euros (« taxe Zucman »)","no":"Proposition de loi, première lecture.","tot":[116,39,31],"G":{"RN":[0,0,28],"EPR":[0,16,0],"LFI":[37,0,0],"SOC":[36,0,0],"DR":[0,3,0],"Eco":[38,0,0],"Dem":[0,9,0],"HOR":[0,7,3],"LIOT":[0,0,0],"GDR":[5,0,0],"UDR":[0,4,0]}},
+{"k":1,"n":3300,"d":1,"dt":"2025-10-31","ok":0,"t":"Budget 2026 : créer la « taxe Zucman » (2 % au-delà de 100 millions d'euros de patrimoine)","no":"Amendement au projet de loi de finances pour 2026.","tot":[172,228,6],"G":{"RN":[0,88,0],"EPR":[0,60,3],"LFI":[60,0,0],"SOC":[61,0,0],"DR":[0,28,0],"Eco":[33,0,0],"Dem":[0,18,2],"HOR":[0,21,1],"LIOT":[5,5,0],"GDR":[12,0,0],"UDR":[0,5,0]}},
+{"k":2,"n":3260,"d":1,"dt":"2025-10-30","ok":1,"t":"Résolution demandant de dénoncer l'accord franco-algérien de 1968","no":"Texte sans valeur contraignante. L'accord de 1968 fixe des règles de séjour propres aux ressortissants algériens.","tot":[185,184,5],"G":{"RN":[122,0,0],"EPR":[0,30,3],"LFI":[0,52,0],"SOC":[0,53,0],"DR":[26,0,0],"Eco":[0,32,0],"Dem":[0,10,2],"HOR":[17,0,0],"LIOT":[2,1,0],"GDR":[0,6,0],"UDR":[15,0,0]}},
+{"k":2,"n":2958,"d":1,"dt":"2025-07-08","ok":1,"t":"Allonger la rétention des étrangers condamnés pour des faits graves, en vue de leur expulsion","no":"","tot":[303,168,1],"G":{"RN":[108,0,0],"EPR":[61,1,0],"LFI":[0,58,0],"SOC":[0,59,0],"DR":[48,0,0],"Eco":[0,33,0],"Dem":[25,0,1],"HOR":[24,0,0],"LIOT":[19,1,0],"GDR":[0,12,0],"UDR":[13,0,0]}},
+{"k":4,"n":1262,"d":1,"dt":"2025-04-03","ok":1,"t":"Faire exécuter les peines de prison ferme, en limitant leur aménagement","no":"Proposition de loi, première lecture.","tot":[63,42,2],"G":{"RN":[14,0,0],"EPR":[4,1,2],"LFI":[0,22,0],"SOC":[0,8,0],"DR":[4,0,0],"Eco":[0,7,0],"Dem":[6,0,0],"HOR":[29,0,0],"LIOT":[2,0,0],"GDR":[0,3,0],"UDR":[4,0,0]}},
+{"k":4,"n":1624,"d":1,"dt":"2025-05-13","ok":1,"t":"Durcir la justice des mineurs (procédures accélérées, sanctions renforcées)","no":"Texte final. Plusieurs articles ont ensuite été censurés par le Conseil constitutionnel.","tot":[341,187,8],"G":{"RN":[119,0,0],"EPR":[80,1,4],"LFI":[0,67,0],"SOC":[0,62,0],"DR":[45,0,0],"Eco":[0,36,0],"Dem":[31,0,0],"HOR":[32,0,0],"LIOT":[14,6,3],"GDR":[0,13,0],"UDR":[16,0,0]}},
+{"k":6,"n":988,"d":1,"dt":"2025-03-12","ok":1,"t":"Résolution appelant à renforcer le soutien à l'Ukraine","no":"Texte sans valeur contraignante.","tot":[288,54,132],"G":{"RN":[0,0,114],"EPR":[81,0,0],"LFI":[0,45,0],"SOC":[46,0,0],"DR":[28,0,0],"Eco":[34,0,2],"Dem":[36,0,0],"HOR":[33,0,0],"LIOT":[23,0,0],"GDR":[0,9,3],"UDR":[0,0,12]}},
+{"k":9,"n":2957,"d":-1,"dt":"2025-07-08","ok":1,"t":"Loi « Duplomb » : alléger les contraintes des agriculteurs, dont la réautorisation d'un pesticide (acétamipride)","no":"Texte final. La réautorisation de l'acétamipride a ensuite été censurée par le Conseil constitutionnel.","tot":[316,223,25],"G":{"RN":[119,0,2],"EPR":[64,14,10],"LFI":[0,71,0],"SOC":[0,65,0],"DR":[47,0,1],"Eco":[0,38,0],"Dem":[26,9,1],"HOR":[26,3,4],"LIOT":[12,3,6],"GDR":[0,17,0],"UDR":[16,0,0]}},
+{"k":9,"n":5316,"d":1,"dt":"2026-02-04","ok":1,"t":"Résolution réaffirmant l'ambition climatique de la France au niveau européen","no":"Texte sans valeur contraignante.","tot":[44,21,19],"G":{"RN":[0,9,0],"EPR":[2,0,11],"LFI":[15,0,0],"SOC":[16,0,0],"DR":[0,10,0],"Eco":[8,0,0],"Dem":[0,0,5],"HOR":[0,0,3],"LIOT":[2,0,0],"GDR":[1,0,0],"UDR":[0,2,0]}},
+{"k":13,"n":2580,"d":-1,"dt":"2025-06-19","ok":1,"t":"Moratoire sur les nouvelles installations éoliennes et solaires","no":"Amendement adopté ; le texte entier a ensuite été rejeté le 24 juin 2025.","tot":[65,62,4],"G":{"RN":[57,0,0],"EPR":[0,20,1],"LFI":[0,14,0],"SOC":[0,5,0],"DR":[4,0,0],"Eco":[0,8,0],"Dem":[0,8,0],"HOR":[0,4,2],"LIOT":[0,0,1],"GDR":[0,1,0],"UDR":[4,0,0]}},
+{"k":14,"n":1214,"d":1,"dt":"2025-04-02","ok":1,"t":"Réguler l'installation des médecins dans les zones déjà bien dotées","no":"Article 1er de la proposition de loi transpartisane contre les déserts médicaux.","tot":[155,85,3],"G":{"RN":[0,50,0],"EPR":[4,18,1],"LFI":[40,0,0],"SOC":[50,1,0],"DR":[8,6,0],"Eco":[19,0,0],"Dem":[7,1,2],"HOR":[8,5,0],"LIOT":[6,1,0],"GDR":[10,0,0],"UDR":[2,2,0]}},
+{"k":15,"n":7905,"d":1,"dt":"2026-07-01","ok":1,"t":"Actualisation de la loi de programmation militaire 2024-2030 (hausse des moyens des armées)","no":"Texte final.","tot":[375,113,2],"G":{"RN":[97,0,0],"EPR":[86,0,0],"LFI":[0,62,0],"SOC":[46,1,0],"DR":[44,0,0],"Eco":[1,36,1],"Dem":[26,0,0],"HOR":[35,0,0],"LIOT":[19,0,0],"UDR":[14,0,0],"GDR":[0,14,1]}},
+{"k":16,"n":7260,"d":1,"dt":"2026-06-02","ok":1,"t":"Réduire la durée d'indemnisation chômage après une rupture conventionnelle","no":"Transpose un accord des partenaires sociaux du 25 février 2026.","tot":[353,114,37],"G":{"RN":[115,0,0],"EPR":[87,0,0],"LFI":[0,63,0],"SOC":[1,18,37],"DR":[44,0,0],"Eco":[0,14,0],"Dem":[33,0,0],"HOR":[30,0,0],"LIOT":[19,2,0],"GDR":[0,17,0],"UDR":[14,0,0]}},
+{"k":18,"n":1308,"d":1,"dt":"2025-04-08","ok":1,"t":"Restreindre l'accès à la nationalité par le droit du sol à Mayotte","no":"Texte final. Une restriction locale, pas une suppression du droit du sol.","tot":[339,174,11],"G":{"RN":[122,0,0],"EPR":[73,0,4],"LFI":[0,65,0],"SOC":[0,61,3],"DR":[47,0,0],"Eco":[0,32,0],"Dem":[30,1,3],"HOR":[32,0,0],"LIOT":[13,0,0],"GDR":[0,13,0],"UDR":[15,0,0]}}
+];
+/*/VOTES*/
+// Groupes, dans l'ordre des sièges de l'hémicycle.
+const GRP=[["LFI","La France insoumise – Nouveau Front populaire","LFI-NFP"],["GDR","Gauche démocrate et républicaine","GDR"],["Eco","Écologiste et social","EcoS"],["SOC","Socialistes et apparentés","SOC"],["LIOT","Libertés, indépendants, outre-mer et territoires","LIOT"],["Dem","Les Démocrates (MoDem)","Dem"],["EPR","Ensemble pour la République","EPR"],["HOR","Horizons & indépendants","HOR"],["DR","Droite républicaine","DR"],["UDR","Union des droites pour la République","UDR"],["RN","Rassemblement national","RN"]];
+// Candidat·e → groupe où siègent les député·e·s de son parti.
+const GMAP={"Jean-Luc Mélenchon":["LFI","Groupe de La France insoumise."],"Fabien Roussel":["GDR","Groupe où siège la majorité des député·e·s rattaché·e·s au PCF (10 sur 17), avec des élu·e·s d'outre-mer."],"Gabriel Attal":["EPR","Groupe de Renaissance, présidé par Gabriel Attal."],"Édouard Philippe":["HOR","Groupe d'Horizons."],"Bruno Retailleau":["DR","Groupe des Républicains."],"Marine Le Pen":["RN","Groupe du Rassemblement national, présidé par Marine Le Pen."]};
+const NOGRP="Nathalie Arthaud (Lutte ouvrière), Nicolas Dupont-Aignan (Debout la France), Raphaël Glucksmann (Place publique), David Lisnard (Nouvelle Énergie) et Éric Zemmour (Reconquête) : leur parti n'a pas de groupe à l'Assemblée.";
+const GN=Object.fromEntries(GRP.map(g=>[g[0],g]));
+const VK=[...new Set(VOTES.map(v=>v.k))].sort((a,b)=>a-b);
+// Position d'un groupe sur un vote : (pour − contre) / votants, abstention = 0 ; moins de 2 votants = non compté.
+const gv=(v,g)=>{const x=v.G[g];if(!x)return null;const t=x[0]+x[1]+x[2];return t<2?null:(x[0]-x[1])/t};
+// Position d'un groupe sur un sujet, de −2 à +2 (moyenne de ses votes, dans le sens de l'affirmation du quiz).
+const gq=(k,g)=>{const xs=VOTES.filter(v=>v.k===k).map(v=>{const s=gv(v,g);return s==null?null:v.d*s}).filter(s=>s!=null);return xs.length?2*xs.reduce((a,b)=>a+b,0)/xs.length:null};
+const de=n=>/^[AEIOUÉÈÊ]/i.test(n)?"d'"+n:"de "+n;
+const rnd2=x=>Math.max(-2,Math.min(2,Math.round(x)));
+const fdate=s=>{const [y,m,d]=s.split("-");return `${+d} ${["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][m-1]} ${y}`};
+const vurl=n=>`https://www.assemblee-nationale.fr/dyn/17/scrutins/${n}`;
+const dVotes=(k,cs)=>{const vs=VOTES.filter(v=>v.k===k);if(!vs.length)return"";const m=cs.filter(c=>GMAP[c.n]);return `<div class="dvotes"><b>À l'Assemblée</b> : ${vs.length} vote${vs.length>1?"s":""} relevé${vs.length>1?"s":""} sur ce sujet.${m.length?`<ul>${m.map(c=>{const g=GMAP[c.n][0],x=gq(k,g);return `<li>Groupe ${GN[g][2]} (parti ${de(esc(c.n))}) : ${x==null?"pas assez de votants":`<span class="tag" style="${tagC(rnd2(x))}">${PL(rnd2(x))}</span>`}</li>`}).join("")}</ul>`:" "}<a href="#vq-${k}">Voir les votes de tous les groupes</a></div>`};
 const cohTag=n=>{const m=COH[n];if(!m)return"";const k=m[0];const c=["background:var(--line);color:var(--mute)","background:light-dark(#fde5e6,#3a1c22);color:var(--red)","background:light-dark(#fff3d6,#3a3216);color:light-dark(#7a5500,#ffd27a)","background:light-dark(#dff5ea,#173a2a);color:var(--ok)"][k];return `<span class="tag mat" style="${c}" title="${esc(m[1])}">${k?"▲".repeat(k)+"△".repeat(3-k):"△△△"} ${COHL[k]}</span>`};
 const VERD={"=":"identique","≈":"compatible","↗":"changement assumé","≠":"chiffres différents","…":"annoncé, pas encore écrit"};
 const cohDetail=n=>{const m=COH[n];if(!m)return"";return `<p class="note" style="margin:6px 0">${esc(m[1])}${m[3]?" "+esc(m[3]):""}</p>${m[2].length?`<table class="cmp coh"><thead><tr><th>Mesure</th><th>Source 1</th><th>Source 2</th><th>Verdict</th></tr></thead><tbody>${m[2].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}<small>${r[3]?`<a href="${r[3]}">${esc(r[2])}</a>`:esc(r[2])}</small></td><td>${esc(r[4])}<small>${r[6]?`<a href="${r[6]}">${esc(r[5])}</a>`:esc(r[5])}</small></td><td><b>${esc(r[7])}</b> ${VERD[r[7]]}</td></tr>`).join("")}</tbody></table>`:""}`};
@@ -615,7 +705,7 @@ function shareBlock(id,d,text){
 const LVN=["","Essentiel","Approfondi","Complet"];
 let A=Array(Q.length).fill(undefined),W=Array(Q.length).fill(1),M=1,i=0;
 try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){s.A.forEach((a,k)=>{if(k<Q.length)A[k]=a});(s.W||[]).forEach((w,k)=>{if(k<Q.length)W[k]=w});if(s.M)M=s.M}}catch(e){}
-const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A,W,M}))}catch(e){}};
+const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A,W,M}))}catch(e){}window.drawVotes&&window.drawVotes()};
 const SUB=()=>Q.map((q,k)=>q.lv<=M?k:-1).filter(k=>k>=0);
 // sélecteur de niveau, partagé entre le quiz et le tableau comparatif
 function lvlHTML(id){return `<div class="lvl" role="group" aria-label="Niveau de détail">${[1,2,3].map(n=>`<button data-l="${n}" aria-pressed="${M===n}"><b>${LVN[n]}</b><small>${Q.filter(q=>q.lv<=n).length} questions</small></button>`).join("")}</div>`}
@@ -680,7 +770,7 @@ function results(scroll=true){
  <div class="rank">${R.map(r=>`<div class="row"><span class="who">${av(r.c.n)}${esc(r.c.n)}</span><div class="bar" role="img" aria-label="${r.pct}%"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b></div>`).join("")}</div>
  <details><summary>Voir le détail des autres candidat·e·s</summary><div class="ballots">${rest.map(r=>card(r,false)).join("")}</div></details>
  ${sh.html}
- <div class="qfoot" style="margin-top:22px"><button class="btn" id="tocmp">Comparer mon top 3 dans le tableau</button><button class="btn ghost" id="re3">Refaire le quiz</button></div>`;
+ <div class="qfoot" style="margin-top:22px"><button class="btn" id="tocmp">Comparer mon top 3 dans le tableau</button><a class="btn ghost" href="#votes">Quels groupes votent comme moi ?</a><button class="btn ghost" id="re3">Refaire le quiz</button></div>`;
  document.getElementById("tocmp").onclick=()=>{SEL=new Set(R.slice(0,3).map(r=>r.c.n));drawCmp();document.getElementById("comparer").scrollIntoView({behavior:"smooth"})};
  sh.bind();
  document.getElementById("res").style.display="block";
@@ -794,7 +884,7 @@ function detail(k,cs,you){
  const lev=[2,1,0,-1,-2,null];
  return `<div class="detin">${more(k,true)}
  ${you&&A[k]!=null?`<p class="dyou"><b>Votre réponse :</b> <span class="tag" style="${tagC(A[k])}">${PL(A[k])}</span></p>`:""}
- <div class="grp">${lev.map(v=>{const who=cs.filter(c=>(c.v[k]??null)===v);if(!who.length)return"";return `<div class="gl"><span class="tag" style="${tagC(v)}">${PL(v)}</span><ul>${who.map(c=>`<li><b>${esc(c.n)}</b>${v==null?" : aucune position trouvée dans les pages lues.":" :"+srcLine(c,k)}</li>`).join("")}</ul></div>`}).join("")}</div></div>`;
+ <div class="grp">${lev.map(v=>{const who=cs.filter(c=>(c.v[k]??null)===v);if(!who.length)return"";return `<div class="gl"><span class="tag" style="${tagC(v)}">${PL(v)}</span><ul>${who.map(c=>`<li><b>${esc(c.n)}</b>${v==null?" : aucune position trouvée dans les pages lues.":" :"+srcLine(c,k)}</li>`).join("")}</ul></div>`}).join("")}</div>${dVotes(k,cs)}</div>`;
 }
 function drawCmp(){
  try{localStorage.setItem("b27c",JSON.stringify([...SEL]))}catch(e){}
@@ -824,6 +914,28 @@ document.getElementById("divtog").onclick=()=>{DIV=!DIV;drawCmp()};
 drawCmp();
 document.getElementById("cohlist").innerHTML=C.slice().sort((a,b)=>(COH[b.n]?.[0]??-1)-(COH[a.n]?.[0]??-1)||a.n.localeCompare(b.n)).map(c=>`<details class="cohc" id="coh-${slug(c.n)}"><summary><span class="who">${av(c.n)}${esc(c.n)}</span>${cohTag(c.n)}<span class="note" style="font-size:13px">${COH[c.n]?.[2].length||0} mesure${(COH[c.n]?.[2].length||0)>1?"s":""} vérifiée${(COH[c.n]?.[2].length||0)>1?"s":""}</span></summary>${cohDetail(c.n)}</details>`).join("");
 addEventListener("hashchange",()=>{const e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==="DETAILS")e.open=true});
+
+/* ===== Votes à l'Assemblée ===== */
+const pl=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+document.getElementById("vcount").textContent=pl(VOTES.length,"vote");
+document.querySelectorAll(".vmaj").forEach(e=>e.textContent=VMAJ);
+document.getElementById("nogrp").textContent="Non comparé·e·s : "+NOGRP;
+const candOf=g=>Object.keys(GMAP).filter(n=>GMAP[n][0]===g&&C.some(c=>c.n===n));
+function drawVotes(){
+ const S=SUB(),ks=S.filter(k=>VK.includes(k)&&A[k]!=null),nv=VK.filter(k=>S.includes(k)).length;
+ const vyou=document.getElementById("vyou"),gr=document.getElementById("grank");
+ if(ks.length<2){vyou.innerHTML=`Répondez au <a href="#quiz">quiz des mesures</a> : vos réponses seront comparées aux votes des 11 groupes sur les ${nv} sujets de votre niveau où l'Assemblée a voté.`;gr.innerHTML="";return}
+ const R=GRP.map(g=>{let s=0,w=0,n=0;ks.forEach(k=>{const x=gq(k,g[0]);if(x==null)return;s+=W[k]*(1-Math.abs(A[k]-x)/4);w+=W[k];n++});return{g,pct:n>=2?Math.round(100*s/w):null,n}}).filter(r=>r.pct!=null).sort((a,b)=>b.pct-a.pct);
+ vyou.innerHTML=`D'après vos réponses sur ${pl(ks.length,"sujet")} où l'Assemblée a voté (niveau « ${LVN[M]} »). 100 % = le groupe a toujours voté dans le sens de vos réponses.`;
+ gr.innerHTML=R.map(r=>{const cn=candOf(r.g[0]);return `<li><div><b>${esc(r.g[1])}</b><small>${r.g[2]} · ${pl(r.n,"sujet")}${cn.length?" · parti "+cn.map(n=>de(esc(n))).join(", "):""}</small></div><span class="pc">${r.pct} %</span><span class="bar"><i style="width:${r.pct}%"></i></span></li>`}).join("");
+}
+document.getElementById("pvlist").innerHTML=C.filter(c=>GMAP[c.n]).map(c=>{
+ const [g,why]=GMAP[c.n],rows=VK.map(k=>{const p=c.v[k],x=gq(k,g);return p==null||x==null?null:{k,p,x,e:Math.abs(p-rnd2(x))}}).filter(Boolean).sort((a,b)=>b.e-a.e),ng=rows.filter(r=>r.e>=2).length;
+ return `<details><summary><span class="who">${av(c.n)}${esc(c.n)}</span><span class="note">groupe ${GN[g][2]} · ${rows.length-ng} sur ${pl(rows.length,"sujet")} sans écart${ng?` · <b>${pl(ng,"écart")}</b>`:""}</span></summary>
+ <p class="note" style="font-size:13px;margin:6px 0 0">${esc(why)} Programme : <a href="${c.g}" target="_blank" rel="noopener">${esc(c.gl)}</a>.</p>
+ <table class="pvt"><thead><tr><th>Sujet</th><th>Programme</th><th>Votes du groupe</th></tr></thead><tbody>${rows.map(r=>{const n=VOTES.filter(v=>v.k===r.k).length;return `<tr><td><b>${esc(Q[r.k].th)}</b>${r.e>=2?'<span class="gap">écart</span>':""}<small>${esc(Q[r.k].t)}</small></td><td><span class="tag" style="${tagC(r.p)}">${PL(r.p)}</span></td><td><span class="tag" style="${tagC(rnd2(r.x))}">${PL(rnd2(r.x))}</span><small><a href="#vq-${r.k}">${pl(n,"vote")}</a></small></td></tr>`}).join("")}</tbody></table></details>`}).join("");
+document.getElementById("vlist").innerHTML=VK.map(k=>{const vs=VOTES.filter(v=>v.k===k);return `<details class="cohc vq" id="vq-${k}"><summary><b>${esc(Q[k].th)}</b> · ${pl(vs.length,"vote")}<small>${esc(Q[k].t)}</small></summary>${vs.map(v=>`<div class="vote"><p class="vm">${fdate(v.dt)} · ${v.ok?"adopté":"rejeté"} (${v.tot[0]} pour, ${v.tot[1]} contre, ${pl(v.tot[2],"abstention")}) · <a href="${vurl(v.n)}" target="_blank" rel="noopener">scrutin n° ${v.n}</a></p><h4>${esc(v.t)}</h4>${v.no?`<p class="vm">${esc(v.no)}</p>`:""}<span class="vdir">Voter pour = ${v.d>0?"aller dans le sens de":"aller contre"} l'affirmation</span><table class="gtab"><thead><tr><td></td><td></td><td class="vm">pour · abst. · contre</td></tr></thead><tbody>${GRP.map(g=>{const x=v.G[g[0]]||[0,0,0],t=x[0]+x[1]+x[2];return `<tr><td title="${esc(g[1])}">${g[2]}</td><td>${t?`<div class="vbar" role="img" aria-label="${esc(g[1])} : ${x[0]} pour, ${x[2]} abstentions, ${x[1]} contre"><i class="p" style="width:${100*x[0]/t}%"></i><i class="a" style="width:${100*x[2]/t}%"></i></div>`:'<span class="vm">aucun votant</span>'}</td><td>${x[0]} · ${x[2]} · ${x[1]}</td></tr>`}).join("")}</tbody></table></div>`).join("")}</details>`}).join("");
+window.drawVotes=drawVotes;drawVotes();
 
 const grid=document.getElementById("grid");
 function drawGrid(f=""){const t=slug(f);grid.innerHTML=ALL.filter(x=>!t||slug(x[0]+" "+x[1]).includes(t)).map(([n,p,u])=>{const inQ=C.some(c=>c.n===n),out=CALL.find(c=>c.n===n&&c.out);return `<div class="card">${av(n)}<div><h3>${esc(n)}</h3><p>${esc(p)}${inQ?" · dans le quiz":""}${out?` · <a href="${out.ou}" target="_blank" rel="noopener">soutient J.-L. Mélenchon (30/11)</a>`:""}</p><a href="${u||PF+slug(n)+"/"}">${u?"Site et programme officiels":"Fiche et programme"} →</a></div></div>`}).join("")||'<p class="note">Aucun résultat.</p>'}
