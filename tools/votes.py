@@ -41,7 +41,7 @@ SUJETS = [
     (6, "International (Ukraine)", r"ukraine|russie"),
     (7, "Travail (32 h)", r"32 heures|temps de travail|durée du travail|semaine de quatre jours|35 heures"),
     (8, "Institutions (RIC)", r"référendum"),
-    (9, "Écologie", r"pesticide|néonicotino|acétamipride|climat|glyphosate|thermique|aérien|faibles émissions|agriculteur"),
+    (9, "Pesticides", r"pesticide|néonicotino|acétamipride|glyphosate|phytosanitaire|agriculteur"),
     (10, "Fonction publique", r"fonction publique|fonctionnaires|agents publics"),
     (11, "Héritage", r"succession|héritage|transmission"),
     (12, "Dépenses publiques", r"finances publiques|dépenses publiques|\bdette\b"),
@@ -56,6 +56,10 @@ SUJETS = [
     (21, "Électricité", r"électricité|marché européen de l.énergie|tarif réglementé"),
     (22, "Service national", r"service national|service militaire|service civique"),
     (23, "École", r"uniforme|tenue (unique|commune)"),
+    (24, "Retraite à 60 ans", r"retraite à 60|60 ans"),
+    (25, "Capitalisation", r"capitalisation|épargne retraite|fonds de pension"),
+    (26, "Voitures thermiques", r"thermique|véhicules? neufs|faibles émissions|automobile"),
+    (27, "Islamisme", r"islamis|frères musulmans|séparatisme|entrisme|principes de la république|lieux? de culte"),
 ]
 BUDGET = re.compile(r"loi de finances|financement de la sécurité sociale", re.I)
 FINAL = re.compile(r"^(l.ensemble|la proposition de résolution|l.article unique)", re.I)

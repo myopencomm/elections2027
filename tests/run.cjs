@@ -32,10 +32,10 @@ const server = http.createServer((req, res) => {
 
   // Données publiques du site (questions, candidats) pour construire les cas de test.
   const probe = await open("");
-  const D = await probe.page.evaluate(() => ({ C: B27.C.map(c => ({ n: c.n, v: c.v })), Q: B27.Q.map(q => q.lv), VQ: B27.VQ.map(q => q.lv) }));
+  const D = await probe.page.evaluate(() => ({ C: B27.C.map(c => ({ n: c.n, v: c.v })), Q: B27.Q.map(q => q.lv), VQ: B27.VQ.map(q => q.lv), DOM: B27.DOM.map(d => ({ k: d.k, q: d.q })) }));
   await probe.close();
   const nQ = D.Q.length, nV = D.VQ.length, lv1 = D.Q.map((l, k) => l === 1 ? k : -1).filter(k => k >= 0);
-  const mes = A => ({ b27: { A: A.map(a => a === undefined ? "_" : a), W: Array(nQ).fill(1), M: 1, P: {} } });
+  const mes = A => ({ b27: { v: 2, A: A.map(a => a === undefined ? "_" : a), W: Array(nQ).fill(1), M: 1, P: {} } });
 
   console.log("1. Chaque vue s'affiche sans erreur, sans réponse enregistrée");
   for (const h of ["", "#valeurs", "#vres", "#quiz", "#res", "#synth", "#bilan", "#comparer", "#votes", "#candidats", "#methode", "#mentions-legales"]) {
@@ -44,6 +44,10 @@ const server = http.createServer((req, res) => {
   }
   { const t = await open("#res"); ok(/Pas encore de résultat/.test(await text(t.page, "#resbox")), "résultat mesures vide : « Pas encore de résultat »"); await t.close() }
   { const t = await open("#synth"); ok(/Il vous reste|Commencez/.test(await text(t.page, "#synthbox")), "bilan complet vide : renvoie vers les questionnaires"); await t.close() }
+  { const few = D.Q.map((l, k) => D.C.filter(c => c.v[k] != null).length).map((n, k) => n < 5 ? k : -1).filter(k => k >= 0);
+    ok(few.length === 0, "règle des 5 : chaque question a au moins 5 positions documentées", "questions " + few.join(", "));
+    const all = D.DOM.flatMap(d => d.q).sort((a, b) => a - b);
+    ok(all.length === nQ && all.every((k, j) => k === j), "chaque question appartient à un seul grand sujet", JSON.stringify(all)) }
 
   console.log("2. Réponses identiques à celles d'un candidat : il arrive premier, au maximum lissé");
   const X = D.C.reduce((a, c) => lv1.filter(k => c.v[k] != null).length > lv1.filter(k => a.v[k] != null).length ? c : a);
@@ -95,8 +99,12 @@ const server = http.createServer((req, res) => {
     ok(meta.includes(`${lv1.length + 1}/${n2}`), `« 2 minutes de plus » ouvre la question ${lv1.length + 1}/${n2}`, meta);
     ok(t.errors.length === 0, "aucune erreur", t.errors.join(" | ")); await t.close();
     // Ancien format (avant le 9/12/2026) : questions jamais vues enregistrées null. Le niveau suivant doit quand même les poser.
+    // La question 9 a changé de sens le 9/12/2026 : l'ancienne réponse est effacée et la question est reposée.
     const old = { b27: { A: D.Q.map((l, k) => l === 1 ? 1 : null), W: Array(nQ).fill(1), M: 1, P: {} } };
-    const t2 = await open("#quiz", old); await t2.page.click("#lvup"); await t2.page.waitForTimeout(200);
+    const t2 = await open("#quiz", old);
+    ok(/Pesticides/.test(await text(t2.page, "#qbox .qmeta")), "ancien format : la question 9 modifiée (pesticides) est reposée", await text(t2.page, "#qbox .qmeta"));
+    await t2.page.locator("#qbox .opt").first().click(); await t2.page.waitForTimeout(300);
+    await t2.page.click("#lvup"); await t2.page.waitForTimeout(200);
     ok(!!(await t2.page.$("#qbox .qmeta")), "ancien format : « 2 minutes de plus » pose bien les nouvelles questions"); await t2.close();
     // Après rechargement, une question passée reste passée, une question jamais vue reste à poser.
     const t3 = await open("#quiz", mes(Array(nQ).fill(undefined)));
@@ -144,6 +152,27 @@ const server = http.createServer((req, res) => {
     const out = t.reqs.filter(r => r.method() !== "GET" || !r.url().startsWith(BASE) || new URL(r.url()).search);
     ok(out.length === 0, "aucune requête sortante, aucun paramètre dans les adresses", out.map(r => r.method() + " " + r.url()).join(" | "));
     ok(t.errors.length === 0, "aucune erreur pendant le parcours", t.errors.join(" | ")); await t.close();
+  }
+
+  console.log("10. Mes sujets : on choisit des grands sujets et on répond à toutes leurs questions");
+  {
+    const t = await open("#sujets");
+    await t.page.click('.tp[data-k="la"]'); await t.page.click('.tp[data-k="tr"]');
+    const n = D.DOM.filter(d => d.k === "la" || d.k === "tr").reduce((s, d) => s + d.q.length, 0);
+    ok(new RegExp(`Commencer · ${n} questions`).test(await text(t.page, "#tpgo")), `bouton « Commencer · ${n} questions »`, await text(t.page, "#tpgo"));
+    await t.page.click("#tpgo"); await t.page.waitForTimeout(300);
+    { const vis = await visible(t.page), m = await text(t.page, "#qbox .qmeta"); ok(vis.split(",").filter(Boolean).join() === "quiz" && m.startsWith(`01/${n}`), `le quiz commence à 01/${n}`, vis + " · " + m) }
+    ok(/à la carte/.test(await text(t.page, "#qlab")), "le côté du quiz indique « à la carte »");
+    for (let k = 0; k < n; k++) { await t.page.locator("#qbox .opt").nth(k % 5).click(); await t.page.waitForTimeout(240) }
+    const end = await text(t.page, "#qbox");
+    ok(/Vos sujets : terminé/.test(end) && !(await t.page.$("#lvup")) && !!(await t.page.$('#qbox a[href="#sujets"]')), "fin : « Vos sujets : terminé », lien pour changer de sujets, pas de niveau suivant");
+    const saved = await t.page.evaluate(() => JSON.parse(localStorage.getItem("b27")));
+    ok(saved.M === 0 && JSON.stringify(saved.T) === JSON.stringify(D.DOM.filter(d => d.k === "tr" || d.k === "la").map(d => d.k)) && saved.v === 2, "enregistré : M = 0 et les sujets choisis", JSON.stringify({ M: saved.M, T: saved.T, v: saved.v }));
+    const sc = await t.page.evaluate(() => B27.score(B27.C[0]).n), docd = D.DOM.filter(d => d.k === "la" || d.k === "tr").flatMap(d => d.q).filter(k => D.C[0].v[k] != null).length;
+    ok(sc === docd, `le score ne compte que les questions des sujets choisis (${sc})`);
+    const p2 = await t.page.context().newPage(); await p2.goto(BASE + "#comparer"); await p2.waitForTimeout(300);
+    ok(/Mes sujets/.test(await p2.$eval('#lvl2 button[aria-pressed="true"]', e => e.innerText)), "après rechargement, le tableau comparatif reste sur « Mes sujets »");
+    ok(t.errors.length === 0, "aucune erreur", t.errors.join(" | ")); await t.close();
   }
 
   await browser.close(); server.close();
