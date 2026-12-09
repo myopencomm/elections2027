@@ -62,6 +62,8 @@ header.top.sc{border-bottom-color:var(--line)}
 header.top nav{display:flex;gap:2px;justify-content:center}
 header.top nav a{color:var(--ink);text-decoration:none;padding:8px 10px;font-size:14px;border-radius:6px;transition:background .2s}
 header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+header.top nav a[aria-current]{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+h1:focus,h2:focus{outline:none}
 .hcta{justify-self:end;display:flex;gap:8px;align-items:center}
 .hcta .btn{min-height:40px;padding:7px 14px;font-size:14px}
 .menu{display:none;min-width:84px}.menu::after{content:none!important}.brand{white-space:nowrap}
@@ -71,12 +73,12 @@ header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 @media(max-width:420px){.hcta .btn:not(.menu){padding:7px 10px}}
 </style>
 <header class="top" id="top"><a class="brand" href="#haut"><span class="flag" aria-hidden="true"><i style="background:#2338ff"></i><i style="background:#f1ece1"></i><i style="background:#e1000f"></i></span>Boussole 2027</a>
-<nav id="nav" aria-label="Sections"><a href="#quiz">quiz programmes</a><a href="#valeurs">quiz valeurs</a><a href="#bilan">ma fiche</a><a href="#comparer">comparer</a><a href="#votes">votes</a><a href="#candidats">candidat·e·s</a><a href="#methode">méthode</a></nav>
-<div class="hcta"><button class="btn ghost menu" id="menu" aria-expanded="false" aria-controls="nav">menu</button><a class="btn" href="#quiz">Faire le quiz</a></div></header>
+<nav id="nav" aria-label="Sections"><a href="#valeurs">questionnaire</a><a href="#synth">mes résultats</a><a href="#comparer">étudier les candidat·e·s</a><a href="#bilan">ma fiche</a><a href="#methode">méthode</a></nav>
+<div class="hcta"><button class="btn ghost menu" id="menu" aria-expanded="false" aria-controls="nav">menu</button><a class="btn" href="#valeurs">Faire le quiz</a></div></header>
 
 <style>
 .hero{position:relative;min-height:calc(100svh - 69px);display:flex;flex-direction:column;padding:0 max(4vw,16px)}
-.speed{display:block;width:100%;flex:1;min-height:clamp(220px,40vh,480px);max-height:520px;margin-top:clamp(8px,2vw,24px)}
+.speed{display:block;width:100%;flex:1;min-height:clamp(120px,22vh,300px);max-height:420px;margin-top:clamp(8px,2vw,24px)}
 .speed .ln{transform-box:fill-box;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
 .speed .lr{transform-origin:right}.speed .lb{transform-origin:left}.speed .lw{transform-origin:center}
 .speed .blk{animation:fade 1.6s ease both}
@@ -89,18 +91,26 @@ header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .hbtn{display:flex;gap:10px;flex-wrap:wrap}
 .hmeta{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;border-top:1px solid var(--line);margin:clamp(28px,4vw,52px) auto 0;padding:16px 0 22px;font-size:13px;max-width:1240px;width:100%}
 .hmeta b{color:var(--red);font-weight:600}
+.choices{display:grid;gap:10px}
+.choice{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.choice:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--ink)}
+.choice b{font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.025em;line-height:1.15}.choice b::after{content:" →"}
+.choice span{font-size:14px;color:var(--mute);line-height:1.4}
+.choice.main{background:var(--fr-red);box-shadow:none;color:#fff}.choice.main span{color:rgba(255,255,255,.9)}
+.resume{font-size:14px;margin:14px 0 0!important;color:var(--mute)}.resume a{color:var(--ink)}
 @media(max-width:760px){.hwrap{grid-template-columns:1fr}.hero{min-height:auto}}
 </style>
-<section class="hero" id="haut">
+<section class="hero" id="haut" data-view="accueil">
 <svg class="speed" id="speed" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lignes bleues, blanches et rouges ; une ligne crème s'allume à chaque réponse au quiz"></svg>
 <div class="hwrap">
 <h1 class="rv"><span>Quel programme 2027</span><span>vous <em>ressemble&nbsp;?</em></span></h1>
 <div class="hside rv">
-<p>Deux quiz de 3 minutes, l'un sur les mesures, l'autre sur vos valeurs. Vous voyez les programmes les plus proches de vos réponses, sources à l'appui, et une fiche bilan qui résume ce qui compte pour vous, sans aucun nom de candidat.</p>
-<div class="hbtn"><button class="btn" id="go">Quiz programmes</button><a class="btn ghost" href="#valeurs">Quiz valeurs</a></div>
+<p>Quelques affirmations simples, et vous voyez quels programmes sont les plus proches de vos idées, sources à l'appui. Gratuit, sans inscription : vos réponses restent sur votre appareil.</p>
+<div class="choices"><a class="choice main" href="#valeurs"><b>Faire le questionnaire</b><span>On commence par vos valeurs : 13 affirmations, 2 minutes.</span></a><a class="choice" href="#comparer"><b>Étudier les candidat·e·s</b><span>Les 11 programmes comparés sujet par sujet, et les votes à l'Assemblée.</span></a></div>
+<p class="resume" id="resume" hidden></p>
 </div>
 </div>
-<div class="hmeta"><span>Données mises à jour le <span class="maj"></span> · non partisan · <a href="#confidentialite" style="color:inherit">vos réponses restent dans votre navigateur</a></span><span><b>//</b> <span id="cnt">0 / 10</span> réponses · faites défiler</span></div>
+<div class="hmeta"><span>Données mises à jour le <span class="maj"></span> · non partisan · <a href="#confidentialite" style="color:inherit">vos réponses restent dans votre navigateur</a></span><span><b>//</b> <a href="#methode" style="color:inherit">comment ça marche</a></span><span id="cnt" hidden></span></div>
 </section>
 
 <style>
@@ -134,16 +144,42 @@ header.top nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .lvl button[aria-pressed=true]{background:var(--cream);color:var(--night)}.lvl button[aria-pressed=true] small{color:#3c3f55}
 .link{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 6px}
 </style>
-<section class="band" id="quiz"><div class="wrap qgrid">
-<div class="qside rv"><p class="lab">quiz 1 · programmes</p><h2 style="font-size:clamp(36px,5vw,64px)">Les mesures, <em>votre avis.</em></h2>
-<p class="note" style="margin-top:18px">Dites si vous êtes d'accord et marquez ce qui compte le plus pour vous ; à la fin, choisissez vos sujets prioritaires. Commencez par l'essentiel (3 minutes) ou allez plus loin.</p>
-<div id="lvl1" style="margin-top:20px"></div>
+<section class="band" id="quiz" data-view="quiz"><div class="wrap qgrid">
+<div class="qside rv"><p class="lab">étape 2 sur 2 · les mesures</p><h2 style="font-size:clamp(36px,5vw,64px)">Les mesures, <em>votre avis.</em></h2>
+<p class="note" style="margin-top:18px">Des mesures concrètes, tirées des programmes : dites si vous êtes d'accord, et marquez ★ ce qui compte le plus pour vous. 10 questions, environ 3 minutes.</p>
 <p class="note" style="font-size:13px;margin-top:10px">Une question n'est posée que si au moins 5 des 11 candidat·e·s ont une position documentée : le quiz ne va pas plus loin que les programmes.</p><div class="deco r" aria-hidden="true"></div></div>
 <div class="quiz rv" id="qbox" aria-live="polite"></div>
 </div></section>
 
 <style>
-#res{display:none}
+[data-view].off{display:none!important}
+.podium{list-style:none;padding:0;margin:clamp(22px,3vw,36px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,18px);align-items:end;max-width:720px}
+.podium li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0}
+.podium .p1{order:2}.podium .p2{order:1}.podium .p3{order:3}
+.podium .av{width:clamp(58px,9vw,84px);height:clamp(58px,9vw,84px);font-size:20px;margin-bottom:6px}
+.podium .p1 .av{width:clamp(70px,11vw,104px);height:clamp(70px,11vw,104px)}
+.podium .pn{font-weight:600;font-size:clamp(14px,1.7vw,18px);line-height:1.15;letter-spacing:-.015em;overflow-wrap:anywhere}
+.podium .pp{font-size:12px;color:var(--mute);line-height:1.2;min-height:2.4em}
+.podium .step{align-self:stretch;margin-top:8px;border-radius:8px 8px 0 0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:2px}
+.podium .p1 .step{height:clamp(110px,14vw,150px);background:var(--cream);color:var(--night);box-shadow:none}
+.podium .p2 .step{height:clamp(84px,10vw,112px)}.podium .p3 .step{height:clamp(64px,8vw,84px)}
+.podium .step b{font-size:clamp(24px,3.6vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.podium .step small{font-size:12px;opacity:.7}
+.why{list-style:none;padding:0;margin:20px 0 0;max-width:720px}
+.why li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.why li .av{width:36px;height:36px;font-size:13px}
+.why li div{display:flex;flex-direction:column}.why li span{color:var(--mute);font-size:14px}
+.next{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.deep{margin-top:26px;border-top:1px solid var(--line);padding-top:4px}
+.deep>summary{font-size:17px}
+#priobox .prio{border-top:0;padding-top:0}#priobox .prio>h3{display:none}
+.goh{font-size:clamp(24px,2.8vw,34px);margin:clamp(40px,5vw,64px) 0 14px}
+.gonext{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.gonext a{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:8px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .2s}
+.gonext a:hover{box-shadow:inset 0 0 0 1px var(--ink);transform:translateY(-2px)}
+.gonext b{font-size:18px;font-weight:600;letter-spacing:-.015em}.gonext b::after{content:" →";color:var(--red)}
+.gonext span{font-size:14px;color:var(--mute)}
+.subnav{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin:0 0 clamp(24px,3vw,36px)}.subnav a{color:var(--ink)}
 .res-h{font-size:clamp(36px,5.4vw,68px);margin-bottom:14px}
 .ballots{display:grid;gap:18px;margin-top:22px}
 .ballot{background:var(--paper);border-radius:8px;padding:clamp(18px,3vw,32px);position:relative;overflow:hidden}
@@ -182,7 +218,7 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
 .smsg{min-height:1.5em;margin-top:10px;font-size:14px;color:var(--ok);font-weight:600}
 @media(max-width:640px){.share{grid-template-columns:1fr}.share canvas{max-width:240px;justify-self:center}}
 </style>
-<section class="band" id="res"><div class="wrap" id="resbox"></div></section>
+<section class="band" id="res" data-view="res"><div class="wrap"><div id="resbox"></div><details class="deep" id="prioD" hidden><summary>Affiner mon résultat : mes sujets prioritaires</summary><div id="priobox"></div></details><div id="resdeep"></div></div></section>
 
 <style>
 .axes{display:grid;gap:18px;margin-top:22px}
@@ -199,14 +235,13 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
 @media(max-width:600px){.axis h4{font-size:19px}.ends{font-size:13px}.track{margin:10px 18px 4px}.mk img,.mk .av{width:30px;height:30px}.lvl{display:flex}.lvl button{flex:1}}
 .leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px}.leg span{display:flex;align-items:center;gap:6px}.leg .av,.leg img{width:28px;height:28px;font-size:11px}
 </style>
-<section class="band" id="valeurs"><div class="wrap qgrid">
-<div class="qside rv"><p class="lab">quiz 2 · valeurs</p><h2 style="font-size:clamp(36px,5vw,64px)">Des idées, <em>vos valeurs.</em></h2>
-<p class="note" style="margin-top:18px">Des idées générales, sans mesure précise. On en tire votre profil sur 5 axes (égalité, autorité, identité, écologie, démocratie), comparé à celui des candidat·e·s, déduit de leurs positions de programme. Le niveau « Approfondi » ajoute des affirmations plus nuancées, qui obligent à arbitrer.</p>
-<div id="lvlv" style="margin-top:20px"></div><div class="deco b" aria-hidden="true"></div></div>
+<section class="band" id="valeurs" data-view="valeurs"><div class="wrap qgrid">
+<div class="qside rv"><p class="lab">étape 1 sur 2 · vos valeurs</p><h2 style="font-size:clamp(36px,5vw,64px)">Des idées, <em>vos valeurs.</em></h2>
+<p class="note" style="margin-top:18px">Des idées générales, sans nom ni mesure précise : répondez spontanément. 13 affirmations, environ 2 minutes. Ensuite, votre résultat, puis si vous voulez les mesures concrètes.</p><div class="deco b" aria-hidden="true"></div></div>
 <div class="quiz rv" id="vbox" aria-live="polite"></div>
 </div></section>
-<section class="band" id="vres" style="display:none"><div class="wrap" id="vresbox"></div></section>
-<section class="band" id="synth" style="display:none"><div class="wrap" id="synthbox"></div></section>
+<section class="band" id="vres" data-view="vres"><div class="wrap"><div id="vresbox"></div><div id="vresdeep"></div></div></section>
+<section class="band" id="synth" data-view="synth"><div class="wrap" id="synthbox"></div></section>
 
 <style>
 .prio{margin:4px 0 0;border-top:1px solid var(--line);padding-top:18px}
@@ -253,7 +288,7 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
  .bil,.axis,.bdom{break-inside:avoid}
 }
 </style>
-<section class="band" id="bilan"><div class="wrap">
+<section class="band" id="bilan" data-view="bilan"><div class="wrap">
 <div class="sh rv"><div><p class="lab">ma fiche bilan</p><h2>Votre profil, <em>sans candidat.</em></h2></div>
 <p class="note">Aucun nom de candidat ni de parti : seulement vos réponses aux deux quiz, pour voir ce qui compte pour vous et ce que vous pensez, avant de comparer (ou sans comparer). Calculée dans votre navigateur : rien n'est envoyé.</p></div>
 <div id="bilbox"></div>
@@ -292,7 +327,8 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 .ctab th.yc,.ctab td.yc{min-width:96px}
 @media(max-width:640px){.ctab{font-size:13px;min-width:0}.ctab th:first-child,.ctab td:first-child{min-width:104px;max-width:120px}.ctab td:first-child small{display:none}.ctab thead th{min-width:128px}.ctab th.yc,.ctab td.yc{min-width:84px}.ctab th,.ctab td{padding:8px 6px}}
 </style>
-<section class="band" id="comparer"><div class="wrap">
+<section class="band" id="comparer" data-view="etudier"><div class="wrap">
+<nav class="subnav" aria-label="Étudier les candidat·e·s"><a href="#comparer">Comparer sujet par sujet</a><a href="#coherence">Cohérence des chiffres</a><a href="#votes">Votes à l'Assemblée</a><a href="#candidats">Les 38 candidat·e·s</a></nav>
 <div class="sh rv"><div><p class="lab">comparer</p><h2>Sujet par sujet, <em>côte à côte.</em></h2></div>
 <p class="note">Les 10 grands sujets. Choisissez les candidat·e·s à comparer ; si vous avez fait le quiz, votre colonne « Vous » s'affiche. Chaque colonne renvoie au programme et à la source.</p></div>
 <div class="chips" id="chips" role="group" aria-label="Candidat·e·s à comparer"></div>
@@ -350,7 +386,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 .dvotes{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}.dvotes ul{margin:6px 0 0;padding-left:18px}.dvotes li{margin:4px 0}
 @media (max-width:560px){.pvt{font-size:13px}.gtab td:last-child{width:84px;font-size:12px}}
 </style>
-<section class="band" id="votes"><div class="wrap">
+<section class="band" id="votes" data-view="etudier"><div class="wrap">
 <div class="sh rv"><div><p class="lab">à l'assemblée</p><h2>Les programmes, <em>et les votes.</em></h2></div>
 <p class="note">Les candidat·e·s promettent ; leurs partis votent déjà. Nous avons relevé <b id="vcount"></b> de l'Assemblée nationale qui portent directement sur des sujets du quiz, pour voir quels groupes votent comme vous, et si les votes d'un parti suivent le programme de sa candidate ou de son candidat.</p></div>
 <div class="vgrid">
@@ -374,7 +410,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 .card a{font-size:14px;font-weight:500;color:var(--ink)}
 .note{font-size:14px;color:var(--mute);max-width:80ch}
 </style>
-<section class="band" id="candidats"><div class="wrap">
+<section class="band" id="candidats" data-view="etudier"><div class="wrap">
 <div class="gh rv"><div><p class="lab">les candidat·e·s</p><h2>38 déclaré·e·s, <em>une liste.</em></h2><p class="note">Liste au 6 décembre 2026, par ordre alphabétique. Elle évoluera jusqu'au dépôt des 500 parrainages. Photos reprises des sites officiels de campagne (ou du site du parti) quand elles y sont publiées ; sinon, initiales. Chaque lien mène au site officiel ou, à défaut, à une fiche indépendante.</p></div>
 <input class="search" id="q" type="search" placeholder="Chercher un nom ou un parti" aria-label="Chercher un candidat"></div>
 <div class="grid" id="grid"></div>
@@ -386,7 +422,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 #methode ul{padding-left:0;list-style:none;max-width:none}#methode li{border-top:1px solid var(--line);padding:14px 0 14px 34px;position:relative}#methode li::before{content:"//";position:absolute;left:0;color:var(--red);font-weight:600;letter-spacing:-.08em}
 
 </style>
-<section class="band" id="methode"><div class="wrap" style="max-width:900px">
+<section class="band" id="methode" data-view="methode"><div class="wrap" style="max-width:900px">
 <p class="lab rv">méthode</p><h2 class="rv">Comment ça marche, <em>et ses limites.</em></h2>
 <ul class="note" style="font-size:15px">
 <li>Le quiz compare vos réponses aux positions des <b>11 candidat·e·s</b> dont les positions sont suffisamment documentées. Les autres apparaissent dans la liste ci-dessus, sans être notés.</li>
@@ -419,7 +455,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 .lg .btn{min-height:40px;padding:8px 14px;font-size:14px;margin:8px 8px 0 0}.lg .btn::after{content:none}
 .lg .st{display:block;font-size:13px;color:var(--mute);margin-top:6px;min-height:1em}
 </style>
-<section class="band" id="legal"><div class="wrap" style="max-width:900px">
+<section class="band" id="legal" data-view="legal"><div class="wrap" style="max-width:900px">
 <p class="lab rv">informations légales</p><h2 class="rv">Qui publie, <em>et vos données.</em></h2>
 <p class="note">Dernière mise à jour de ces informations : 7 décembre 2026.</p>
 <div class="cohlist">
@@ -504,7 +540,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 
 <footer class="foot"><div class="wrap">
 <p class="big rv" aria-hidden="true">Boussole <em>2027</em></p>
-<div class="fmeta"><span>Outil indicatif et non partisan · données mises à jour le <span class="maj"></span></span><span><a href="#mentions-legales">mentions légales</a> · <a href="#confidentialite">confidentialité</a> · <a href="#conditions">conditions</a> · <a href="#periode-electorale">période électorale</a> · <a href="#credits">crédits</a> · <a href="https://github.com/myopencomm/elections2027">code source</a> · <a class="ig" href="https://www.instagram.com/maboussole2027/" rel="noopener" target="_blank" aria-label="Instagram @maboussole2027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>instagram</a> · <a href="#haut">haut ↑</a></span></div>
+<div class="fmeta"><span>Outil indicatif et non partisan · données mises à jour le <span class="maj"></span></span><span><a href="#mentions-legales">mentions légales</a> · <a href="#confidentialite">confidentialité</a> · <a href="#conditions">conditions</a> · <a href="#periode-electorale">période électorale</a> · <a href="#credits">crédits</a> · <a href="https://github.com/myopencomm/elections2027">code source</a> · <a class="ig" href="https://www.instagram.com/maboussole2027/" rel="noopener" target="_blank" aria-label="Instagram @maboussole2027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>instagram</a> · <a href="#haut">accueil</a></span></div>
 </div></footer>
 
 <script>
@@ -880,7 +916,7 @@ const SUB=()=>Q.map((q,k)=>q.lv<=M?k:-1).filter(k=>k>=0);
 // sélecteur de niveau, partagé entre le quiz et le tableau comparatif
 function lvlHTML(id){return `<div class="lvl" role="group" aria-label="Niveau de détail">${[1,2,3].map(n=>`<button data-l="${n}" aria-pressed="${M===n}"><b>${LVN[n]}</b><small>${Q.filter(q=>q.lv<=n).length} questions</small></button>`).join("")}</div>`}
 function drawLvl(){["lvl1","lvl2"].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML=lvlHTML(id);el.querySelectorAll("button").forEach(b=>b.onclick=()=>setLvl(+b.dataset.l))})}
-function setLvl(n){if(n===M)return;M=n;save();drawLvl();urne();const S=SUB(),f=S.findIndex(k=>A[k]===undefined);if(f<0){i=S.length-1;results(false)}else{i=f;document.getElementById("res").style.display="none";renderQ()}if(typeof drawCmp==="function")drawCmp()}
+function setLvl(n){if(n===M)return;M=n;save();drawLvl();urne();const S=SUB(),f=S.findIndex(k=>A[k]===undefined);if(f<0){i=S.length-1;results(false)}else{i=f;renderQ();drawRes();drawPrio()}if(typeof drawCmp==="function")drawCmp()}
 const more=(k,open)=>{const d=Q[k].d;if(!d)return"";const body=`<dl>${d.def?`<dt>Définition</dt><dd>${esc(d.def)}</dd>`:""}${d.loi?`<dt>Où en est-on ?</dt><dd>${esc(d.loi)}</dd>`:""}${d.fig&&d.fig.length?`<dt>Chiffres et sources</dt><dd><ul>${d.fig.map(f=>`<li>${esc(f[0])} <small>· ${f[2]?`<a href="${f[2]}" target="_blank" rel="noopener">${esc(f[1])}</a>`:esc(f[1])}</small></li>`).join("")}</ul></dd>`:""}</dl>`;return open?`<div class="more open">${body}</div>`:`<details class="more"><summary>En savoir plus : définition, loi actuelle, chiffres</summary>${body}</details>`};
 const scale=k=>`<span class="sc" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j===k?"on":""}"></i>`).join("")}</span>`;
 
@@ -912,18 +948,31 @@ function renderQ(){
  const pv=document.getElementById("pv");if(pv)pv.onclick=()=>{i--;renderQ()};
  document.getElementById("sk").onclick=()=>{A[k]=null;save();urne();next()};
 }
-function next(){setTimeout(()=>{if(i<SUB().length-1){i++;renderQ()}else results()},220)}
+function next(){setTimeout(()=>{if(i<SUB().length-1){i++;renderQ()}else{results(M<3);if(M===3)go("res")}},220)}
 
 function score(c){let s=0,w=0,n=0;SUB().forEach(k=>{const a=A[k],p=c.v[k];if(a==null||p==null)return;const x=wt(k);s+=x*(1-Math.abs(a-p)/4);w+=x;n++});return{pct:Math.round(100*(s+0.5)/(w+1)),n}}
 
-// Classement des candidats : affiché dès la fin du quiz.
+// Résumé des résultats : podium du top 3 et, pour chacun, les sujets d'accord et d'écart.
+const jfr=a=>a.join(", ");
+function podium(top){return `<ol class="podium" aria-label="Votre top 3">${top.map((r,k)=>`<li class="p${k+1}">${av(r.c.n)}<span class="pn">${esc(r.c.n)}</span><span class="pp">${esc(r.c.p)}</span><div class="step"><b>${r.pct}%</b><small>${k?k+1+"e":"1er"}</small></div></li>`).join("")}</ol>`}
+function whyList(rows){return `<ul class="why">${rows.map(({c,ok,ko,txt})=>`<li>${av(c.n)}<div><b>${esc(c.n)}</b>${txt?`<span>${esc(txt)}</span>`:""}${ok&&ok.length?`<span>✓ Proche sur : ${esc(jfr(ok))}</span>`:""}${ko&&ko.length?`<span>✗ Écart sur : ${esc(jfr(ko))}</span>`:""}${!txt&&!(ok&&ok.length)&&!(ko&&ko.length)?"<span>Ni accord net ni grand écart</span>":""}</div></li>`).join("")}</ul>`}
+// Accord : même sens et au plus 1 cran d'écart ; écart : 3 crans ou plus. Les sujets qui pèsent le plus passent en premier.
+function whyProg(c){const b=SUB().filter(k=>A[k]!=null&&c.v[k]!=null),d=k=>Math.abs(A[k]-c.v[k]);
+ return{ok:b.filter(k=>A[k]!==0&&d(k)<=1&&Math.sign(A[k])===Math.sign(c.v[k])).sort((x,y)=>wt(y)-wt(x)||d(x)-d(y)).slice(0,3).map(k=>Q[k].th),
+  ko:b.filter(k=>d(k)>=3).sort((x,y)=>wt(y)-wt(x)||d(y)-d(x)).slice(0,2).map(k=>Q[k].th)}}
+function pDone(){return SUB().filter(k=>A[k]!=null).length>=3}
+function go(id){if(location.hash==="#"+id)route();else location.hash="#"+id}
+
+// Résultat du questionnaire mesures : résumé (podium), puis le détail sur demande.
 function drawRes(){
  const S=SUB(),answered=S.filter(k=>A[k]!=null).length;
  const R=C.map(c=>({c,...score(c)})).sort((a,b)=>b.pct-a.pct||b.n-a.n);
+ const box=document.getElementById("resbox"),deep=document.getElementById("resdeep");
+ document.getElementById("prioD").hidden=answered<3;
+ if(answered<3){box.innerHTML=`<p class="lab">résultat · les mesures</p><h2 class="res-h">Pas encore de résultat</h2><p class="note">Répondez à au moins 3 questions sur les mesures pour voir les programmes les plus proches des vôtres.</p><div class="next"><a class="btn" href="#quiz">Aller au questionnaire</a></div>`;deep.innerHTML="";if(synOK)drawSynth();return}
+ const wasOpen=!!deep.querySelector("details.deep[open]:not(#shd)"),shOpen=!!deep.querySelector("#shd[open]");
  const sh=shareBlock("sh1",{kind:"prog",top:R.slice(0,3).map(r=>({n:r.c.n,p:r.c.p,pct:r.pct}))},"🗳️ Ma Boussole 2027 (quiz programmes) : "+R.slice(0,3).map((r,k)=>["🥇","🥈","🥉"][k]+" "+r.c.n+" "+r.pct+" %").join("  ")+"\nEt vous, quel programme vous ressemble ?");
- const best=R[0].pct,tops=R.filter(r=>r.pct>=best-3).slice(0,3),rest=R.filter(r=>!tops.includes(r));
- const box=document.getElementById("resbox");
- if(answered<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez à au moins 3 questions pour obtenir un résultat parlant.</p><button class="btn" id="re2">Reprendre le quiz</button>`;document.getElementById("res").style.display="block";document.getElementById("re2").onclick=reset;if(synOK)drawSynth();return}
+ const best=R[0].pct,tops=R.filter(r=>r.pct>=best-3).slice(0,3),rest=R.filter(r=>!tops.includes(r)),top=R.slice(0,3);
  const card=(r,top)=>{const c=r.c;return `<article class="ballot${top?" first":""}">
   <div class="bh">${av(c.n)}<div><div class="bn">${esc(c.n)}</div><div class="bp">${esc(c.p)} · ${r.n} sujet${r.n>1?"s":""} comparé${r.n>1?"s":""}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${matTag(c.n)}${cohTag(c.n)}<span class="note" style="font-size:13px">${esc(MAT[c.n]?.[1]||"")}</span></div></div><div class="pct">${r.pct}%</div></div>
   <blockquote>« ${esc(c.q)} »<small>${c.qk?"Citation":"Extrait du programme / position affichée"} · ${c.qu?`<a href="${c.qu}">${esc(c.qs)}</a>`:esc(c.qs)}</small></blockquote>
@@ -932,17 +981,22 @@ function drawRes(){
   <details><summary>Cohérence de ses chiffres (relevé du ${MAJ})</summary>${cohDetail(c.n)}</details>
   <details${top?" open":""}><summary>Vos réponses comparées aux siennes</summary>
   <table class="cmp"><thead><tr><th>Sujet</th><th>Vous</th><th>${esc(c.n.split(" ").slice(-1)[0])}</th></tr></thead><tbody>${S.map(k=>{const q=Q[k],a=A[k],p=c.v[k];const m=a==null||p==null?"":Math.abs(a-p)<=1?" ✓":Math.abs(a-p)>=3?" ✗":"";return `<tr><td>${esc(q.th)}${W[k]>1?" ★":""}</td><td><span class="tag" style="${tagC(a)}">${a==null?"Passé":PL(a)}</span></td><td><span class="tag" style="${tagC(p)}">${PL(p)}</span>${m}</td></tr>`}).join("")}</tbody></table></details></article>`};
- box.innerHTML=`<h2 class="res-h">${tops.length>1?"Les programmes les plus proches de vos valeurs":"Le programme le plus proche de vos valeurs"}</h2>
- <p class="note">Taux d'accord sur les sujets où vous avez répondu et où la position du candidat est documentée. Un écart de quelques points n'est pas significatif. ${(()=>{const pr=DOM.filter(d=>P[d.k]===2&&d.q.some(k=>S.includes(k)));return pr.length?`Vos priorités, comptées double : ${esc(pr.map(d=>d.t).join(", "))}. <a href="#qbox">Modifier</a>`:'Aucune priorité choisie : toutes les questions comptent pareil. <a href="#qbox">Choisir mes priorités</a>'})()}</p>
+ const pr=DOM.filter(d=>P[d.k]===2&&d.q.some(k=>S.includes(k))),vd=synOK&&vDone();
+ box.innerHTML=`<p class="lab">résultat · les mesures</p><h2 class="res-h">Les programmes les plus proches de vos réponses</h2>
+ <p class="note">Taux d'accord sur ${answered} mesure${answered>1?"s":""}${pr.length?`, vos priorités comptant double (${esc(pr.map(d=>d.t).join(", "))})`:""}. Quelques points d'écart ne sont pas significatifs.</p>
+ ${podium(top)}
+ ${whyList(top.map(r=>({c:r.c,...whyProg(r.c)})))}
+ <div class="next">${vd?'<a class="btn" href="#synth">Voir mon bilan complet</a>':'<a class="btn" href="#valeurs">Faire aussi le questionnaire valeurs</a>'}<button class="btn ghost" type="button" id="tocmp">Comparer sujet par sujet</button></div>
+ ${vd?"":'<p class="note" style="margin-top:10px">Le questionnaire valeurs prend 2 minutes ; votre bilan complet réunira les deux.</p>'}`;
+ deep.innerHTML=`<details class="deep"${wasOpen?" open":""}><summary>Détailler : fiches des candidat·e·s et classement complet</summary>
  <div class="ballots">${tops.map(r=>card(r,true)).join("")}</div>
  <h3 style="font-size:22px;margin-top:34px">Le classement complet</h3>
  <div class="rank">${R.map(r=>`<div class="row"><span class="who">${av(r.c.n)}${esc(r.c.n)}</span><div class="bar" role="img" aria-label="${r.pct}%"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b></div>`).join("")}</div>
- <details><summary>Voir le détail des autres candidat·e·s</summary><div class="ballots">${rest.map(r=>card(r,false)).join("")}</div></details>
- ${sh.html}
- <div class="qfoot" style="margin-top:22px"><button class="btn" id="tocmp">Comparer mon top 3 dans le tableau</button><a class="btn ghost" href="#bilan">Ma fiche bilan</a><a class="btn ghost" href="#votes">Quels groupes votent comme moi ?</a><button class="btn ghost" id="re3">Refaire le quiz</button></div>`;
- document.getElementById("tocmp").onclick=()=>{SEL=new Set(R.slice(0,3).map(r=>r.c.n));drawCmp();document.getElementById("comparer").scrollIntoView({behavior:"smooth"})};
+ <details><summary>Voir le détail des autres candidat·e·s</summary><div class="ballots">${rest.map(r=>card(r,false)).join("")}</div></details></details>
+ <details class="deep" id="shd"${shOpen?" open":""}><summary>Partager mon résultat</summary>${sh.html}</details>
+ <div class="qfoot" style="margin-top:22px"><a class="link" href="#bilan">Ma fiche bilan, sans candidat</a><a class="link" href="#votes">Quels groupes votent comme moi ?</a><button class="link" id="re3">Refaire le questionnaire</button></div>`;
+ document.getElementById("tocmp").onclick=()=>{SEL=new Set(top.map(r=>r.c.n));drawCmp();go("comparer")};
  sh.bind();
- document.getElementById("res").style.display="block";
  document.getElementById("re3").onclick=reset;
  if(synOK)drawSynth();
 }// Priorités : jusqu'à 3 grands sujets prioritaires, autant de secondaires que voulu ; ★ question par question.
@@ -962,27 +1016,28 @@ function bindPrio(){
  prl.onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;const d=b.dataset.d,x=+b.dataset.x;
   if(b.getAttribute("aria-disabled")==="true"){msg.textContent=`${NPMAX} priorités au maximum : passez d'abord un autre sujet en « Normal ». C'est voulu : choisir oblige à arbitrer.`;return}
   msg.textContent="";if(x===1)delete P[d];else P[d]=x;save();prl.innerHTML=prioList();const f=prl.querySelector(`[data-d="${d}"][data-x="${x}"]`);if(f)f.focus();drawRes()};
- qbox.querySelectorAll(".pfine .star").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;W[k]=W[k]>1?1:2;b.classList.toggle("on",W[k]>1);b.setAttribute("aria-pressed",W[k]>1);b.textContent=W[k]>1?"★":"☆";save();drawRes()});
+ document.getElementById("priobox").querySelectorAll(".pfine .star").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;W[k]=W[k]>1?1:2;b.classList.toggle("on",W[k]>1);b.setAttribute("aria-pressed",W[k]>1);b.textContent=W[k]>1?"★":"☆";save();drawRes()});
 }
+function drawPrio(){document.getElementById("priobox").innerHTML=prioHTML();bindPrio()}
+const lcf=t=>/^[A-ZÀ-Ý]{2}/.test(t)?t:t[0].toLowerCase()+t.slice(1);
+// Fin d'un niveau : voir le résultat tout de suite, ou ajouter le niveau suivant.
 function results(scroll=true){
- const S=SUB(),answered=S.filter(k=>A[k]!=null).length;
- qbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">C'est dans l'urne ✓</h2><p class="qctx">${answered} réponse${answered>1?"s":""} sur ${S.length} (niveau « ${LVN[M]} »).</p>
- <div class="qfoot"><button class="btn" id="see">Voir mes résultats</button><a class="btn ghost" href="#bilan">Ma fiche bilan, sans candidat</a></div>
- ${prioHTML()}
+ const S=SUB(),answered=S.filter(k=>A[k]!=null).length,nq=M<3?Q.filter(q=>q.lv===M+1):[];
+ qbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">${M===1?"Version courte terminée ✓":M===2?"Niveau approfondi terminé ✓":"Questionnaire terminé ✓"}</h2><p class="qctx">${answered} réponse${answered>1?"s":""} sur ${S.length}. Votre résultat est prêt.</p>
+ <div class="qfoot"><a class="btn" href="#res">Voir mon résultat</a>${nq.length?`<button class="btn ghost" type="button" id="lvup">2 minutes de plus · ${nq.length} questions</button>`:""}</div>
+ ${nq.length?`<p class="note" style="margin-top:14px">Pour un résultat plus précis, le niveau ${LVN[M+1]} ajoute : ${esc(nq.map(q=>lcf(q.th)).join(", "))}.</p>`:""}
  <div class="qfoot"><button class="link" id="pvq">← Revenir aux questions</button><button class="link" id="re">Recommencer</button></div>`;
- bindPrio();
+ if(nq.length)document.getElementById("lvup").onclick=()=>setLvl(M+1);
  document.getElementById("re").onclick=reset;
  document.getElementById("pvq").onclick=()=>{i=S.length-1;renderQ()};
- document.getElementById("see").onclick=()=>document.getElementById("res").scrollIntoView({behavior:"smooth"});
- drawRes();window.drawBilan&&window.drawBilan();
- if(scroll)setTimeout(()=>qbox.scrollIntoView({behavior:"smooth",block:"start"}),250);
+ drawRes();drawPrio();window.drawBilan&&window.drawBilan();
+ if(scroll)setTimeout(()=>qbox.scrollIntoView({behavior:"smooth",block:"nearest"}),250);
 }
-function reset(){A=Array(Q.length).fill(undefined);W=Array(Q.length).fill(1);P={};i=0;save();urne();document.getElementById("res").style.display="none";if(synOK)drawSynth();renderQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
+function reset(){A=Array(Q.length).fill(undefined);W=Array(Q.length).fill(1);P={};i=0;save();urne();drawRes();drawPrio();renderQ();go("quiz")}
 
-document.getElementById("go").onclick=()=>document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
 drawLvl();
 const S0=SUB(),fi=S0.findIndex(k=>A[k]===undefined);i=fi<0?S0.length-1:fi;urne();
-if(fi<0)results(false);else renderQ();
+if(fi<0)results(false);else{renderQ();drawRes();drawPrio()}
 
 /* ===== Quiz 2 : valeurs ===== */
 // Axes : + = côté droit. Le profil des candidats est déduit de leurs positions du quiz 1 (indice dans Q, sens).
@@ -1028,7 +1083,7 @@ try{const s=JSON.parse(localStorage.getItem("b27v")||"null");const arr=Array.isA
 const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify({A:VA,M:VM}))}catch(e){}window.drawBilan&&window.drawBilan()};
 const VSUB=()=>VQ.map((q,k)=>q.lv<=VM?k:-1).filter(k=>k>=0);
 const uAxis=()=>{const S=VSUB();return AX.map(x=>{const v=S.filter(k=>VQ[k].a===x.k&&VA[k]!=null).map(k=>VA[k]*VQ[k].s);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})};
-function drawVLvl(){const el=document.getElementById("lvlv");if(!el)return;el.innerHTML=`<div class="lvl" role="group" aria-label="Niveau du quiz valeurs">${[[1,"Essentiel"],[2,"Approfondi"]].map(([n,t])=>`<button data-l="${n}" aria-pressed="${VM===n}"><b>${t}</b><small>${VQ.filter(q=>q.lv<=n).length} affirmations</small></button>`).join("")}</div>`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=+b.dataset.l;if(n===VM)return;VM=n;vsave();drawVLvl();const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);if(f<0){vi=S.length-1;vResults(false)}else{vi=f;document.getElementById("vres").style.display="none";vRender()}})}
+function drawVLvl(){const el=document.getElementById("lvlv");if(!el)return;el.innerHTML=`<div class="lvl" role="group" aria-label="Niveau du quiz valeurs">${[[1,"Essentiel"],[2,"Approfondi"]].map(([n,t])=>`<button data-l="${n}" aria-pressed="${VM===n}"><b>${t}</b><small>${VQ.filter(q=>q.lv<=n).length} affirmations</small></button>`).join("")}</div>`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=+b.dataset.l;if(n===VM)return;VM=n;vsave();drawVLvl();const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);if(f<0){vi=S.length-1;vEnd(false)}else{vi=f;vRender();drawVRes()}})}
 const vbox=document.getElementById("vbox");
 function vRender(){
  const S=VSUB(),k=S[vi],q=VQ[k],ax=AX.find(x=>x.k===q.a);
@@ -1041,24 +1096,41 @@ function vRender(){
  const pv=document.getElementById("vpv");if(pv)pv.onclick=()=>{vi--;vRender()};
  document.getElementById("vsk").onclick=()=>{VA[k]=null;vsave();vNext()};
 }
-function vNext(){setTimeout(()=>{if(vi<VSUB().length-1){vi++;vRender()}else vResults(true)},220)}
+function vNext(){setTimeout(()=>{if(vi<VSUB().length-1){vi++;vRender()}else{vEnd(VM<2);if(VM===2)go("vres")}},220)}
 const pos=v=>`${((v+2)/4)*100}%`;
 function vRank(U){return C.map(c=>{const ca=cAxis(c);let s=0,w=0;AX.forEach((_,k)=>{if(U[k]==null||ca[k]==null)return;s+=1-Math.abs(U[k]-ca[k])/4;w++});return{c,ca,n:w,pct:Math.round(100*(s+0.5)/(w+1))}}).sort((a,b)=>b.pct-a.pct||b.n-a.n)}
-function vResults(scroll){
- const S=VSUB(),ans=S.filter(k=>VA[k]!=null).length,U=uAxis(),box=document.getElementById("vresbox"),sec=document.getElementById("vres");
- vbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">Profil calculé ✓</h2><p class="qctx">${ans} réponse${ans>1?"s":""} sur ${S.length}.</p>
- <div class="qfoot"><button class="btn" id="vsee">Voir mon profil</button><a class="btn ghost" href="#bilan">Ma fiche bilan, sans candidat</a><button class="link" id="vpvq">← Revenir aux affirmations</button><button class="link" id="vre">Recommencer</button></div>`;
+function vDone(){return uAxis().filter(u=>u!=null).length>=3}
+function whyVal(r,U){const ok=[],ko=[];AX.forEach((x,k)=>{if(U[k]==null||r.ca[k]==null)return;const d=Math.abs(U[k]-r.ca[k]);if(d<=0.75)ok.push(x.t);else if(d>=2)ko.push(x.t)});return{ok,ko}}
+// Fin du questionnaire valeurs : résultat tout de suite, ou 13 affirmations de plus.
+function vEnd(scroll){
+ const S=VSUB(),ans=S.filter(k=>VA[k]!=null).length,nq=VM<2?VQ.filter(q=>q.lv===2).length:0;
+ vbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">${nq?"Version courte terminée ✓":"Questionnaire terminé ✓"}</h2><p class="qctx">${ans} réponse${ans>1?"s":""} sur ${S.length}. Votre résultat est prêt.</p>
+ <div class="qfoot"><a class="btn" href="#vres">Voir mon résultat</a>${nq?`<button class="btn ghost" type="button" id="vlvup">2 minutes de plus · ${nq} affirmations</button>`:""}</div>
+ ${nq?'<p class="note" style="margin-top:14px">Des affirmations plus nuancées, qui obligent à arbitrer : votre profil sera plus précis.</p>':""}
+ <div class="qfoot"><button class="link" id="vpvq">← Revenir aux affirmations</button><button class="link" id="vre">Recommencer</button></div>`;
+ if(nq)document.getElementById("vlvup").onclick=()=>vSetLvl(2);
  document.getElementById("vre").onclick=vReset;
  document.getElementById("vpvq").onclick=()=>{vi=S.length-1;vRender()};
- document.getElementById("vsee").onclick=()=>sec.scrollIntoView({behavior:"smooth"});
- sec.style.display="block";
- if(U.filter(u=>u!=null).length<3){box.innerHTML=`<h2 class="res-h">Pas assez de réponses</h2><p class="note">Répondez au moins sur 3 des 5 axes pour obtenir un profil.</p><button class="btn" id="vre2">Reprendre</button>`;document.getElementById("vre2").onclick=vReset;drawSynth();return}
- const R=vRank(U);
- const top=R.slice(0,3);
+ drawVRes();
+ if(scroll)setTimeout(()=>vbox.scrollIntoView({behavior:"smooth",block:"nearest"}),250);
+}
+function vSetLvl(n){if(n===VM)return;VM=n;vsave();drawVLvl();const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);if(f<0){vi=S.length-1;vEnd(false)}else{vi=f;vRender();drawVRes()}}
+// Résultat du questionnaire valeurs : podium et axes proches, puis le profil détaillé sur demande.
+function drawVRes(){
+ const U=uAxis(),box=document.getElementById("vresbox"),deep=document.getElementById("vresdeep");
+ if(U.filter(u=>u!=null).length<3){box.innerHTML=`<p class="lab">résultat · vos valeurs</p><h2 class="res-h">Pas encore de résultat</h2><p class="note">Répondez au moins sur 3 des 5 axes du questionnaire valeurs pour voir de qui vos idées vous rapprochent.</p><div class="next"><a class="btn" href="#valeurs">Aller au questionnaire</a></div>`;deep.innerHTML="";drawSynth();return}
+ const wasOpen=!!deep.querySelector("details.deep[open]:not(#vshd)"),shOpen=!!deep.querySelector("#vshd[open]");
+ const R=vRank(U),top=R.slice(0,3),pd=pDone();
  const sh=shareBlock("sh2",{kind:"val",top:top.map(r=>({n:r.c.n,p:r.c.p,pct:r.pct})),axes:AX.map((a,k)=>({l:a.l,r:a.r,u:U[k]}))},"🧭 Mes valeurs, Boussole 2027 : "+top.map((r,k)=>["🥇","🥈","🥉"][k]+" "+r.c.n+" "+r.pct+" %").join("  ")+"\nEt vous, de qui vos valeurs vous rapprochent-elles ?");
  const word=v=>v==null?"non renseigné":Math.abs(v)<0.5?"au centre":Math.abs(v)<1.25?"plutôt":"nettement";
  const near=k=>{if(U[k]==null)return null;const t=top.filter(r=>r.ca[k]!=null).sort((a,b)=>Math.abs(a.ca[k]-U[k])-Math.abs(b.ca[k]-U[k]));return t[0]||null};
- box.innerHTML=`<h2 class="res-h">Votre profil de valeurs</h2>
+ box.innerHTML=`<p class="lab">résultat · vos valeurs</p><h2 class="res-h">Les candidat·e·s les plus proches de vos valeurs</h2>
+ <p class="note">Proximité sur 5 grands axes : économie, ordre, nation, planète, démocratie. Le profil des candidat·e·s est déduit de leurs programmes : c'est une lecture indicative.</p>
+ ${podium(top)}
+ ${whyList(top.map(r=>({c:r.c,...whyVal(r,U)})))}
+ <div class="next">${pd?'<a class="btn" href="#synth">Voir mon bilan complet</a>':'<a class="btn" href="#quiz">Étape 2 : les mesures concrètes</a>'}<a class="btn ghost" href="#bilan">Ma fiche bilan, sans candidat</a></div>
+ ${pd?"":'<p class="note" style="margin-top:10px">Étape 2 : 10 mesures tirées des programmes, environ 3 minutes. Votre bilan complet réunira les deux.</p>'}`;
+ deep.innerHTML=`<details class="deep"${wasOpen?" open":""}><summary>Détailler mon profil sur les 5 axes</summary>
  <p class="note">Sur chaque axe : votre position (au-dessus de la ligne) et celle des 3 candidat·e·s les plus proches (en dessous). Leur profil est déduit de leurs positions de programme : c'est une lecture indicative, pas leur parole.</p>
  <div class="leg">${top.map(r=>`<span>${av(r.c.n)}${esc(r.c.n)} · ${r.pct}%</span>`).join("")}</div>
  <div class="axes">${AX.map((x,k)=>{const nr=near(k);return `<div class="axis"><h4>${esc(x.t)}</h4><div class="ends"><span>← ${esc(x.l)}</span><span>${esc(x.r)} →</span></div>
@@ -1066,31 +1138,38 @@ function vResults(scroll){
  <p>${U[k]==null?"Vous n'avez pas répondu sur cet axe.":`<b>Vous :</b> ${word(U[k])}${Math.abs(U[k])<0.5?"":" côté « "+esc(U[k]>0?x.r:x.l)+" »"}.${nr?` <span class="note">Le plus proche ici : ${esc(nr.c.n)}.</span>`:""}`}</p></div>`}).join("")}</div>
  <h3 style="font-size:22px;margin-top:34px">Les candidat·e·s les plus proches de vos valeurs</h3>
  <div class="rank">${R.map(r=>`<div class="row"><span class="who">${av(r.c.n)}${esc(r.c.n)}</span><div class="bar" role="img" aria-label="${r.pct}%"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b></div>`).join("")}</div>
- <p class="note" style="margin-top:14px">Taux de proximité sur les axes où vous avez répondu et où le profil du candidat peut être déduit (un candidat avec peu d'axes documentés est ramené vers 50 %). Comparez avec le <a href="#quiz">quiz programmes</a> : un écart entre les deux résultats est fréquent et intéressant.</p>
- ${sh.html}
- <div class="qfoot" style="margin-top:18px"><a class="btn ghost" href="#bilan">Ma fiche bilan</a><button class="btn ghost" id="vre3">Refaire le quiz valeurs</button></div>`;
+ <p class="note" style="margin-top:14px">Taux de proximité sur les axes où vous avez répondu et où le profil du candidat peut être déduit (un candidat avec peu d'axes documentés est ramené vers 50 %). Comparez avec le <a href="#quiz">quiz programmes</a> : un écart entre les deux résultats est fréquent et intéressant.</p></details>
+ <details class="deep" id="vshd"${shOpen?" open":""}><summary>Partager mon résultat</summary>${sh.html}</details>
+ <div class="qfoot" style="margin-top:22px"><button class="link" id="vre3">Refaire le questionnaire valeurs</button></div>`;
  sh.bind();
  document.getElementById("vre3").onclick=vReset;
  drawSynth();
- if(scroll)setTimeout(()=>vbox.scrollIntoView({behavior:"smooth",block:"start"}),250);
 }
-function vReset(){VA=Array(VQ.length).fill(undefined);vi=0;vsave();document.getElementById("vres").style.display="none";drawSynth();vRender();document.getElementById("valeurs").scrollIntoView({behavior:"smooth"})}
+function vReset(){VA=Array(VQ.length).fill(undefined);vi=0;vsave();drawVRes();vRender();go("valeurs")}
 drawVLvl();
-{const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);vi=f<0?S.length-1:f;if(f<0)vResults(false);else vRender()}
-// Top 3 global : moyenne, à poids égal, du taux du quiz programmes et de celui du quiz valeurs. Visible seulement si les deux quiz donnent un résultat.
+{const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);vi=f<0?S.length-1:f;if(f<0)vEnd(false);else{vRender();drawVRes()}}
+// Bilan complet : moyenne, à poids égal, du taux du questionnaire mesures et de celui du questionnaire valeurs.
 function drawSynth(){
- const sec=document.getElementById("synth"),box=document.getElementById("synthbox");
- const pa=SUB().filter(k=>A[k]!=null).length>=3,U=uAxis(),va=U.filter(u=>u!=null).length>=3;
- if(!pa||!va){sec.style.display="none";box.innerHTML="";return}
+ const box=document.getElementById("synthbox");
+ const pa=pDone(),U=uAxis(),va=U.filter(u=>u!=null).length>=3;
+ if(!pa||!va){box.innerHTML=`<p class="lab">bilan complet</p><h2 class="res-h">Votre bilan complet</h2><p class="note">Il réunit vos deux questionnaires : vos valeurs et les mesures concrètes. ${!va&&!pa?"Commencez par vos valeurs : 2 minutes.":!va?"Il vous reste le questionnaire valeurs : 2 minutes.":"Il vous reste les mesures concrètes : 3 minutes."}</p><div class="next">${!va?`<a class="btn" href="#valeurs">${pa?"Questionnaire valeurs":"Commencer"}</a>`:'<a class="btn" href="#quiz">Questionnaire mesures</a>'}${pa?'<a class="btn ghost" href="#res">Mon résultat mesures</a>':""}${va?'<a class="btn ghost" href="#vres">Mon résultat valeurs</a>':""}</div>`;return}
  const P1={},P2={};C.map(c=>({c,...score(c)})).forEach(r=>P1[r.c.n]=r.pct);vRank(U).forEach(r=>P2[r.c.n]=r.pct);
  const R=C.map(c=>({c,a:P1[c.n],b:P2[c.n],pct:Math.round((P1[c.n]+P2[c.n])/2)})).sort((x,y)=>y.pct-x.pct||y.a-x.a).slice(0,3);
- box.innerHTML=`<p class="lab">les deux quiz réunis</p><h2 class="res-h">Votre top 3 global</h2>
- <p class="note">Moyenne, à poids égal, de vos deux résultats : mesures concrètes (quiz programmes) et grandes idées (quiz valeurs). Indicatif : quelques points d'écart ne sont pas significatifs.</p>
- <div class="rank syn">${R.map(r=>`<div class="row"><span class="who">${av(r.c.n)}${esc(r.c.n)}</span><div class="bar" role="img" aria-label="${r.pct}%"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b><small>quiz programmes ${r.a} % · quiz valeurs ${r.b} %</small></div>`).join("")}</div>
- <div class="qfoot" style="margin-top:18px"><a class="btn ghost" href="#res">Détail programmes</a><a class="btn ghost" href="#vres">Détail valeurs</a></div>`;
- sec.style.display="block";
+ box.innerHTML=`<p class="lab">bilan complet · valeurs et mesures</p><h2 class="res-h">Votre top 3</h2>
+ <p class="note">Moyenne, à poids égal, de vos deux résultats : vos grandes idées (questionnaire valeurs) et les mesures concrètes. Indicatif : quelques points d'écart ne sont pas significatifs.</p>
+ ${podium(R)}
+ ${whyList(R.map(r=>({c:r.c,txt:`Valeurs ${r.b} % · mesures ${r.a} %`})))}
+ <h3 class="goh">Pour aller plus loin</h3>
+ <div class="gonext">
+ <a href="#comparer" id="tocmp2"><b>Comparer sujet par sujet</b><span>Vos réponses à côté de celles de votre top 3, chaque position avec sa source.</span></a>
+ <a href="#votes"><b>Programmes et votes à l'Assemblée</b><span>Ce que promet chaque parti, ce que vote son groupe, et les groupes qui votent comme vous.</span></a>
+ <a href="#coherence"><b>Les chiffres tiennent-ils ?</b><span>Les chiffres de chaque programme, comparés d'une source datée à l'autre.</span></a>
+ <a href="#bilan"><b>Ma fiche bilan</b><span>Votre profil en une page, sans aucun nom de candidat. Imprimable.</span></a>
+ </div>
+ <div class="qfoot" style="margin-top:18px"><a class="link" href="#vres">Mon résultat valeurs</a><a class="link" href="#res">Mon résultat mesures</a></div>`;
+ document.getElementById("tocmp2").onclick=()=>{SEL=new Set(R.map(r=>r.c.n));drawCmp()};
 }
-var synOK=true;drawSynth();
+var synOK=true;drawSynth();drawRes();
 
 /* ===== Fiche bilan : le profil de l'utilisateur, sans candidat ni parti ===== */
 // Pôles de chaque axe, décrits de façon symétrique (ce que défend chaque côté).
@@ -1109,7 +1188,7 @@ function myAxis1(){const S=SUB();return AX.map(x=>{const v=x.from.filter(([k])=>
 function drawBilan(){
  const box=document.getElementById("bilbox");if(!box)return;
  const S=SUB(),ans=S.filter(k=>A[k]!=null),U2=uAxis(),U1=myAxis1(),has2=U2.some(u=>u!=null),U=has2?U2:U1,done1=S.every(k=>A[k]!==undefined);
- if(!ans.length&&!has2){box.innerHTML=`<div class="bil"><p class="lead">Votre fiche se remplit au fil de vos réponses.</p><p class="note">Répondez à l'un des deux quiz (3 minutes chacun) : la fiche résume ce qui compte pour vous et vos valeurs, sans aucun nom de candidat.</p><div class="qfoot"><a class="btn" href="#quiz">Quiz programmes</a><a class="btn ghost" href="#valeurs">Quiz valeurs</a></div></div>`;return}
+ if(!ans.length&&!has2){box.innerHTML=`<div class="bil"><p class="lead">Votre fiche se remplit au fil de vos réponses.</p><p class="note">Répondez à l'un des deux quiz (3 minutes chacun) : la fiche résume ce qui compte pour vous et vos valeurs, sans aucun nom de candidat.</p><div class="qfoot"><a class="btn" href="#valeurs">Commencer par mes valeurs</a><a class="btn ghost" href="#quiz">Les mesures</a></div></div>`;return}
  const doms=DOM.filter(d=>d.q.some(k=>S.includes(k))),pri=doms.filter(d=>P[d.k]===2),stars=S.filter(k=>W[k]>1);
  const firm=ans.filter(k=>Math.abs(A[k])===2).sort((a,b)=>wt(b)-wt(a)),hes=S.filter(k=>A[k]===0||A[k]===null);
  // En une phrase : règles fixes, identiques pour tout le monde
@@ -1129,7 +1208,7 @@ function drawBilan(){
  const imp=`<div class="bil"><h3>Ce qui compte pour vous</h3>
  ${BD?`<div class="bchips">${doms.map(d=>`<span class="bchip${P[d.k]===2?" on":""}">${P[d.k]===2?"Prioritaire · ":P[d.k]===0.5?"Secondaire · ":""}${esc(d.t)}</span>`).join("")}</div>`:pri.length?`<div class="bchips">${pri.map(d=>`<span class="bchip on">${esc(d.t)}</span>`).join("")}</div>`:`<p class="note">Vous n'avez pas encore choisi de sujets prioritaires.</p>`}
  ${stars.length?`<p class="note">Questions marquées ★ : ${stars.map(k=>esc(Q[k].th)).join(", ")}.</p>`:""}
- <p class="note noprint">${done1?'<a href="#qbox">Modifier mes priorités</a>':'Vos priorités se choisissent à la fin du <a href="#quiz">quiz programmes</a>.'}</p></div>`;
+ <p class="note noprint">${done1?'<a href="#prioD">Modifier mes priorités</a>':'Vos priorités se choisissent dans votre résultat sur les <a href="#quiz">mesures</a>.'}</p></div>`;
  const VSn=VSUB();
  const val=ax.length?`<div class="bil"><h3>Vos valeurs</h3>
  <p class="note">${has2?"D'après le quiz valeurs.":`D'après vos réponses au quiz programmes ; le <a href="#valeurs">quiz valeurs</a> précisera ce profil.`}${BD&&has2?" Le rond ○ montre où vous placent vos réponses au quiz programmes.":""}</p>
@@ -1145,7 +1224,7 @@ function drawBilan(){
  box.innerHTML=ctl+lead+imp+val+pos_+next;
  box.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{BD=b.dataset.b==="1";drawBilan()});
  document.getElementById("bprint").onclick=()=>{document.body.classList.add("pbil");window.print()};
- document.getElementById("b2res").onclick=()=>{if(!done1){document.getElementById("quiz").scrollIntoView({behavior:"smooth"});return}document.getElementById("res").scrollIntoView({behavior:"smooth"})};
+ document.getElementById("b2res").onclick=()=>go(done1?"res":"quiz");
 }
 addEventListener("afterprint",()=>document.body.classList.remove("pbil"));
 window.drawBilan=drawBilan;drawBilan();
@@ -1227,7 +1306,25 @@ document.getElementById("wipe").onclick=()=>{try{["b27","b27v","b27c"].forEach(k
 // un lien vers une rubrique repliable l'ouvre, y compris au chargement de la page
 const openTo=id=>{const e=id&&document.getElementById(id);if(e&&e.tagName==="DETAILS")e.open=true;return e};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute("href").slice(1))});
-{const e=openTo(location.hash.slice(1));if(e&&e.tagName==="DETAILS")setTimeout(()=>e.scrollIntoView(),60)}
+// Une vue à la fois : accueil, questionnaires, résultats, étudier, fiche, méthode, informations légales. L'ancre de l'adresse choisit la vue.
+function drawResume(){const el=document.getElementById("resume"),va=VA.some(a=>a!==undefined),pa=A.some(a=>a!==undefined);if(!va&&!pa){el.hidden=true;return}const vd=vDone(),pd=pDone();el.hidden=false;
+ el.innerHTML="Déjà commencé : "+(vd&&pd?'<a href="#synth">voir mon bilan complet</a>':vd?'<a href="#vres">mon résultat valeurs</a> · <a href="#quiz">continuer avec les mesures</a>':pd?'<a href="#res">mon résultat mesures</a> · <a href="#valeurs">le questionnaire valeurs</a>':va?'<a href="#valeurs">reprendre le questionnaire</a>':'<a href="#quiz">reprendre le questionnaire</a>')+"."}
+let firstRoute=true;
+function route(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ let el=id&&document.getElementById(id);
+ if(!el||!el.closest("[data-view]"))el=document.getElementById("haut");
+ const sec=el.closest("[data-view]"),v=sec.dataset.view,changed=document.body.dataset.view!==v;
+ document.body.dataset.view=v;
+ document.querySelectorAll("[data-view]").forEach(s=>s.classList.toggle("off",s.dataset.view!==v));
+ if(el.tagName==="DETAILS")el.open=true;
+ if(v==="accueil")drawResume();
+ document.querySelectorAll("#nav a").forEach(a=>{const t=document.getElementById(a.getAttribute("href").slice(1));if(t&&t.closest("[data-view]").dataset.view===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(el===document.querySelector(`[data-view="${v}"]`))scrollTo({top:0,behavior:"instant"});else el.scrollIntoView({block:"start",behavior:changed?"instant":"smooth"});
+ if(changed&&!firstRoute){const h=sec.querySelector("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+ firstRoute=false;
+}
+addEventListener("hashchange",route);route();
 }
 
 /* ===== Mouvement : apparitions au défilement, en-tête, menu mobile, parallaxe du haut de page ===== */
