@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
   const D = await probe.page.evaluate(() => ({ C: B27.C.map(c => ({ n: c.n, v: c.v })), Q: B27.Q.map(q => q.lv), VQ: B27.VQ.map(q => q.lv), DOM: B27.DOM.map(d => ({ k: d.k, q: d.q })) }));
   await probe.close();
   const nQ = D.Q.length, nV = D.VQ.length, lv1 = D.Q.map((l, k) => l === 1 ? k : -1).filter(k => k >= 0);
-  const mes = A => ({ b27: { v: 2, A: A.map(a => a === undefined ? "_" : a), W: Array(nQ).fill(1), M: 1, P: {} } });
+  const mes = A => ({ b27: { v: 3, A: A.map(a => a === undefined ? "_" : a), W: Array(nQ).fill(1), M: 1, P: {} } });
 
   console.log("1. Chaque vue s'affiche sans erreur, sans réponse enregistrée");
   for (const h of ["", "#valeurs", "#vres", "#quiz", "#res", "#synth", "#bilan", "#comparer", "#votes", "#candidats", "#methode", "#mentions-legales"]) {
@@ -53,13 +53,34 @@ const server = http.createServer((req, res) => {
   const X = D.C.reduce((a, c) => lv1.filter(k => c.v[k] != null).length > lv1.filter(k => a.v[k] != null).length ? c : a);
   {
     const A = Array(nQ).fill(null); lv1.forEach(k => { if (X.v[k] != null) A[k] = X.v[k] });
-    const n = lv1.filter(k => X.v[k] != null).length, expect = Math.round(100 * (n + 0.5) / (n + 1));
+    // Score par grand sujet : maximum = (G + 0,5) / (G + 1), G = nombre de grands sujets comparés.
+    const n = lv1.filter(k => X.v[k] != null).length, G = new Set(lv1.filter(k => X.v[k] != null).map(k => D.DOM.find(d => d.q.includes(k)).k)).size, expect = Math.round(100 * (G + 0.5) / (G + 1));
     const t = await open("#res", mes(A)), first = await text(t.page, ".podium .p1 .pn"), pct = await text(t.page, ".podium .p1 .step b");
     const sc = await t.page.evaluate(name => B27.score(B27.C.find(c => c.n === name)), X.n);
-    ok(sc.pct === expect && sc.n === n, `${X.n} : ${sc.pct} % sur ${sc.n} réponses (attendu ${expect} %, jamais 100 %)`);
+    ok(sc.pct === expect && sc.n === n, `${X.n} : ${sc.pct} % sur ${sc.n} réponses, ${G} grands sujets (attendu ${expect} %, jamais 100 %)`);
     ok(first === X.n || pct === expect + "%", `podium : premier = ${first} (${pct})`);
     ok(/sur \d+ de vos \d+ réponses/.test(await text(t.page, ".podium")), "le podium indique la couverture (« sur N de vos M réponses »)");
     ok(t.errors.length === 0, "aucune erreur", t.errors.join(" | ")); await t.close();
+  }
+
+  console.log("2b. Équilibre : chaque grand sujet compte autant, quel que soit son nombre de questions");
+  {
+    // Deux candidats fictifs : A d'accord sur les 6 questions d'un même grand sujet, B d'accord sur 1 question de chacun de 2 autres grands sujets.
+    const t = await open("");
+    const r = await t.page.evaluate(() => {
+      const big = B27.DOM.reduce((a, d) => d.q.length > a.q.length ? d : a), others = B27.DOM.filter(d => d !== big).slice(0, 2).map(d => d.q[0]);
+      const Ans = Array(B27.Q.length).fill(null); big.q.forEach(k => Ans[k] = 2); others.forEach(k => Ans[k] = 2);
+      localStorage.setItem("b27", JSON.stringify({ v: 9, A: Ans.map(a => a === undefined ? "_" : a), W: Array(B27.Q.length).fill(1), M: 3, P: {}, T: [] }));
+      return { big: big.q.length, others: others.length };
+    });
+    const p = await t.page.context().newPage(); await p.goto(BASE + "#res"); await p.waitForTimeout(300);
+    const res = await p.evaluate(() => {
+      const big = B27.DOM.reduce((a, d) => d.q.length > a.q.length ? d : a), others = B27.DOM.filter(d => d !== big).slice(0, 2).map(d => d.q[0]);
+      const mk = (agreeBig) => ({ n: "x", v: B27.Q.map((q, k) => big.q.includes(k) ? (agreeBig ? 2 : -2) : others.includes(k) ? (agreeBig ? -2 : 2) : null) });
+      return { a: B27.score(mk(true)).pct, b: B27.score(mk(false)).pct };
+    });
+    ok(res.b > res.a, `d'accord sur 2 grands sujets (${res.b} %) > d'accord sur ${r.big} questions d'un seul grand sujet (${res.a} %)`, JSON.stringify(res));
+    await t.close();
   }
 
   console.log("3. Réponses opposées : le candidat sort du podium, sous 50 %");
@@ -99,11 +120,11 @@ const server = http.createServer((req, res) => {
     ok(meta.includes(`${lv1.length + 1}/${n2}`), `« 2 minutes de plus » ouvre la question ${lv1.length + 1}/${n2}`, meta);
     ok(t.errors.length === 0, "aucune erreur", t.errors.join(" | ")); await t.close();
     // Ancien format (avant le 9/12/2026) : questions jamais vues enregistrées null. Le niveau suivant doit quand même les poser.
-    // La question 9 a changé de sens le 9/12/2026 : l'ancienne réponse est effacée et la question est reposée.
+    // Questions dont le sens a changé le 9/12/2026 (QCHG) : l'ancienne réponse est effacée et la question est reposée.
     const old = { b27: { A: D.Q.map((l, k) => l === 1 ? 1 : null), W: Array(nQ).fill(1), M: 1, P: {} } };
-    const t2 = await open("#quiz", old);
-    ok(/Pesticides/.test(await text(t2.page, "#qbox .qmeta")), "ancien format : la question 9 modifiée (pesticides) est reposée", await text(t2.page, "#qbox .qmeta"));
-    await t2.page.locator("#qbox .opt").first().click(); await t2.page.waitForTimeout(300);
+    const t2 = await open("#quiz", old), asked = [];
+    for (let j = 0; j < 10 && await t2.page.$("#qbox .opt"); j++) { asked.push((await text(t2.page, "#qbox .qmeta")).replace(/^.*question /, "")); await t2.page.locator("#qbox .opt").first().click(); await t2.page.waitForTimeout(300) }
+    ok(asked[0] === "Peines planchers" && asked.includes("Défense européenne") && asked.includes("Pesticides"), "ancien format : les questions modifiées de la version courte sont reposées", asked.join(", "));
     await t2.page.click("#lvup"); await t2.page.waitForTimeout(200);
     ok(!!(await t2.page.$("#qbox .qmeta")), "ancien format : « 2 minutes de plus » pose bien les nouvelles questions"); await t2.close();
     // Après rechargement, une question passée reste passée, une question jamais vue reste à poser.
@@ -167,7 +188,7 @@ const server = http.createServer((req, res) => {
     const end = await text(t.page, "#qbox");
     ok(/Vos sujets : terminé/.test(end) && !(await t.page.$("#lvup")) && !!(await t.page.$('#qbox a[href="#sujets"]')), "fin : « Vos sujets : terminé », lien pour changer de sujets, pas de niveau suivant");
     const saved = await t.page.evaluate(() => JSON.parse(localStorage.getItem("b27")));
-    ok(saved.M === 0 && JSON.stringify(saved.T) === JSON.stringify(D.DOM.filter(d => d.k === "tr" || d.k === "la").map(d => d.k)) && saved.v === 2, "enregistré : M = 0 et les sujets choisis", JSON.stringify({ M: saved.M, T: saved.T, v: saved.v }));
+    ok(saved.M === 0 && JSON.stringify(saved.T) === JSON.stringify(D.DOM.filter(d => d.k === "tr" || d.k === "la").map(d => d.k)) && saved.v === 3, "enregistré : M = 0 et les sujets choisis", JSON.stringify({ M: saved.M, T: saved.T, v: saved.v }));
     const sc = await t.page.evaluate(() => B27.score(B27.C[0]).n), docd = D.DOM.filter(d => d.k === "la" || d.k === "tr").flatMap(d => d.q).filter(k => D.C[0].v[k] != null).length;
     ok(sc === docd, `le score ne compte que les questions des sujets choisis (${sc})`);
     const p2 = await t.page.context().newPage(); await p2.goto(BASE + "#comparer"); await p2.waitForTimeout(300);
