@@ -59,7 +59,7 @@ SUJETS = [
     (24, "Retraite à 60 ans", r"retraite à 60|60 ans"),
     (25, "Capitalisation", r"capitalisation|épargne retraite|fonds de pension"),
     (26, "Voitures thermiques", r"thermique|véhicules? neufs|faibles émissions|automobile"),
-    (27, "Islamisme", r"islamis|frères musulmans|séparatisme|entrisme|principes de la république|lieux? de culte"),
+    (27, "Laïcité", r"islamis|frères musulmans|séparatisme|entrisme|principes de la république|lieux? de culte"),
 ]
 BUDGET = re.compile(r"loi de finances|financement de la sécurité sociale", re.I)
 FINAL = re.compile(r"^(l.ensemble|la proposition de résolution|l.article unique)", re.I)
