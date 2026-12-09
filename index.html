@@ -161,8 +161,14 @@ h1:focus,h2:focus{outline:none}
 .podium .pn{font-weight:600;font-size:clamp(14px,1.7vw,18px);line-height:1.15;letter-spacing:-.015em;overflow-wrap:anywhere}
 .podium .pp{font-size:12px;color:var(--mute);line-height:1.2;min-height:2.4em}
 .podium .step{align-self:stretch;margin-top:8px;border-radius:8px 8px 0 0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:2px}
-.podium .p1 .step{height:clamp(110px,14vw,150px);background:var(--cream);color:var(--night);box-shadow:none}
-.podium .p2 .step{height:clamp(84px,10vw,112px)}.podium .p3 .step{height:clamp(64px,8vw,84px)}
+.podium .r1 .step{height:clamp(110px,14vw,150px);background:var(--cream);color:var(--night);box-shadow:none}
+.podium .r2 .step{height:clamp(84px,10vw,112px)}.podium .r3 .step{height:clamp(64px,8vw,84px)}
+.podium .pcov{font-size:12px;color:var(--mute);line-height:1.2}
+.pnote{margin:10px 0 0;font-size:13px}
+.plead{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;line-height:1.3;max-width:46ch;margin:4px 0 8px}
+.podh{font-size:clamp(22px,2.4vw,30px);margin:clamp(32px,4vw,48px) 0 6px}
+.hint{font-size:13px;color:var(--mute);margin:16px 0 0;line-height:1.45}
+.pq .prio{border-top:0;padding-top:0}.pq .prio>h3{display:none}#prioQ{margin:4px 0 16px}
 .podium .step b{font-size:clamp(24px,3.6vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1}
 .podium .step small{font-size:12px;opacity:.7}
 .why{list-style:none;padding:0;margin:20px 0 0;max-width:720px}
@@ -430,11 +436,11 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <li><b>Couleurs neutres</b> : les réponses sont représentées en gris (plein pour « pour », contour pour « contre »), car le bleu et le rouge évoquent la droite et la gauche.</li>
 <li>Chaque position est codée de « contre » à « pour » d'après les programmes officiels, déclarations et fiches de suivi indépendantes (<a href="https://presidentielle-france.fr/candidats/">presidentielle-france.fr</a>, <a href="https://votons-2027.fr/candidats/lisnard/programme">votons-2027.fr</a>). Quand une position n'est pas documentée, la question est ignorée pour ce candidat, pas devinée.</li>
 <li>Plusieurs programmes 2027 ne sont pas encore publiés : certaines positions reprennent les programmes 2022 ou 2024 du candidat ou de son parti. Vérifiez toujours via les liens.</li>
-<li>Le score est un taux d'accord (100 % = mêmes réponses partout). Chaque question pèse 1 ; 2 si son grand sujet fait partie de vos priorités (3 au plus), ½ s'il est secondaire ; une question marquée ★ « compte beaucoup » pèse 1 de plus. Un candidat avec peu de sujets documentés est ramené vers 50 % pour éviter les scores trompeurs.</li>
-<li><b>Cohérence des chiffres</b> : pour chaque candidat·e, une ou plusieurs mesures chiffrées sont comparées entre le programme et des déclarations ou articles datés. Le relevé indique les sources et la date ; il ne juge pas les idées. Peu de sources = « pas assez de données ».</li>
+<li>Le score est un taux d'accord <b>lissé vers 50 %</b> : le calcul fait comme s'il y avait une question de plus, avec un accord de 50 %. Un candidat comparé sur peu de sujets ne peut donc pas afficher un score extrême. Conséquence : même avec des réponses identiques partout, le maximum est d'environ 95 % pour 10 questions (98 % pour 24). Un score se lit en comparaison avec les autres, pas comme une note absolue ; sous chaque nom, le podium indique sur combien de vos réponses il repose. À 3 points d'écart ou moins, les candidat·e·s sont affiché·e·s ex æquo. Chaque question pèse 1 ; 2 si son grand sujet fait partie de vos priorités (3 au plus), ½ s'il est secondaire ; une question marquée ★ « compte beaucoup » pèse 1 de plus. « Sans avis » compte comme une position au milieu de l'échelle ; « Passer » retire la question du calcul.</li>
+<li><b>Cohérence des chiffres</b> : pour chaque candidat·e, une ou plusieurs mesures chiffrées sont comparées entre le programme et des déclarations ou articles datés. Le relevé indique les sources et la date ; il ne juge pas les idées. Le verdict d'ensemble n'est donné qu'à partir de 2 mesures comparées ; en dessous, « pas assez de données ». Le nombre de mesures est indiqué à côté de chaque verdict.</li>
 <li><b>Données mises à jour le <span class="maj"></span></b>, avec des mises à jour régulières (positions, programmes, relevé de cohérence).</li>
 <li><b>État du programme</b> : constat factuel, au 6 décembre 2026, de ce que chaque candidat·e a publié (programme 2027 complet, en construction, ou pas encore). Ce n'est pas une note sur la qualité des idées.</li>
-<li><b>Quiz valeurs</b> : vos 13 réponses donnent une position sur 5 axes. Le profil de chaque candidat sur ces axes est calculé à partir de ses positions de programme (économie : retraites, ISF, temps de travail ; ordre : peines ; nation : immigration et Europe ; planète : contraintes écologiques ; démocratie : RIC). Aucune valeur n'est attribuée à un candidat sans position documentée.</li>
+<li><b>Quiz valeurs</b> : vos 13 réponses donnent une position sur 5 axes. Le profil de chaque candidat sur ces axes est calculé à partir de ses positions de programme (économie : retraites, ISF, temps de travail ; ordre : peines ; nation : immigration et Europe ; planète : contraintes écologiques ; démocratie : RIC). Aucune valeur n'est attribuée à un candidat sans position documentée. Le bilan complet fait la moyenne des deux scores ; ils ne sont pas indépendants, puisque le profil de valeurs des candidat·e·s vient des mêmes positions de programme.</li>
 <li><b>Votes à l'Assemblée</b> (relevé automatique chaque lundi, dernier le <span class="vmaj"></span>) : pour 11 sujets du quiz, nous avons retenu les scrutins publics qui portent directement sur la mesure (texte entier, article ou amendement qui la contient), sans motions de censure ni votes de procédure. La position d'un groupe sur un vote = (pour − contre) / votants, l'abstention comptant zéro ; les absents ne comptent pas, et un groupe avec moins de 2 votants n'est pas compté. Sa position sur un sujet est la moyenne de ses votes. Limites : un vote porte sur un texte précis, à un moment précis ; un groupe peut voter contre un texte qu'il juge insuffisant ou pour des raisons de stratégie. Les candidat·e·s ne sont pas tou·te·s député·e·s : on compare leur programme aux votes du groupe de leur parti. Chaque vote affiche son intitulé officiel et renvoie au texte (amendement ou dossier législatif de l'Assemblée), à la loi sur Légifrance quand elle a été promulguée, et à la fiche officielle du scrutin. Chaque lundi, les données sont relues automatiquement et les nouveaux scrutins qui touchent un sujet du quiz sont signalés ; un vote n'est ajouté qu'après relecture, car décider s'il va dans le sens d'une mesure est un choix. Sources : <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/votes">données ouvertes de l'Assemblée nationale</a>.</li>
 <li><b>Mesure d'audience</b> : le site compte ses visites de façon anonyme et sans cookie (Vercel Web Analytics : pages vues, pays, type d'appareil). Vos réponses aux quiz ne sont jamais envoyées : elles restent dans votre navigateur (voir <a href="#confidentialite">Confidentialité</a>).</li>
 <li><b>Fiche bilan</b> : elle résume vos seules réponses (priorités, avis tranchés, hésitations, valeurs sur 5 axes), sans aucun nom de candidat ni de parti. Ses phrases suivent des règles fixes, les mêmes pour tout le monde : sur une échelle de −2 à +2, « nettement » au-delà de 1,25, « plutôt » au-delà de 0,5, « au centre » en dessous. Pour les priorités, les 24 questions sont regroupées en 8 grands sujets (travail et retraites, impôts et dépenses publiques, immigration et nationalité, sécurité et défense, écologie et énergie, Europe et international, institutions et démocratie, santé et école).</li>
@@ -479,6 +485,7 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <p>Vos réponses aux quiz ne quittent jamais votre appareil. Le site ne dépose aucun cookie, ne vous demande ni nom ni adresse e-mail, et ne compte ses visites que de façon anonyme.</p>
 <h4>Vos réponses aux quiz</h4>
 <p>Vos résultats sont calculés dans votre navigateur. Vos réponses, vos priorités et l'importance donnée à chaque question, le niveau choisi et les candidat·e·s sélectionné·e·s dans le tableau sont enregistrés dans le stockage local de votre navigateur (localStorage), pour que vous les retrouviez à votre prochaine visite. Ils ne sont jamais envoyés à l'éditeur ni à un tiers : l'éditeur n'y a pas accès. Comme ces réponses peuvent révéler des opinions politiques, le site a été conçu pour ne pas les collecter.</p>
+<p>Vérification du 9 décembre 2026, sur le site en ligne : pendant un parcours complet (les deux questionnaires, les résultats, le tableau et la fiche), le navigateur n'a fait que télécharger les fichiers du site. Aucune requête n'a envoyé de données, ni vers le site ni vers un autre service. Seule la mesure d'audience décrite plus bas transmet l'adresse de la page vue, jamais vos réponses. Vous pouvez le vérifier vous-même dans l'onglet « Réseau » des outils de développement de votre navigateur.</p>
 <p>Ce stockage sert uniquement au service que vous utilisez ; il est donc dispensé de consentement (article 82 de la loi Informatique et Libertés). Vous pouvez l'effacer à tout moment :</p>
 <p><button class="btn ghost" id="wipe" type="button">Effacer mes réponses sur cet appareil</button><span class="st" id="wipemsg" role="status"></span></p>
 <h4>Partage de vos résultats</h4>
@@ -763,9 +770,12 @@ const turl=v=>v.am?AN17+"amendements/"+v.am:v.dos?AN17+"dossiers/"+v.dos:vurl(v.
 const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}<span aria-hidden="true"> ↗</span></a>`;
 const vsrc=v=>`<p class="vsrc">${v.am?ext(turl(v),"Texte de l'amendement"):""}${v.dos?ext(AN17+"dossiers/"+v.dos,v.am?"Dossier législatif":"Texte et dossier législatif"):""}${v.jo?ext("https://www.legifrance.gouv.fr/jorf/id/"+v.jo[0],esc(v.jo[1])+" au Journal officiel"):""}${ext(vurl(v.n),"Vote officiel, député par député")}</p>`;
 const dVotes=(k,cs)=>{const vs=VOTES.filter(v=>v.k===k);if(!vs.length)return"";const m=cs.filter(c=>GMAP[c.n]);return `<div class="dvotes"><b>À l'Assemblée</b> : ${vs.length} vote${vs.length>1?"s":""} relevé${vs.length>1?"s":""} sur ce sujet.${m.length?`<ul>${m.map(c=>{const g=GMAP[c.n][0],x=gq(k,g);return `<li>Groupe ${GN[g][2]} (parti ${de(esc(c.n))}) : ${x==null?"pas assez de votants":`<span class="tag" style="${tagC(rnd2(x))}">${PL(rnd2(x))}</span>`}</li>`}).join("")}</ul>`:" "}<ul class="vsl">${vs.map(v=>`<li>${fdate(v.dt)} · <a href="${turl(v)}" target="_blank" rel="noopener">${esc(v.t)}</a> · <a href="${vurl(v.n)}" target="_blank" rel="noopener">vote officiel</a></li>`).join("")}</ul><a href="#vq-${k}">Voir les votes de tous les groupes</a></div>`};
-const cohTag=n=>{const m=COH[n];if(!m)return"";const k=m[0];const c=["background:var(--line);color:var(--mute)","background:light-dark(#fde5e6,#3a1c22);color:var(--red)","background:light-dark(#fff3d6,#3a3216);color:light-dark(#7a5500,#ffd27a)","background:light-dark(#dff5ea,#173a2a);color:var(--ok)"][k];return `<span class="tag mat" style="${c}" title="${esc(m[1])}">${k?"▲".repeat(k)+"△".repeat(3-k):"△△△"} ${COHL[k]}</span>`};
+// Verdict d'ensemble seulement à partir de 2 mesures comparées ; sinon « pas assez de données ».
+const cohK=n=>{const m=COH[n];return m?(m[2].length<2?0:m[0]):-1};
+const nMes=n=>{const x=COH[n]?COH[n][2].length:0;return `${x} mesure${x>1?"s":""}`};
+const cohTag=n=>{const m=COH[n];if(!m)return"";const k=cohK(n);const c=["background:var(--line);color:var(--mute)","background:light-dark(#fde5e6,#3a1c22);color:var(--red)","background:light-dark(#fff3d6,#3a3216);color:light-dark(#7a5500,#ffd27a)","background:light-dark(#dff5ea,#173a2a);color:var(--ok)"][k];return `<span class="tag mat" style="${c}" title="${esc(m[1])}">${k?"▲".repeat(k)+"△".repeat(3-k):"△△△"} ${COHL[k]} · ${nMes(n)}</span>`};
 const VERD={"=":"identique","≈":"compatible","↗":"changement assumé","≠":"chiffres différents","…":"annoncé, pas encore écrit"};
-const cohDetail=n=>{const m=COH[n];if(!m)return"";return `<p class="note" style="margin:6px 0">${esc(m[1])}${m[3]?" "+esc(m[3]):""}</p>${m[2].length?`<table class="cmp coh"><thead><tr><th>Mesure</th><th>Source 1</th><th>Source 2</th><th>Verdict</th></tr></thead><tbody>${m[2].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}<small>${r[3]?`<a href="${r[3]}">${esc(r[2])}</a>`:esc(r[2])}</small></td><td>${esc(r[4])}<small>${r[6]?`<a href="${r[6]}">${esc(r[5])}</a>`:esc(r[5])}</small></td><td><b>${esc(r[7])}</b> ${VERD[r[7]]}</td></tr>`).join("")}</tbody></table>`:""}`};
+const cohDetail=n=>{const m=COH[n];if(!m)return"";return `<p class="note" style="margin:6px 0">${m[2].length<2&&m[0]>0?"Une seule mesure comparée : pas de verdict d'ensemble. ":""}${esc(m[1])}${m[3]?" "+esc(m[3]):""}</p>${m[2].length?`<table class="cmp coh"><thead><tr><th>Mesure</th><th>Source 1</th><th>Source 2</th><th>Verdict</th></tr></thead><tbody>${m[2].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}<small>${r[3]?`<a href="${r[3]}">${esc(r[2])}</a>`:esc(r[2])}</small></td><td>${esc(r[4])}<small>${r[6]?`<a href="${r[6]}">${esc(r[5])}</a>`:esc(r[5])}</small></td><td><b>${esc(r[7])}</b> ${VERD[r[7]]}</td></tr>`).join("")}</tbody></table>`:""}`};
 document.querySelectorAll(".maj").forEach(e=>e.textContent=MAJ);
 const ALL=[["Nathalie Arthaud","Lutte ouvrière","http://www.nathalie-arthaud.info/"],["François Asselineau","Union populaire républicaine"],["Gabriel Attal","Renaissance","https://attalpresident.fr/"],["Delphine Batho","Génération écologie"],["Olivier Becht","Sans étiquette"],["Xavier Bertrand","Nous France","https://nousfrance.fr/"],["Augustin Billetdoux","Sans étiquette"],["Juan Branco","Les Ruches"],["Bernard Cazeneuve","Sans étiquette (La Convention)","https://bc2027.fr/"],["Joël Chevé","La France adulte"],["Christian Collovati","Sans étiquette"],["Dominique de Villepin","La France humaniste"],["Nicolas Dupont-Aignan","Debout la France","https://www.dupontaignan.fr/"],["Sylvain Pierre Durif","Sans étiquette"],["Clara Egger","Solution démocratique"],["Raphaël Glucksmann","Place publique","https://glucks2027.fr/"],["Anasse Kazib","Révolution permanente"],["Selma Labib","NPA-Révolutionnaires"],["Francis Lalanne","Sans étiquette"],["Jean Lassalle","Résistons"],["Marine Le Pen","Rassemblement national","https://mlafrance.fr/"],["Jean-François Legendre","À nous maintenant"],["David Lisnard","Nouvelle Énergie","https://www.lisnard2027.fr/"],["Mira Markovic","Parti animaliste"],["Benoît Mathieu","Sans étiquette"],["Jean-Luc Mélenchon","La France insoumise","https://melenchon.fr/"],["Antoine Mikolajczak","Équinoxe"],["Manolo Mlekuz","Trajectoire"],["Édouard Philippe","Horizons","https://www.edouardphilippe.fr/"],["Florian Philippot","Les Patriotes"],["Gilles Platret","Sans étiquette"],["Natacha Polony","Sans étiquette"],["Bruno Retailleau","Les Républicains","https://avecretailleau.fr/"],["Teddy Riner","Sans étiquette"],["Erwan Rohou","Mouvement écologiste indépendant"],["Fabien Roussel","Parti communiste français","https://fabienroussel2027.fr/"],["Marine Tondelier","Les Écologistes","https://marinetondelier.fr/"],["Éric Zemmour","Reconquête","https://www.ericzemmour.fr/"]];
 
@@ -907,8 +917,9 @@ const DOM=[
 const domOf=k=>DOM.find(d=>d.q.includes(k)),NPMAX=3;
 // P : importance des grands sujets (2 = prioritaire, 0.5 = secondaire, absent = normal).
 let A=Array(Q.length).fill(undefined),W=Array(Q.length).fill(1),M=1,i=0,P={};
-try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){s.A.forEach((a,k)=>{if(k<Q.length)A[k]=a});(s.W||[]).forEach((w,k)=>{if(k<Q.length)W[k]=w});if(s.M)M=s.M;if(s.P)DOM.forEach(d=>{if(s.P[d.k]===2||s.P[d.k]===0.5)P[d.k]=s.P[d.k]})}}catch(e){}
-const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A,W,M,P}))}catch(e){}window.drawVotes&&window.drawVotes();window.drawBilan&&window.drawBilan()};
+// Stockage : "_" = pas encore vue, null = passée. (Avant le 9/12/2026, une question jamais vue était enregistrée null : au-delà du niveau choisi, on la remet à « pas encore vue ».)
+try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){s.A.forEach((a,k)=>{if(k<Q.length)A[k]=a==="_"||(a===null&&Q[k].lv>(s.M||1))?undefined:a});(s.W||[]).forEach((w,k)=>{if(k<Q.length)W[k]=w});if(s.M)M=s.M;if(s.P)DOM.forEach(d=>{if(s.P[d.k]===2||s.P[d.k]===0.5)P[d.k]=s.P[d.k]})}}catch(e){}
+const save=()=>{try{localStorage.setItem("b27",JSON.stringify({A:A.map(a=>a===undefined?"_":a),W,M,P}))}catch(e){}window.drawVotes&&window.drawVotes();window.drawBilan&&window.drawBilan()};
 // Poids d'une question : 1 ; 2 si son grand sujet est prioritaire, 0,5 s'il est secondaire ; +1 si elle est marquée ★.
 const PRIO=d=>P[d]===2?2:P[d]===0.5?0.5:1;
 const wt=k=>PRIO(domOf(k).k)+(W[k]>1?1:0);
@@ -942,7 +953,8 @@ function renderQ(){
  ${more(k)}
  <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,j)=>`<button class="opt${A[k]===j-2?" on":""}" role="radio" aria-checked="${A[k]===j-2}" data-v="${j-2}">${scale(j)}${l}</button>`).join("")}</div>
  <div class="qfoot"><button class="star${W[k]>1?" on":""}" id="st" aria-pressed="${W[k]>1}">${W[k]>1?"★ Ça compte beaucoup":"☆ Ça compte beaucoup pour moi"}</button><span class="sp"></span>
- ${i>0?'<button class="link" id="pv">← Précédente</button>':""}<button class="link" id="sk">Passer</button></div>`;
+ ${i>0?'<button class="link" id="pv">← Précédente</button>':""}<button class="link" id="sk">Passer</button></div>
+ <p class="hint">« Sans avis » compte comme une position au milieu ; « Passer » retire la question du calcul. ★ : la question compte 1 point de plus dans votre résultat.</p>`;
  qbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A[k]=+b.dataset.v;save();urne();next()});
  document.getElementById("st").onclick=()=>{W[k]=W[k]>1?1:2;save();renderQ()};
  const pv=document.getElementById("pv");if(pv)pv.onclick=()=>{i--;renderQ()};
@@ -954,7 +966,10 @@ function score(c){let s=0,w=0,n=0;SUB().forEach(k=>{const a=A[k],p=c.v[k];if(a==
 
 // Résumé des résultats : podium du top 3 et, pour chacun, les sujets d'accord et d'écart.
 const jfr=a=>a.join(", ");
-function podium(top){return `<ol class="podium" aria-label="Votre top 3">${top.map((r,k)=>`<li class="p${k+1}">${av(r.c.n)}<span class="pn">${esc(r.c.n)}</span><span class="pp">${esc(r.c.p)}</span><div class="step"><b>${r.pct}%</b><small>${k?k+1+"e":"1er"}</small></div></li>`).join("")}</ol>`}
+// Rang avec tolérance : 3 points d'écart ou moins = ex æquo (l'écart n'est pas significatif).
+function rankOf(top){return top.map(r=>1+top.filter(o=>o.pct-r.pct>3).length)}
+function podium(top){const rk=rankOf(top),tie=rk.some((x,k)=>rk.indexOf(x)!==k),lab=rk.map(x=>(x===1?"1er":x+"e")+(rk.filter(y=>y===x).length>1?" ex æquo":""));
+ return `<ol class="podium" aria-label="Votre top 3">${top.map((r,k)=>`<li class="p${k+1} r${rk[k]}">${av(r.c.n)}<span class="pn">${esc(r.c.n)}</span><span class="pp">${esc(r.c.p)}</span>${r.cov?`<span class="pcov">${esc(r.cov)}</span>`:""}<div class="step"><b>${r.pct}%</b><small>${lab[k]}</small></div></li>`).join("")}</ol>${tie?`<p class="note pnote">Ex æquo : 3 points d'écart ou moins, l'ordre n'est pas significatif.</p>`:""}`}
 function whyList(rows){return `<ul class="why">${rows.map(({c,ok,ko,txt})=>`<li>${av(c.n)}<div><b>${esc(c.n)}</b>${txt?`<span>${esc(txt)}</span>`:""}${ok&&ok.length?`<span>✓ Proche sur : ${esc(jfr(ok))}</span>`:""}${ko&&ko.length?`<span>✗ Écart sur : ${esc(jfr(ko))}</span>`:""}${!txt&&!(ok&&ok.length)&&!(ko&&ko.length)?"<span>Ni accord net ni grand écart</span>":""}</div></li>`).join("")}</ul>`}
 // Accord : même sens et au plus 1 cran d'écart ; écart : 3 crans ou plus. Les sujets qui pèsent le plus passent en premier.
 function whyProg(c){const b=SUB().filter(k=>A[k]!=null&&c.v[k]!=null),d=k=>Math.abs(A[k]-c.v[k]);
@@ -984,7 +999,7 @@ function drawRes(){
  const pr=DOM.filter(d=>P[d.k]===2&&d.q.some(k=>S.includes(k))),vd=synOK&&vDone();
  box.innerHTML=`<p class="lab">résultat · les mesures</p><h2 class="res-h">Les programmes les plus proches de vos réponses</h2>
  <p class="note">Taux d'accord sur ${answered} mesure${answered>1?"s":""}${pr.length?`, vos priorités comptant double (${esc(pr.map(d=>d.t).join(", "))})`:""}. Quelques points d'écart ne sont pas significatifs.</p>
- ${podium(top)}
+ ${podium(top.map(r=>({...r,cov:`sur ${r.n} de vos ${answered} réponses`})))}
  ${whyList(top.map(r=>({c:r.c,...whyProg(r.c)})))}
  <div class="next">${vd?'<a class="btn" href="#synth">Voir mon bilan complet</a>':'<a class="btn" href="#valeurs">Faire aussi le questionnaire valeurs</a>'}<button class="btn ghost" type="button" id="tocmp">Comparer sujet par sujet</button></div>
  ${vd?"":'<p class="note" style="margin-top:10px">Le questionnaire valeurs prend 2 minutes ; votre bilan complet réunira les deux.</p>'}`;
@@ -1008,25 +1023,28 @@ function prioHTML(){
  const S=SUB();
  return `<div class="prio"><h3>Qu'est-ce qui compte le plus pour vous ?</h3>
  <p class="note">Facultatif. Choisissez jusqu'à ${NPMAX} sujets prioritaires : leurs questions compteront double. Un sujet secondaire compte moitié.</p>
- <div id="prl">${prioList()}</div><p class="pmsg" id="pmsg" role="status"></p>
+ <div class="prl">${prioList()}</div><p class="pmsg" role="status"></p>
  <details class="pfine"><summary>Affiner question par question</summary><p class="note" style="font-size:14px;margin:2px 0 6px">Une question marquée ★ compte un point de plus.</p><ul>${S.map(k=>`<li><button type="button" class="star${W[k]>1?" on":""}" data-k="${k}" aria-pressed="${W[k]>1}" aria-label="Compte beaucoup pour moi : ${esc(Q[k].th)}">${W[k]>1?"★":"☆"}</button><span><b>${esc(Q[k].th)}</b> · ${esc(Q[k].t)}</span></li>`).join("")}</ul></details></div>`;
 }
-function bindPrio(){
- const prl=document.getElementById("prl"),msg=document.getElementById("pmsg");
+// Le bloc des priorités existe à deux endroits (fin du questionnaire et résultat) : chaque copie se lie à sa racine et met l'autre à jour.
+function bindPrio(root){
+ const prl=root.querySelector(".prl"),msg=root.querySelector(".pmsg");
  prl.onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;const d=b.dataset.d,x=+b.dataset.x;
   if(b.getAttribute("aria-disabled")==="true"){msg.textContent=`${NPMAX} priorités au maximum : passez d'abord un autre sujet en « Normal ». C'est voulu : choisir oblige à arbitrer.`;return}
-  msg.textContent="";if(x===1)delete P[d];else P[d]=x;save();prl.innerHTML=prioList();const f=prl.querySelector(`[data-d="${d}"][data-x="${x}"]`);if(f)f.focus();drawRes()};
- document.getElementById("priobox").querySelectorAll(".pfine .star").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;W[k]=W[k]>1?1:2;b.classList.toggle("on",W[k]>1);b.setAttribute("aria-pressed",W[k]>1);b.textContent=W[k]>1?"★":"☆";save();drawRes()});
+  msg.textContent="";if(x===1)delete P[d];else P[d]=x;save();document.querySelectorAll(".prl").forEach(l=>l.innerHTML=prioList());const f=prl.querySelector(`[data-d="${d}"][data-x="${x}"]`);if(f)f.focus();drawRes()};
+ root.querySelectorAll(".pfine .star").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;W[k]=W[k]>1?1:2;document.querySelectorAll(`.pfine .star[data-k="${k}"]`).forEach(o=>{o.classList.toggle("on",W[k]>1);o.setAttribute("aria-pressed",W[k]>1);o.textContent=W[k]>1?"★":"☆"});save();drawRes()});
 }
-function drawPrio(){document.getElementById("priobox").innerHTML=prioHTML();bindPrio()}
+function drawPrio(){const b=document.getElementById("priobox");b.innerHTML=prioHTML();bindPrio(b)}
 const lcf=t=>/^[A-ZÀ-Ý]{2}/.test(t)?t:t[0].toLowerCase()+t.slice(1);
 // Fin d'un niveau : voir le résultat tout de suite, ou ajouter le niveau suivant.
 function results(scroll=true){
  const S=SUB(),answered=S.filter(k=>A[k]!=null).length,nq=M<3?Q.filter(q=>q.lv===M+1):[];
  qbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">${M===1?"Version courte terminée ✓":M===2?"Niveau approfondi terminé ✓":"Questionnaire terminé ✓"}</h2><p class="qctx">${answered} réponse${answered>1?"s":""} sur ${S.length}. Votre résultat est prêt.</p>
+ <details class="deep" id="prioQ"><summary>Avant le résultat : régler mes priorités (facultatif, 30 secondes)</summary><div class="pq">${prioHTML()}</div></details>
  <div class="qfoot"><a class="btn" href="#res">Voir mon résultat</a>${nq.length?`<button class="btn ghost" type="button" id="lvup">2 minutes de plus · ${nq.length} questions</button>`:""}</div>
  ${nq.length?`<p class="note" style="margin-top:14px">Pour un résultat plus précis, le niveau ${LVN[M+1]} ajoute : ${esc(nq.map(q=>lcf(q.th)).join(", "))}.</p>`:""}
  <div class="qfoot"><button class="link" id="pvq">← Revenir aux questions</button><button class="link" id="re">Recommencer</button></div>`;
+ bindPrio(qbox.querySelector(".pq"));
  if(nq.length)document.getElementById("lvup").onclick=()=>setLvl(M+1);
  document.getElementById("re").onclick=reset;
  document.getElementById("pvq").onclick=()=>{i=S.length-1;renderQ()};
@@ -1079,8 +1097,8 @@ const VQ=[
 ];
 const cAxis=c=>AX.map(x=>{const v=x.from.map(([k,sg])=>c.v[k]==null?null:c.v[k]*sg).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
 let VA=Array(VQ.length).fill(undefined),VM=1,vi=0;
-try{const s=JSON.parse(localStorage.getItem("b27v")||"null");const arr=Array.isArray(s)?s:s&&s.A;if(arr)arr.forEach((a,k)=>{if(k<VQ.length)VA[k]=a});if(s&&s.M)VM=s.M}catch(e){}
-const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify({A:VA,M:VM}))}catch(e){}window.drawBilan&&window.drawBilan()};
+try{const s=JSON.parse(localStorage.getItem("b27v")||"null");const arr=Array.isArray(s)?s:s&&s.A,sm=(s&&s.M)||1;if(arr)arr.forEach((a,k)=>{if(k<VQ.length)VA[k]=a==="_"||(a===null&&VQ[k].lv>sm)?undefined:a});if(s&&s.M)VM=s.M}catch(e){}
+const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify({A:VA.map(a=>a===undefined?"_":a),M:VM}))}catch(e){}window.drawBilan&&window.drawBilan()};
 const VSUB=()=>VQ.map((q,k)=>q.lv<=VM?k:-1).filter(k=>k>=0);
 const uAxis=()=>{const S=VSUB();return AX.map(x=>{const v=S.filter(k=>VQ[k].a===x.k&&VA[k]!=null).map(k=>VA[k]*VQ[k].s);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})};
 function drawVLvl(){const el=document.getElementById("lvlv");if(!el)return;el.innerHTML=`<div class="lvl" role="group" aria-label="Niveau du quiz valeurs">${[[1,"Essentiel"],[2,"Approfondi"]].map(([n,t])=>`<button data-l="${n}" aria-pressed="${VM===n}"><b>${t}</b><small>${VQ.filter(q=>q.lv<=n).length} affirmations</small></button>`).join("")}</div>`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=+b.dataset.l;if(n===VM)return;VM=n;vsave();drawVLvl();const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);if(f<0){vi=S.length-1;vEnd(false)}else{vi=f;vRender();drawVRes()}})}
@@ -1091,7 +1109,8 @@ function vRender(){
  <div class="qmeta"><span><b>${String(vi+1).padStart(2,"0")}</b>/${S.length} <span class="sr">affirmation</span></span><span>${esc(ax.t)}</span></div>
  <h2 class="qt">${esc(q.t)}</h2>
  <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,j)=>`<button class="opt${VA[k]===j-2?" on":""}" role="radio" aria-checked="${VA[k]===j-2}" data-v="${j-2}">${scale(j)}${l}</button>`).join("")}</div>
- <div class="qfoot"><span class="sp"></span>${vi>0?'<button class="link" id="vpv">← Précédente</button>':""}<button class="link" id="vsk">Passer</button></div>`;
+ <div class="qfoot"><span class="sp"></span>${vi>0?'<button class="link" id="vpv">← Précédente</button>':""}<button class="link" id="vsk">Passer</button></div>
+ <p class="hint">« Sans avis » compte comme une position au milieu ; « Passer » retire l'affirmation du calcul.</p>`;
  vbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{VA[k]=+b.dataset.v;vsave();vNext()});
  const pv=document.getElementById("vpv");if(pv)pv.onclick=()=>{vi--;vRender()};
  document.getElementById("vsk").onclick=()=>{VA[k]=null;vsave();vNext()};
@@ -1100,6 +1119,13 @@ function vNext(){setTimeout(()=>{if(vi<VSUB().length-1){vi++;vRender()}else{vEnd
 const pos=v=>`${((v+2)/4)*100}%`;
 function vRank(U){return C.map(c=>{const ca=cAxis(c);let s=0,w=0;AX.forEach((_,k)=>{if(U[k]==null||ca[k]==null)return;s+=1-Math.abs(U[k]-ca[k])/4;w++});return{c,ca,n:w,pct:Math.round(100*(s+0.5)/(w+1))}}).sort((a,b)=>b.pct-a.pct||b.n-a.n)}
 function vDone(){return uAxis().filter(u=>u!=null).length>=3}
+const AXN={E:"l'économie",A:"l'ordre",N:"la nation",V:"la planète",D:"la démocratie"};
+const jet=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" et "+a[a.length-1];
+// Profil en une phrase, avant tout nom de candidat : mêmes seuils que la fiche bilan (nettement ≥ 1,25 ; plutôt ≥ 0,5).
+function profLine(U){const o=AX.map((x,k)=>({x,v:U[k]})).filter(o=>o.v!=null),pole=o=>`«\u00a0${o.v>0?o.x.r:o.x.l}\u00a0»`;
+ const st=o.filter(o=>Math.abs(o.v)>=1.25),md=o.filter(o=>Math.abs(o.v)>=0.5&&Math.abs(o.v)<1.25),ce=o.filter(o=>Math.abs(o.v)<0.5),pt=[];
+ if(st.length)pt.push("nettement vers "+jet(st.map(pole)));if(md.length)pt.push("plutôt vers "+jet(md.map(pole)));
+ let t=pt.length?"Vous penchez "+pt.join(", et "):"";if(ce.length)t+=(t?" ; vous êtes au centre sur ":"Vous êtes au centre sur ")+jet(ce.map(o=>AXN[o.x.k]));return t+"."}
 function whyVal(r,U){const ok=[],ko=[];AX.forEach((x,k)=>{if(U[k]==null||r.ca[k]==null)return;const d=Math.abs(U[k]-r.ca[k]);if(d<=0.75)ok.push(x.t);else if(d>=2)ko.push(x.t)});return{ok,ko}}
 // Fin du questionnaire valeurs : résultat tout de suite, ou 13 affirmations de plus.
 function vEnd(scroll){
@@ -1124,9 +1150,12 @@ function drawVRes(){
  const sh=shareBlock("sh2",{kind:"val",top:top.map(r=>({n:r.c.n,p:r.c.p,pct:r.pct})),axes:AX.map((a,k)=>({l:a.l,r:a.r,u:U[k]}))},"🧭 Mes valeurs, Boussole 2027 : "+top.map((r,k)=>["🥇","🥈","🥉"][k]+" "+r.c.n+" "+r.pct+" %").join("  ")+"\nEt vous, de qui vos valeurs vous rapprochent-elles ?");
  const word=v=>v==null?"non renseigné":Math.abs(v)<0.5?"au centre":Math.abs(v)<1.25?"plutôt":"nettement";
  const near=k=>{if(U[k]==null)return null;const t=top.filter(r=>r.ca[k]!=null).sort((a,b)=>Math.abs(a.ca[k]-U[k])-Math.abs(b.ca[k]-U[k]));return t[0]||null};
- box.innerHTML=`<p class="lab">résultat · vos valeurs</p><h2 class="res-h">Les candidat·e·s les plus proches de vos valeurs</h2>
+ const ua=U.filter(u=>u!=null).length;
+ box.innerHTML=`<p class="lab">résultat · vos valeurs</p><h2 class="res-h">Votre profil de valeurs</h2>
+ <p class="plead">${esc(profLine(U))}</p><a class="link" href="#bilan" style="padding:0">Voir ma fiche complète, sans aucun nom de candidat</a>
+ <h3 class="podh">Les candidat·e·s les plus proches de vos valeurs</h3>
  <p class="note">Proximité sur 5 grands axes : économie, ordre, nation, planète, démocratie. Le profil des candidat·e·s est déduit de leurs programmes : c'est une lecture indicative.</p>
- ${podium(top)}
+ ${podium(top.map(r=>({...r,cov:`sur ${r.n} de vos ${ua} axes`})))}
  ${whyList(top.map(r=>({c:r.c,...whyVal(r,U)})))}
  <div class="next">${pd?'<a class="btn" href="#synth">Voir mon bilan complet</a>':'<a class="btn" href="#quiz">Étape 2 : les mesures concrètes</a>'}<a class="btn ghost" href="#bilan">Ma fiche bilan, sans candidat</a></div>
  ${pd?"":'<p class="note" style="margin-top:10px">Étape 2 : 10 mesures tirées des programmes, environ 3 minutes. Votre bilan complet réunira les deux.</p>'}`;
@@ -1156,7 +1185,7 @@ function drawSynth(){
  const P1={},P2={};C.map(c=>({c,...score(c)})).forEach(r=>P1[r.c.n]=r.pct);vRank(U).forEach(r=>P2[r.c.n]=r.pct);
  const R=C.map(c=>({c,a:P1[c.n],b:P2[c.n],pct:Math.round((P1[c.n]+P2[c.n])/2)})).sort((x,y)=>y.pct-x.pct||y.a-x.a).slice(0,3);
  box.innerHTML=`<p class="lab">bilan complet · valeurs et mesures</p><h2 class="res-h">Votre top 3</h2>
- <p class="note">Moyenne, à poids égal, de vos deux résultats : vos grandes idées (questionnaire valeurs) et les mesures concrètes. Indicatif : quelques points d'écart ne sont pas significatifs.</p>
+ <p class="note">Moyenne, à poids égal, de vos deux résultats : vos grandes idées (questionnaire valeurs) et les mesures concrètes. Les deux ne sont pas indépendants : le profil de valeurs des candidat·e·s est déduit des mêmes positions de programme que le questionnaire mesures. Indicatif : quelques points d'écart ne sont pas significatifs.</p>
  ${podium(R)}
  ${whyList(R.map(r=>({c:r.c,txt:`Valeurs ${r.b} % · mesures ${r.a} %`})))}
  <h3 class="goh">Pour aller plus loin</h3>
@@ -1267,7 +1296,7 @@ document.getElementById("selall").onclick=()=>{SEL=new Set(C.map(c=>c.n));drawCm
 document.getElementById("selnone").onclick=()=>{SEL=new Set();drawCmp()};
 document.getElementById("divtog").onclick=()=>{DIV=!DIV;drawCmp()};
 drawCmp();
-document.getElementById("cohlist").innerHTML=C.slice().sort((a,b)=>(COH[b.n]?.[0]??-1)-(COH[a.n]?.[0]??-1)||a.n.localeCompare(b.n)).map(c=>`<details class="cohc" id="coh-${slug(c.n)}"><summary><span class="who">${av(c.n)}${esc(c.n)}</span>${cohTag(c.n)}<span class="note" style="font-size:13px">${COH[c.n]?.[2].length||0} mesure${(COH[c.n]?.[2].length||0)>1?"s":""} vérifiée${(COH[c.n]?.[2].length||0)>1?"s":""}</span></summary>${cohDetail(c.n)}</details>`).join("");
+document.getElementById("cohlist").innerHTML=C.slice().sort((a,b)=>cohK(b.n)-cohK(a.n)||a.n.localeCompare(b.n)).map(c=>`<details class="cohc" id="coh-${slug(c.n)}"><summary><span class="who">${av(c.n)}${esc(c.n)}</span>${cohTag(c.n)}</summary>${cohDetail(c.n)}</details>`).join("");
 addEventListener("hashchange",()=>{const e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==="DETAILS")e.open=true});
 
 /* ===== Votes à l'Assemblée ===== */
@@ -1309,6 +1338,8 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 // Une vue à la fois : accueil, questionnaires, résultats, étudier, fiche, méthode, informations légales. L'ancre de l'adresse choisit la vue.
 function drawResume(){const el=document.getElementById("resume"),va=VA.some(a=>a!==undefined),pa=A.some(a=>a!==undefined);if(!va&&!pa){el.hidden=true;return}const vd=vDone(),pd=pDone();el.hidden=false;
  el.innerHTML="Déjà commencé : "+(vd&&pd?'<a href="#synth">voir mon bilan complet</a>':vd?'<a href="#vres">mon résultat valeurs</a> · <a href="#quiz">continuer avec les mesures</a>':pd?'<a href="#res">mon résultat mesures</a> · <a href="#valeurs">le questionnaire valeurs</a>':va?'<a href="#valeurs">reprendre le questionnaire</a>':'<a href="#quiz">reprendre le questionnaire</a>')+"."}
+// Pour les tests automatiques (tests/run.cjs) : données et calculs, sans les réponses.
+window.B27={C,Q,VQ,AX,rankOf,score:c=>score(c),vRank:()=>vRank(uAxis())};
 let firstRoute=true;
 function route(){
  const id=decodeURIComponent(location.hash.slice(1));
