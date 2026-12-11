@@ -106,7 +106,7 @@ h1:focus,h2:focus{outline:none}
 <h1 class="rv"><span>Quel programme 2027</span><span>vous <em>ressemble&nbsp;?</em></span></h1>
 <div class="hside rv">
 <p>Quelques affirmations simples, et vous voyez quels programmes sont les plus proches de vos idées, sources à l'appui. Gratuit, sans inscription : vos réponses restent sur votre appareil.</p>
-<div class="choices"><a class="choice main" href="#valeurs"><b>Faire le questionnaire</b><span>D'abord vos valeurs (13 affirmations, 2 minutes), puis 10 mesures : retraites, impôts, immigration, nucléaire, Ukraine…</span></a><a class="choice" href="#sujets"><b>Choisir mes sujets</b><span>Pour prendre le temps : vous choisissez les thèmes (retraites, écologie, laïcité…) et répondez à toutes leurs questions.</span></a><a class="choice" href="#comparer"><b>Étudier les candidat·e·s</b><span>Les 11 programmes comparés sujet par sujet, et les votes à l'Assemblée.</span></a></div>
+<div class="choices"><a class="choice main" href="#valeurs"><b>Faire le questionnaire</b><span>D'abord vos valeurs (13 affirmations, 2 minutes), puis vos priorités, puis 10 mesures : retraites, impôts, immigration, nucléaire, Ukraine…</span></a><a class="choice" href="#sujets"><b>Choisir mes sujets</b><span>Pour prendre le temps : vous choisissez les thèmes (retraites, écologie, laïcité…) et répondez à toutes leurs questions.</span></a><a class="choice" href="#comparer"><b>Étudier les candidat·e·s</b><span>Les 11 programmes comparés sujet par sujet, et les votes à l'Assemblée.</span></a></div>
 <p class="resume" id="resume" hidden></p>
 </div>
 </div>
@@ -152,7 +152,7 @@ h1:focus,h2:focus{outline:none}
 .tpgo .btn[disabled]{opacity:.5;cursor:default}
 </style>
 <section class="band" id="quiz" data-view="quiz"><div class="wrap qgrid">
-<div class="qside rv"><p class="lab" id="qlab">étape 2 sur 2 · les mesures</p><h2 style="font-size:clamp(36px,5vw,64px)">Les mesures, <em>votre avis.</em></h2>
+<div class="qside rv"><p class="lab" id="qlab">étape 3 sur 3 · les mesures</p><h2 style="font-size:clamp(36px,5vw,64px)">Les mesures, <em>votre avis.</em></h2>
 <p class="note" style="margin-top:18px" id="qnote">Des mesures concrètes, tirées des programmes : dites si vous êtes d'accord, et marquez ★ ce qui compte le plus pour vous. 10 questions, environ 3 minutes. Vous préférez choisir vos thèmes ? <a href="#sujets">Choisir mes sujets</a>.</p>
 <p class="note" style="font-size:13px;margin-top:10px">Une question n'est posée que si au moins 5 des 11 candidat·e·s ont une position documentée : le quiz ne va pas plus loin que les programmes.</p><div class="deco r" aria-hidden="true"></div></div>
 <div class="quiz rv" id="qbox" aria-live="polite"></div>
@@ -175,7 +175,7 @@ h1:focus,h2:focus{outline:none}
 .plead{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;line-height:1.3;max-width:46ch;margin:4px 0 8px}
 .podh{font-size:clamp(22px,2.4vw,30px);margin:clamp(32px,4vw,48px) 0 6px}
 .hint{font-size:13px;color:var(--mute);margin:16px 0 0;line-height:1.45}
-.pq .prio{border-top:0;padding-top:0}.pq .prio>h3{display:none}#prioQ{margin:4px 0 16px}
+
 .podium .step b{font-size:clamp(24px,3.6vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1}
 .podium .step small{font-size:12px;opacity:.7}
 .why{list-style:none;padding:0;margin:20px 0 0;max-width:720px}
@@ -185,7 +185,7 @@ h1:focus,h2:focus{outline:none}
 .next{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:26px}
 .deep{margin-top:26px;border-top:1px solid var(--line);padding-top:4px}
 .deep>summary{font-size:17px}
-#priobox .prio{border-top:0;padding-top:0}#priobox .prio>h3{display:none}
+
 .goh{font-size:clamp(24px,2.8vw,34px);margin:clamp(40px,5vw,64px) 0 14px}
 .gonext{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
 .gonext a{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:8px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .2s}
@@ -236,7 +236,7 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
 <p class="note">Pour celles et ceux qui veulent prendre le temps : cochez les sujets qui comptent pour vous et répondez à toutes leurs questions, des plus générales aux plus précises. Le résultat est calculé sur ces questions seulement ; vos réponses déjà données sont gardées.</p></div>
 <div id="subox"></div>
 </div></section>
-<section class="band" id="res" data-view="res"><div class="wrap"><div id="resbox"></div><details class="deep" id="prioD" hidden><summary>Affiner mon résultat : mes sujets prioritaires</summary><div id="priobox"></div></details><div id="resdeep"></div></div></section>
+<section class="band" id="res" data-view="res"><div class="wrap"><div id="resbox"></div><div id="resdeep"></div></div></section>
 
 <style>
 .axes{display:grid;gap:18px;margin-top:22px}
@@ -254,11 +254,12 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
 .leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px}.leg span{display:flex;align-items:center;gap:6px}.leg .av,.leg img{width:28px;height:28px;font-size:11px}
 </style>
 <section class="band" id="valeurs" data-view="valeurs"><div class="wrap qgrid">
-<div class="qside rv"><p class="lab">étape 1 sur 2 · vos valeurs</p><h2 style="font-size:clamp(36px,5vw,64px)">Des idées, <em>vos valeurs.</em></h2>
+<div class="qside rv"><p class="lab">étape 1 sur 3 · vos valeurs</p><h2 style="font-size:clamp(36px,5vw,64px)">Des idées, <em>vos valeurs.</em></h2>
 <p class="note" style="margin-top:18px">Des idées générales, sans nom ni mesure précise : répondez spontanément. 13 affirmations, environ 2 minutes. Ensuite, votre résultat, puis si vous voulez les mesures concrètes.</p><div class="deco b" aria-hidden="true"></div></div>
 <div class="quiz rv" id="vbox" aria-live="polite"></div>
 </div></section>
 <section class="band" id="vres" data-view="vres"><div class="wrap"><div id="vresbox"></div><div id="vresdeep"></div></div></section>
+<section class="band" id="priorites" data-view="priorites"><div class="wrap" style="max-width:920px" id="pribox"></div></section>
 <section class="band" id="synth" data-view="synth"><div class="wrap" id="synthbox"></div></section>
 
 <style>
@@ -273,6 +274,12 @@ img.av{object-fit:cover;background:var(--line);border:0;box-shadow:0 0 0 1px var
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:600}
 .seg button[aria-disabled=true]{color:var(--mute)}
 .pmsg{min-height:1.4em;font-size:14px;color:var(--red);margin:6px 0 0}
+.pbud{display:flex;align-items:baseline;gap:12px;margin:16px 0 6px;font-size:16px}.pbud b{font-size:30px;letter-spacing:-.02em;font-weight:600}.pbud.over b{color:var(--red)}.pbud span{flex:1}
+#pribox .seg button small{display:block;font-size:11px;font-weight:500;opacity:.75;line-height:1.1}#pribox .seg button{min-height:46px}
+.reveal{margin-top:30px}.reveal>summary{display:inline-flex;gap:10px;min-height:48px;padding:10px 20px;border-radius:8px;background:var(--fr-red);color:#fff;list-style:none}.reveal>summary::-webkit-details-marker{display:none}.reveal>summary::after{content:"↓"}
+.reveal[open]>summary{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.reveal[open]>summary::after{content:"↑"}
+.axes.solo .track{height:46px}
+.mine{list-style:none;padding:0;margin:14px 0 6px;max-width:80ch}.mine li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}.mine li b{display:block;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .pfine{margin-top:4px}.pfine summary{font-size:15px}
 .pfine ul{list-style:none;padding:0;margin:4px 0 0}.pfine li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
 .pfine .star{min-height:36px;min-width:44px;padding:4px 10px;flex:none}
@@ -444,18 +451,18 @@ table.coh{font-size:13px;margin-bottom:10px}table.coh small{display:block;margin
 <p class="lab rv">méthode</p><h2 class="rv">Comment ça marche, <em>et ses limites.</em></h2>
 <ul class="note" style="font-size:15px">
 <li>Le quiz compare vos réponses aux positions des <b>11 candidat·e·s</b> dont les positions sont suffisamment documentées. Les autres apparaissent dans la liste ci-dessus, sans être notés.</li>
-<li><b>Trois niveaux</b> : Essentiel (10 questions), Approfondi (23), Complet (34). Ou bien <b>« Mes sujets »</b> : vous cochez des grands sujets et répondez à toutes leurs questions, quel que soit leur niveau. Une question n'entre dans le quiz que si au moins 5 des 11 candidat·e·s ont une position documentée ; les positions ont été relevées le 6 décembre 2026 sur les pages programme officielles (revues le 11 décembre 2026), et le 9 décembre 2026 pour les questions ajoutées ou précisées ce jour-là (pesticides, retraite à 60 ans, capitalisation, voitures thermiques, laïcité, peines planchers, défense européenne, éoliennes, budget de la défense, SMIC, proportionnelle, fin de vie, cannabis, reconnaissance faciale, ZFE, loyers ; plusieurs sont tirées d'une liste de questions proposée par un relecteur), avec un extrait et un lien pour chacune (tableau comparatif, « Voir le détail »). Quand le programme ne dit rien, la position vient de la fiche du candidat sur presidentielle-france.fr (lien « source des positions ») ; sans position trouvée, le sujet ne compte pas pour ce candidat.</li>
+<li><b>Trois étapes</b> : vos valeurs, puis vos priorités, puis les mesures. <b>Trois niveaux</b> pour les mesures : Essentiel (10 questions), Approfondi (22), Complet (33) ; les questions de vos sujets prioritaires s'ajoutent, quel que soit le niveau. Ou bien <b>« Mes sujets »</b> : vous cochez des grands sujets et répondez à toutes leurs questions, quel que soit leur niveau. Une question n'entre dans le quiz que si au moins 5 des 11 candidat·e·s ont une position documentée ; les positions ont été relevées le 6 décembre 2026 sur les pages programme officielles (revues le 11 décembre 2026), et le 9 décembre 2026 pour les questions ajoutées ou précisées ce jour-là (pesticides, capitalisation, voitures thermiques, laïcité, peines planchers, défense européenne, éoliennes, budget de la défense, SMIC, proportionnelle, fin de vie, cannabis, reconnaissance faciale, ZFE, loyers ; plusieurs sont tirées d'une liste de questions proposée par un relecteur), avec un extrait et un lien pour chacune (tableau comparatif, « Voir le détail »). Quand le programme ne dit rien, la position vient de la fiche du candidat sur presidentielle-france.fr (lien « source des positions ») ; sans position trouvée, le sujet ne compte pas pour ce candidat.</li>
 <li><b>Couleurs neutres</b> : les réponses sont représentées en gris (plein pour « pour », contour pour « contre »), car le bleu et le rouge évoquent la droite et la gauche.</li>
 <li>Chaque position est codée de « contre » à « pour » d'après les programmes officiels, déclarations et fiches de suivi indépendantes (<a href="https://presidentielle-france.fr/candidats/">presidentielle-france.fr</a>, <a href="https://votons-2027.fr/candidats/lisnard/programme">votons-2027.fr</a>). Quand une position n'est pas documentée, la question est ignorée pour ce candidat, pas devinée.</li>
 <li>Plusieurs programmes 2027 ne sont pas encore publiés : certaines positions reprennent les programmes 2022 ou 2024 du candidat ou de son parti. Vérifiez toujours via les liens.</li>
-<li>Le score est un taux d'accord <b>calculé grand sujet par grand sujet</b> : on fait la moyenne de vos accords dans chaque grand sujet (travail et retraites, Europe et défense, logement…), puis la moyenne des grands sujets. Chaque grand sujet compte donc autant, quel que soit son nombre de questions : les 6 questions sur le travail et les retraites, par exemple, ne peuvent pas écraser la seule question sur la laïcité. Le score est ensuite <b>lissé vers 50 %</b> : le calcul fait comme s'il y avait un grand sujet de plus, avec un accord de 50 %. Un candidat comparé sur peu de sujets ne peut donc pas afficher un score extrême. Conséquence : même avec des réponses identiques partout, le maximum est d'environ 94 % pour les 10 questions de la version courte (97 % pour le questionnaire complet). Un score se lit en comparaison avec les autres, pas comme une note absolue ; sous chaque nom, le podium indique sur combien de vos réponses il repose. À 3 points d'écart ou moins, les candidat·e·s sont affiché·e·s ex æquo. Un grand sujet pèse 1 ; 2 s'il fait partie de vos priorités (3 au plus), ½ s'il est secondaire. À l'intérieur d'un grand sujet, une question marquée ★ « compte beaucoup » pèse double. « Sans avis » compte comme une position au milieu de l'échelle ; « Passer » retire la question du calcul.</li>
+<li>Le score est un taux d'accord <b>calculé grand sujet par grand sujet</b> : on fait la moyenne de vos accords dans chaque grand sujet (travail et retraites, Europe et défense, logement…), puis la moyenne des grands sujets. Chaque grand sujet compte donc autant, quel que soit son nombre de questions : les 5 questions sur le travail et les retraites, par exemple, ne peuvent pas écraser la seule question sur la laïcité. Le score est ensuite <b>lissé vers 50 %</b> : le calcul fait comme s'il y avait un grand sujet de plus, avec un accord de 50 %. Un candidat comparé sur peu de sujets ne peut donc pas afficher un score extrême. Conséquence : même avec des réponses identiques partout, le maximum est d'environ 94 % pour les 10 questions de la version courte (96 % pour le questionnaire complet). Un score se lit en comparaison avec les autres, pas comme une note absolue ; sous chaque nom, le podium indique sur combien de vos réponses il repose. À 3 points d'écart ou moins, les candidat·e·s sont affiché·e·s ex æquo. Avant les mesures, vous répartissez 11 points entre les 11 grands sujets : un sujet prioritaire (2 points) pèse 2, un sujet normal (1 point) pèse 1, un sujet secondaire (0 point) pèse ½. Pour rendre un sujet prioritaire, il faut donc en rendre un autre secondaire. Les candidat·e·s ne s'affichent qu'après votre bilan personnel, quand vous le demandez. À l'intérieur d'un grand sujet, une question marquée ★ « compte beaucoup » pèse double. « Sans avis » compte comme une position au milieu de l'échelle ; « Passer » retire la question du calcul.</li>
 <li><b>Cohérence des chiffres</b> : pour chaque candidat·e, une ou plusieurs mesures chiffrées sont comparées entre le programme et des déclarations ou articles datés. Le relevé indique les sources et la date ; il ne juge pas les idées. Le verdict d'ensemble n'est donné qu'à partir de 2 mesures comparées ; en dessous, « pas assez de données ». Le nombre de mesures est indiqué à côté de chaque verdict.</li>
 <li><b>Données mises à jour le <span class="maj"></span></b>, avec des mises à jour régulières (positions, programmes, relevé de cohérence).</li>
 <li><b>État du programme</b> : constat factuel, au 11 décembre 2026, de ce que chaque candidat·e a publié (programme 2027 complet, en construction, ou pas encore). Ce n'est pas une note sur la qualité des idées.</li>
 <li><b>Quiz valeurs</b> : vos 13 réponses donnent une position sur 5 axes. Le profil de chaque candidat sur ces axes est calculé à partir de ses positions de programme (économie : retraites, ISF, temps de travail ; ordre : peines ; nation : immigration et Europe ; planète : contraintes écologiques ; démocratie : RIC). Aucune valeur n'est attribuée à un candidat sans position documentée. Le bilan complet fait la moyenne des deux scores ; ils ne sont pas indépendants, puisque le profil de valeurs des candidat·e·s vient des mêmes positions de programme.</li>
 <li><b>Votes à l'Assemblée</b> (relevé automatique chaque lundi, dernier le <span class="vmaj"></span>) : pour 11 sujets du quiz, nous avons retenu les scrutins publics qui portent directement sur la mesure (texte entier, article ou amendement qui la contient), sans motions de censure ni votes de procédure. La position d'un groupe sur un vote = (pour − contre) / votants, l'abstention comptant zéro ; les absents ne comptent pas, et un groupe avec moins de 2 votants n'est pas compté. Sa position sur un sujet est la moyenne de ses votes. Limites : un vote porte sur un texte précis, à un moment précis ; un groupe peut voter contre un texte qu'il juge insuffisant ou pour des raisons de stratégie. Les candidat·e·s ne sont pas tou·te·s député·e·s : on compare leur programme aux votes du groupe de leur parti. Chaque vote affiche son intitulé officiel et renvoie au texte (amendement ou dossier législatif de l'Assemblée), à la loi sur Légifrance quand elle a été promulguée, et à la fiche officielle du scrutin. Chaque lundi, les données sont relues automatiquement et les nouveaux scrutins qui touchent un sujet du quiz sont signalés ; un vote n'est ajouté qu'après relecture, car décider s'il va dans le sens d'une mesure est un choix. Sources : <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/votes">données ouvertes de l'Assemblée nationale</a>.</li>
 <li><b>Mesure d'audience</b> : le site compte ses visites de façon anonyme et sans cookie (Vercel Web Analytics : pages vues, pays, type d'appareil). Vos réponses aux quiz ne sont jamais envoyées : elles restent dans votre navigateur (voir <a href="#confidentialite">Confidentialité</a>).</li>
-<li><b>Fiche bilan</b> : elle résume vos seules réponses (priorités, avis tranchés, hésitations, valeurs sur 5 axes), sans aucun nom de candidat ni de parti. Ses phrases suivent des règles fixes, les mêmes pour tout le monde : sur une échelle de −2 à +2, « nettement » au-delà de 1,25, « plutôt » au-delà de 0,5, « au centre » en dessous. Pour les priorités, les 24 questions sont regroupées en 8 grands sujets (travail et retraites, impôts et dépenses publiques, immigration et nationalité, sécurité et défense, écologie et énergie, Europe et international, institutions et démocratie, santé et école).</li>
+<li><b>Fiche bilan</b> : elle résume vos seules réponses (priorités, avis tranchés, hésitations, valeurs sur 5 axes), sans aucun nom de candidat ni de parti. Ses phrases suivent des règles fixes, les mêmes pour tout le monde : sur une échelle de −2 à +2, « nettement » au-delà de 1,25, « plutôt » au-delà de 0,5, « au centre » en dessous. Pour les priorités, les 33 questions sont regroupées en 11 grands sujets (travail et retraites, impôts et dépenses publiques, immigration et nationalité, sécurité et justice, laïcité et religions, écologie et énergie, Europe, défense et international, institutions et démocratie, santé et école, fin de vie et drogues, logement et mobilité).</li>
 <li>Ce n'est pas une consigne de vote : 10 questions ne résument ni une personnalité, ni une équipe, ni une capacité à gouverner.</li>
 </ul>
 </div></section>
@@ -614,7 +621,7 @@ const Q=[
  d:{def:"Le service militaire obligatoire est suspendu depuis la loi de 1997 ; seule la journée défense et citoyenneté (JDC) reste obligatoire.",loi:"Un nouveau service national, militaire et volontaire, de 10 mois, a démarré le 31 août 2026 avec 3 000 jeunes de 18 à 25 ans.",fig:[["3 000 volontaires en 2026, objectif de 50 000 par an en 2035","info.gouv.fr","https://www.info.gouv.fr/actualite/service-national-ce-qu-il-faut-retenir"]]}},
 {lv:3,t:"Il faut instaurer l'uniforme (tenue unique) à l'école.",th:"École",c:"Une tenue commune obligatoire pour les élèves, au moins à l'école ou au collège.",
  d:{def:"La tenue unique est un vêtement commun imposé aux élèves d'un établissement.",loi:"Une expérimentation a été lancée à la rentrée 2024 dans des établissements volontaires ; il n'y a pas d'obligation nationale.",fig:[]}},
-{lv:2,t:"Il faut ramener l'âge légal de départ à la retraite à 60 ans.",th:"Retraite à 60 ans",c:"Pour tout le monde, pas seulement pour les carrières longues ou les métiers pénibles.",
+{lv:2,off:1,t:"Il faut ramener l'âge légal de départ à la retraite à 60 ans.",th:"Retraite à 60 ans",c:"Pour tout le monde, pas seulement pour les carrières longues ou les métiers pénibles.",
  d:{def:"L'âge légal est l'âge minimal pour partir à la retraite. Il a été de 60 ans de 1983 jusqu'à la réforme de 2010.",loi:"La réforme de 2010 l'a porté à 62 ans ; celle de 2023 prévoyait 64 ans d'ici 2030. Ce calendrier est suspendu jusqu'en janvier 2028 : l'âge légal est gelé à 62 ans et 9 mois. Les carrières longues permettent déjà de partir plus tôt, sous conditions.",fig:[["Âge légal gelé à 62 ans et 9 mois jusqu'en janvier 2028","vie-publique.fr (LFSS 2026)","https://www.vie-publique.fr/loi/300445-loi-de-financement-de-la-securite-sociale-2026-retraites-lfss"]]}},
 {lv:3,t:"Il faut ajouter une part de capitalisation aux retraites, en complément de la répartition.",th:"Capitalisation",c:"Une épargne placée pour financer sa propre retraite, obligatoire ou encouragée, en plus des pensions payées par les cotisations des actifs.",
  d:{def:"Dans la répartition, les cotisations des actifs paient les pensions des retraités du moment. Dans la capitalisation, l'argent mis de côté est placé, et ce capital financera plus tard la retraite de celui qui l'a épargné.",loi:"Le système français repose surtout sur la répartition. L'épargne retraite par capitalisation existe déjà mais reste le plus souvent facultative : plan d'épargne retraite (PER, loi Pacte de 2019), régime additionnel obligatoire des fonctionnaires (RAFP).",fig:[]}},
@@ -934,7 +941,7 @@ function shareBlock(id,d,text){
 const LVN=["Mes sujets","Essentiel","Approfondi","Complet"];
 // Grands sujets : regroupent les 34 questions pour les priorités et la fiche bilan (q = indices dans Q).
 const DOM=[
-{k:"tr",t:"Travail et retraites",l:"le travail et les retraites",q:[0,24,25,7,17,16]},
+{k:"tr",t:"Travail et retraites",l:"le travail et les retraites",q:[0,25,7,17,16]},
 {k:"im",t:"Impôts et dépenses publiques",l:"les impôts et les dépenses publiques",q:[1,11,12,10]},
 {k:"mi",t:"Immigration et nationalité",l:"l'immigration et la nationalité",q:[2,18]},
 {k:"se",t:"Sécurité et justice",l:"la sécurité et la justice",q:[4,31]},
@@ -946,25 +953,30 @@ const DOM=[
 {k:"so",t:"Fin de vie et drogues",l:"la fin de vie et les drogues",q:[29,30]},
 {k:"lo",t:"Logement et mobilité",l:"le logement et la mobilité",q:[33,32]}
 ];
-const domOf=k=>DOM.find(d=>d.q.includes(k)),NPMAX=3;
-// P : importance des grands sujets (2 = prioritaire, 0.5 = secondaire, absent = normal).
+// off : question retirée du quiz (la 24, « retraite à 60 ans », trop proche de la 0 ; retours de Maxence, 11/12/2026). Ses données restent pour garder les indices.
+const domOf=k=>DOM.find(d=>d.q.includes(k)),PB=DOM.length;
+// P : points des grands sujets, à répartir avant les mesures : 2 = prioritaire, 0 = secondaire, absent = 1 (normal). PB points au total, un par grand sujet.
 // M : niveau (1 à 3), ou 0 = « Mes sujets » ; T : grands sujets choisis (clés de DOM), utilisés quand M = 0.
 let A=Array(Q.length).fill(undefined),W=Array(Q.length).fill(1),M=1,i=0,P={},T=[];
+// Candidats affichés sur demande, après le bilan personnel : v = valeurs, r = mesures, s = bilan complet.
+let REV={v:false,r:false,s:false};
 // Stockage : "_" = pas encore vue, null = passée. (Avant le 9/12/2026, une question jamais vue était enregistrée null : au-delà du niveau choisi, on la remet à « pas encore vue ».)
 // v = version des questions ; QCHG = questions dont le sens a changé à chaque version (leurs réponses plus anciennes sont effacées).
 // v 2 (9/12/2026) : la question 9 porte sur les pesticides. v 3 (9/12/2026, retours de Maxence) : 4, 5, 13, 15 et 17 portent sur une mesure précise.
 const QV=3,QCHG={2:[9],3:[4,5,13,15,17]};
-try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){s.A.forEach((a,k)=>{if(k<Q.length)A[k]=a==="_"||(a===null&&!s.v&&Q[k].lv>(s.M||1))?undefined:a});(s.W||[]).forEach((w,k)=>{if(k<Q.length)W[k]=w});const sv=s.v||1;Object.entries(QCHG).forEach(([v,ks])=>{if(sv<+v)ks.forEach(k=>{A[k]=undefined;W[k]=1})});T=(Array.isArray(s.T)?s.T:[]).filter(t=>DOM.some(d=>d.k===t));if(s.M===0&&T.length)M=0;else if(s.M)M=s.M;if(s.P)DOM.forEach(d=>{if(s.P[d.k]===2||s.P[d.k]===0.5)P[d.k]=s.P[d.k]})}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("b27")||"null");if(s){s.A.forEach((a,k)=>{if(k<Q.length)A[k]=a==="_"||(a===null&&!s.v&&Q[k].lv>(s.M||1))?undefined:a});(s.W||[]).forEach((w,k)=>{if(k<Q.length)W[k]=w});const sv=s.v||1;Object.entries(QCHG).forEach(([v,ks])=>{if(sv<+v)ks.forEach(k=>{A[k]=undefined;W[k]=1})});T=(Array.isArray(s.T)?s.T:[]).filter(t=>DOM.some(d=>d.k===t));if(s.M===0&&T.length)M=0;else if(s.M)M=s.M;if(s.P)DOM.forEach(d=>{const x=s.P[d.k];if(x===2)P[d.k]=2;else if(x===0||x===0.5)P[d.k]=0})}}catch(e){}
 const save=()=>{try{localStorage.setItem("b27",JSON.stringify({v:QV,A:A.map(a=>a===undefined?"_":a),W,M,P,T}))}catch(e){}window.drawVotes&&window.drawVotes();window.drawBilan&&window.drawBilan()};
-// Poids d'une question : 1 ; 2 si son grand sujet est prioritaire, 0,5 s'il est secondaire ; +1 si elle est marquée ★.
-const PRIO=d=>P[d]===2?2:P[d]===0.5?0.5:1;
+// Poids d'un grand sujet : 2 s'il est prioritaire (2 points), 0,5 s'il est secondaire (0 point), 1 sinon ; une question marquée ★ pèse 1 de plus.
+const pts=d=>P[d]===2?2:P[d]===0?0:1,PRIO=d=>[0.5,1,2][pts(d)],pLeft=()=>PB-DOM.reduce((s,d)=>s+pts(d.k),0);
 const wt=k=>PRIO(domOf(k).k)+(W[k]>1?1:0);
-const SUB=()=>M===0?DOM.filter(d=>T.includes(d.k)).flatMap(d=>d.q):Q.map((q,k)=>q.lv<=M?k:-1).filter(k=>k>=0);
+// Questions posées : celles du niveau M, dans l'ordre des niveaux, plus toutes celles des sujets prioritaires ; M = 0 : celles des sujets choisis.
+const inLv=(k,n)=>!Q[k].off&&(Q[k].lv<=n||P[domOf(k).k]===2);
+const SUB=()=>M===0?DOM.filter(d=>T.includes(d.k)).flatMap(d=>d.q):Q.map((q,k)=>k).filter(k=>inLv(k,M)).sort((a,b)=>Q[a].lv-Q[b].lv||a-b);
 const nT=()=>DOM.filter(d=>T.includes(d.k)).reduce((n,d)=>n+d.q.length,0);
 // sélecteur de niveau, partagé entre le quiz et le tableau comparatif
-function lvlHTML(id){return `<div class="lvl" role="group" aria-label="Niveau de détail">${[1,2,3].map(n=>`<button data-l="${n}" aria-pressed="${M===n}"><b>${LVN[n]}</b><small>${Q.filter(q=>q.lv<=n).length} questions</small></button>`).join("")}<button data-l="0" aria-pressed="${M===0}"><b>${LVN[0]}</b><small>${T.length?nT()+" questions":"à choisir"}</small></button></div>`}
+function lvlHTML(id){return `<div class="lvl" role="group" aria-label="Niveau de détail">${[1,2,3].map(n=>`<button data-l="${n}" aria-pressed="${M===n}"><b>${LVN[n]}</b><small>${Q.filter((q,k)=>inLv(k,n)).length} questions</small></button>`).join("")}<button data-l="0" aria-pressed="${M===0}"><b>${LVN[0]}</b><small>${T.length?nT()+" questions":"à choisir"}</small></button></div>`}
 function drawLvl(){["lvl1","lvl2"].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML=lvlHTML(id);el.querySelectorAll("button").forEach(b=>b.onclick=()=>setLvl(+b.dataset.l))})}
-function setLvl(n){if(n===0&&(M===0||!T.length)){go("sujets");return}if(n===M)return;M=n;save();drawLvl();urne();const S=SUB(),f=S.findIndex(k=>A[k]===undefined);if(f<0){i=S.length-1;results(false)}else{i=f;renderQ();drawRes();drawPrio()}if(typeof drawCmp==="function")drawCmp()}
+function setLvl(n){if(n===0&&(M===0||!T.length)){go("sujets");return}if(n===M)return;M=n;save();drawLvl();urne();const S=SUB(),f=S.findIndex(k=>A[k]===undefined);if(f<0){i=S.length-1;results(false)}else{i=f;renderQ();drawRes()}if(typeof drawCmp==="function")drawCmp()}
 const more=(k,open)=>{const d=Q[k].d;if(!d)return"";const body=`<dl>${d.def?`<dt>Définition</dt><dd>${esc(d.def)}</dd>`:""}${d.loi?`<dt>Où en est-on ?</dt><dd>${esc(d.loi)}</dd>`:""}${d.fig&&d.fig.length?`<dt>Chiffres et sources</dt><dd><ul>${d.fig.map(f=>`<li>${esc(f[0])} <small>· ${f[2]?`<a href="${f[2]}" target="_blank" rel="noopener">${esc(f[1])}</a>`:esc(f[1])}</small></li>`).join("")}</ul></dd>`:""}</dl>`;return open?`<div class="more open">${body}</div>`:`<details class="more"><summary>En savoir plus : définition, loi actuelle, chiffres</summary>${body}</details>`};
 const scale=k=>`<span class="sc" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j===k?"on":""}"></i>`).join("")}</span>`;
 
@@ -985,7 +997,7 @@ const qbox=document.getElementById("qbox");
 // Texte à côté du quiz : parcours en deux étapes, ou sujets choisis.
 function qside(){const l=document.getElementById("qlab"),n=document.getElementById("qnote");if(!l||!n)return;
  if(M===0){const ds=DOM.filter(d=>T.includes(d.k));l.textContent="à la carte · vos sujets";n.innerHTML=`${SUB().length} questions sur ${ds.length>1?"vos sujets":"votre sujet"} : ${esc(ds.map(d=>lcf(d.t)).join(", "))}. Marquez ★ ce qui compte le plus pour vous. <a href="#sujets">Changer de sujets</a>.`}
- else{l.textContent="étape 2 sur 2 · les mesures";n.innerHTML=`Des mesures concrètes, tirées des programmes : dites si vous êtes d'accord, et marquez ★ ce qui compte le plus pour vous. ${M===1?"10 questions, environ 3 minutes.":`Niveau ${LVN[M]} : ${SUB().length} questions.`} Vous préférez choisir vos thèmes ? <a href="#sujets">Choisir mes sujets</a>.`}}
+ else{const pr=DOM.filter(d=>P[d.k]===2),nq=SUB().length;l.textContent="étape 3 sur 3 · les mesures";n.innerHTML=`Des mesures concrètes, tirées des programmes : dites si vous êtes d'accord, et marquez ★ ce qui compte le plus pour vous. ${M===1?`${nq} questions, environ ${Math.max(3,Math.round(nq/3))} minutes.`:`Niveau ${LVN[M]} : ${nq} questions.`} ${pr.length?`Vos priorités (${esc(pr.map(d=>lcf(d.t)).join(", "))}) comptent double et toutes leurs questions sont posées : <a href="#priorites">modifier</a>.`:'<a href="#priorites">Régler mes priorités</a>.'} Vous préférez choisir vos thèmes ? <a href="#sujets">Choisir mes sujets</a>.`}}
 function renderQ(){
  const S=SUB(),k=S[i],q=Q[k];qside();
  qbox.innerHTML=`<div class="prog"><i style="width:${(i/S.length)*100}%"></i></div>
@@ -1001,7 +1013,9 @@ function renderQ(){
  const pv=document.getElementById("pv");if(pv)pv.onclick=()=>{i--;renderQ()};
  document.getElementById("sk").onclick=()=>{A[k]=null;save();urne();next()};
 }
-function next(){setTimeout(()=>{if(i<SUB().length-1){i++;renderQ()}else{results(M<3);if(M===3)go("res")}},220)}
+// Suivante : la prochaine question sans réponse, après la question en cours, sinon la première restée sans réponse. Une question déjà répondue n'est pas reposée.
+function nextOpen(S,ans,from){for(let j=from+1;j<S.length;j++)if(ans[S[j]]===undefined)return j;return S.findIndex(k=>ans[k]===undefined)}
+function next(){setTimeout(()=>{const S=SUB(),j=nextOpen(S,A,i);if(j>=0){i=j;renderQ()}else{i=S.length-1;results(M<3);if(M===3)go("res")}},220)}
 
 function score(c){const g={};let n=0;SUB().forEach(k=>{const a=A[k],p=c.v[k];if(a==null||p==null)return;const d=domOf(k).k,x=W[k]>1?2:1;g[d]=g[d]||[0,0];g[d][0]+=x*(1-Math.abs(a-p)/4);g[d][1]+=x;n++});let s=0,w=0;for(const d in g){const pw=PRIO(d);s+=pw*g[d][0]/g[d][1];w+=pw}return{pct:Math.round(100*(s+0.5)/(w+1)),n,dn:Object.keys(g).length}}
 
@@ -1026,7 +1040,7 @@ function drawSujets(){
  <p class="note" style="margin-top:12px">Environ 20 secondes par question. Vous pourrez revenir ici à tout moment pour ajouter ou retirer un sujet.</p>`;
  box.querySelectorAll(".tp").forEach(b=>b.onclick=()=>{const k=b.dataset.k;TS.has(k)?TS.delete(k):TS.add(k);drawSujets();const f=box.querySelector(`.tp[data-k="${k}"]`);if(f)f.focus()});
  document.getElementById("tpall").onclick=()=>{TS=TS.size===DOM.length?new Set():new Set(DOM.map(d=>d.k));drawSujets()};
- document.getElementById("tpgo").onclick=()=>{if(!TS.size)return;T=DOM.filter(d=>TS.has(d.k)).map(d=>d.k);TS=null;M=0;save();drawLvl();urne();const S=SUB(),f=S.findIndex(k=>A[k]===undefined);if(f<0){i=S.length-1;results(false)}else{i=f;renderQ();drawRes();drawPrio()}if(typeof drawCmp==="function")drawCmp();go("quiz")};
+ document.getElementById("tpgo").onclick=()=>{if(!TS.size)return;T=DOM.filter(d=>TS.has(d.k)).map(d=>d.k);TS=null;M=0;save();drawLvl();urne();const S=SUB(),f=S.findIndex(k=>A[k]===undefined);if(f<0){i=S.length-1;results(false)}else{i=f;renderQ();drawRes()}if(typeof drawCmp==="function")drawCmp();go("quiz")};
 }
 function pDone(){return SUB().filter(k=>A[k]!=null).length>=3}
 function go(id){if(location.hash==="#"+id)route();else location.hash="#"+id}
@@ -1036,7 +1050,6 @@ function drawRes(){
  const S=SUB(),answered=S.filter(k=>A[k]!=null).length;
  const R=C.map(c=>({c,...score(c)})).sort((a,b)=>b.pct-a.pct||b.n-a.n);
  const box=document.getElementById("resbox"),deep=document.getElementById("resdeep");
- document.getElementById("prioD").hidden=answered<3;
  if(answered<3){box.innerHTML=`<p class="lab">résultat · les mesures</p><h2 class="res-h">Pas encore de résultat</h2><p class="note">Répondez à au moins 3 questions sur les mesures pour voir les programmes les plus proches des vôtres.</p><div class="next"><a class="btn" href="#quiz">Aller au questionnaire</a></div>`;deep.innerHTML="";if(synOK)drawSynth();return}
  const wasOpen=!!deep.querySelector("details.deep[open]:not(#shd)"),shOpen=!!deep.querySelector("#shd[open]");
  const sh=shareBlock("sh1",{kind:"prog",top:R.slice(0,3).map(r=>({n:r.c.n,p:r.c.p,pct:r.pct}))},"🗳️ Ma Boussole 2027 (quiz programmes) : "+R.slice(0,3).map((r,k)=>["🥇","🥈","🥉"][k]+" "+r.c.n+" "+r.pct+" %").join("  ")+"\nEt vous, quel programme vous ressemble ?");
@@ -1049,13 +1062,20 @@ function drawRes(){
   <details><summary>Cohérence de ses chiffres (relevé du ${MAJ})</summary>${cohDetail(c.n)}</details>
   <details${top?" open":""}><summary>Vos réponses comparées aux siennes</summary>
   <table class="cmp"><thead><tr><th>Sujet</th><th>Vous</th><th>${esc(c.n.split(" ").slice(-1)[0])}</th></tr></thead><tbody>${S.map(k=>{const q=Q[k],a=A[k],p=c.v[k];const m=a==null||p==null?"":Math.abs(a-p)<=1?" ✓":Math.abs(a-p)>=3?" ✗":"";return `<tr><td>${esc(q.th)}${W[k]>1?" ★":""}</td><td><span class="tag" style="${tagC(a)}">${a==null?"Passé":PL(a)}</span></td><td><span class="tag" style="${tagC(p)}">${PL(p)}</span>${m}</td></tr>`}).join("")}</tbody></table></details></article>`};
- const pr=DOM.filter(d=>P[d.k]===2&&d.q.some(k=>S.includes(k))),vd=synOK&&vDone();
- box.innerHTML=`<p class="lab">résultat · les mesures</p><h2 class="res-h">Les programmes les plus proches de vos réponses</h2>
- <p class="note">Taux d'accord sur ${answered} mesure${answered>1?"s":""}${pr.length?`, vos priorités comptant double (${esc(pr.map(d=>d.t).join(", "))})`:""}. Quelques points d'écart ne sont pas significatifs.</p>
+ const pr=DOM.filter(d=>P[d.k]===2&&d.q.some(k=>S.includes(k))),sec=DOM.filter(d=>P[d.k]===0&&d.q.some(k=>S.includes(k))),vd=synOK&&vDone();
+ const yes=S.filter(k=>A[k]>0).sort((a,b)=>A[b]-A[a]||wt(b)-wt(a)),no=S.filter(k=>A[k]!=null&&A[k]<0).sort((a,b)=>A[a]-A[b]||wt(b)-wt(a)),mid=S.filter(k=>A[k]===0||A[k]===null);
+ const ths=ks=>esc(ks.map(k=>Q[k].th+(W[k]>1?" ★":"")).join(", ")),U1=synOK?myAxis1():[];
+ box.innerHTML=`<p class="lab">résultat · les mesures</p><h2 class="res-h">Votre bilan sur les mesures</h2>
+ ${U1.some(u=>u!=null)?`<p class="plead">${esc(profLine(U1))}</p>`:""}
+ <ul class="mine">${yes.length?`<li><b>D'accord</b>${ths(yes)}</li>`:""}${no.length?`<li><b>Pas d'accord</b>${ths(no)}</li>`:""}${mid.length?`<li><b>Sans avis ou passé</b>${ths(mid)}</li>`:""}<li><b>Vos priorités</b>${pr.length?esc(pr.map(d=>d.t).join(", ")):"aucune"}${sec.length?` · secondaire${sec.length>1?"s":""} : ${esc(sec.map(d=>d.t).join(", "))}`:""}</li></ul>
+ <p class="note"><a href="#priorites">${pr.length?"Modifier mes priorités":"Choisir mes priorités"}</a> · <a href="#bilan">Ma fiche bilan complète, sans candidat</a></p>
+ <details class="reveal" id="rescand"${REV.r?" open":""}><summary>Voir les programmes les plus proches de mes réponses</summary>
+ <p class="note" style="margin-top:16px">Taux d'accord sur ${answered} mesure${answered>1?"s":""}${pr.length?`, vos priorités comptant double (${esc(pr.map(d=>d.t).join(", "))})`:""}. Quelques points d'écart ne sont pas significatifs.</p>
  ${podium(top.map(r=>({...r,cov:`sur ${r.n} de vos ${answered} réponses`})))}
  ${whyList(top.map(r=>({c:r.c,...whyProg(r.c)})))}
  <div class="next">${vd?'<a class="btn" href="#synth">Voir mon bilan complet</a>':'<a class="btn" href="#valeurs">Faire aussi le questionnaire valeurs</a>'}<button class="btn ghost" type="button" id="tocmp">Comparer sujet par sujet</button></div>
- ${vd?"":'<p class="note" style="margin-top:10px">Le questionnaire valeurs prend 2 minutes ; votre bilan complet réunira les deux.</p>'}`;
+ ${vd?"":'<p class="note" style="margin-top:10px">Le questionnaire valeurs prend 2 minutes ; votre bilan complet réunira les deux.</p>'}</details>`;
+ deep.hidden=!REV.r;box.querySelector("#rescand").ontoggle=e=>{REV.r=e.target.open;deep.hidden=!REV.r};
  deep.innerHTML=`<details class="deep"${wasOpen?" open":""}><summary>Détailler : fiches des candidat·e·s et classement complet</summary>
  <div class="ballots">${tops.map(r=>card(r,true)).join("")}</div>
  <h3 style="font-size:22px;margin-top:34px">Le classement complet</h3>
@@ -1067,53 +1087,58 @@ function drawRes(){
  sh.bind();
  document.getElementById("re3").onclick=reset;
  if(synOK)drawSynth();
-}// Priorités : jusqu'à 3 grands sujets prioritaires, autant de secondaires que voulu ; ★ question par question.
-function prioList(){
- const S=SUB(),ds=DOM.filter(d=>d.q.some(k=>S.includes(k))),np=ds.filter(d=>P[d.k]===2).length;
- return ds.map(d=>{const v=PRIO(d.k),qs=d.q.filter(k=>S.includes(k));return `<div class="pr"><span><b>${esc(d.t)}</b><small>${qs.map(k=>esc(Q[k].th)).join(", ")}</small></span><div class="seg" role="group" aria-label="Importance : ${esc(d.t)}">${[[0.5,"Secondaire"],[1,"Normal"],[2,"Prioritaire"]].map(([x,l])=>`<button type="button" data-d="${d.k}" data-x="${x}" aria-pressed="${v===x}"${x===2&&v!==2&&np>=NPMAX?' aria-disabled="true"':""}>${l}</button>`).join("")}</div></div>`}).join("");
+}// Priorités (avant les mesures) : autant de points que de grands sujets (PB), à répartir : 0 = secondaire, 1 = normal, 2 = prioritaire.
+// Pour rendre un sujet prioritaire, il faut en rendre un autre secondaire : choisir oblige à arbitrer. Toutes les questions d'un sujet prioritaire sont posées.
+function drawPri(){
+ const box=document.getElementById("pribox");if(!box)return;
+ const left=pLeft(),S=SUB(),add=M>0?S.filter(k=>Q[k].lv>M).length:0,todo=S.filter(k=>A[k]===undefined).length,pd=pDone();
+ box.innerHTML=`<p class="lab">étape 2 sur 3 · vos priorités</p><h2 class="res-h">Qu'est-ce qui compte le plus pour vous ?</h2>
+ <p class="note">Vous disposez de ${PB} points, un par grand sujet. Un sujet <b>prioritaire</b> (2 points) compte double dans votre résultat, et toutes ses questions vous seront posées. Un sujet <b>secondaire</b> (0 point) compte moitié. Pour rendre un sujet prioritaire, prenez le point d'un autre : impossible de tout mettre en priorité.</p>
+ <p class="pbud${left<0?" over":""}" role="status" aria-live="polite"><b>${Math.abs(left)}</b><span>${left<0?`point${left<-1?"s":""} de trop : passez un sujet en « Normal » ou en « Secondaire »`:left?`point${left>1?"s":""} à répartir`:"point à répartir : pour rendre un sujet prioritaire, passez-en d'abord un autre en « Secondaire »"}</span></p>
+ <div class="prl">${DOM.map(d=>{const v=pts(d.k);return `<div class="pr"><span><b>${esc(d.t)}</b><small>${esc(d.q.filter(k=>!Q[k].off).map(k=>Q[k].th).join(" · "))}</small></span><div class="seg" role="group" aria-label="Importance : ${esc(d.t)}">${[[0,"Secondaire"],[1,"Normal"],[2,"Prioritaire"]].map(([x,l])=>`<button type="button" data-d="${d.k}" data-x="${x}" aria-pressed="${v===x}"${x>v&&x-v>left?' aria-disabled="true"':""}>${l}<small>${x} point${x>1?"s":""}</small></button>`).join("")}</div></div>`}).join("")}</div>
+ <p class="pmsg" role="status"></p>
+ <p class="note">${M===0?`Questionnaire « Mes sujets » : ${S.length} questions.`:`Questionnaire mesures (${LVN[M]}) : ${S.length} questions${add?`, dont ${add} ajoutée${add>1?"s":""} pour vos priorités`:""}.`}</p>
+ <div class="next">${pd?(todo?`<a class="btn" href="#quiz">${todo>1?`Répondre aux ${todo} nouvelles questions`:"Répondre à la nouvelle question"}</a><a class="btn ghost" href="#res">Mon résultat</a>`:'<a class="btn" href="#res">Voir mon résultat</a>'):'<a class="btn" href="#quiz">Étape 3 : les mesures</a>'}<button type="button" class="link" id="prz">Tout remettre à « Normal »</button></div>
+ ${pd?"":'<p class="note" style="margin-top:10px">Facultatif : sans changement, tous les sujets comptent autant. Vous pourrez revenir ici à tout moment.</p>'}`;
+ box.querySelector(".prl").onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;const d=b.dataset.d,x=+b.dataset.x,v=pts(d);if(x===v)return;
+  if(x-v>pLeft()){box.querySelector(".pmsg").textContent="Plus de point à répartir : passez d'abord un autre sujet en « Secondaire ». C'est voulu : choisir oblige à arbitrer.";return}
+  setPts(d,x);const f=box.querySelector(`[data-d="${d}"][data-x="${x}"]`);if(f)f.focus()};
+ document.getElementById("prz").onclick=()=>setPts(null);
 }
-function prioHTML(){
- const S=SUB();
- return `<div class="prio"><h3>Qu'est-ce qui compte le plus pour vous ?</h3>
- <p class="note">Facultatif. Choisissez jusqu'à ${NPMAX} sujets prioritaires : leurs questions compteront double. Un sujet secondaire compte moitié.</p>
- <div class="prl">${prioList()}</div><p class="pmsg" role="status"></p>
- <details class="pfine"><summary>Affiner question par question</summary><p class="note" style="font-size:14px;margin:2px 0 6px">Une question marquée ★ compte un point de plus.</p><ul>${S.map(k=>`<li><button type="button" class="star${W[k]>1?" on":""}" data-k="${k}" aria-pressed="${W[k]>1}" aria-label="Compte beaucoup pour moi : ${esc(Q[k].th)}">${W[k]>1?"★":"☆"}</button><span><b>${esc(Q[k].th)}</b> · ${esc(Q[k].t)}</span></li>`).join("")}</ul></details></div>`;
+// Change les points d'un sujet (d = null : tout à « Normal »). Le questionnaire suit (questions ajoutées ou retirées) sans perdre la question en cours.
+function setPts(d,x){
+ const k0=SUB()[i],onQ=!!qbox.querySelector(".opt");
+ if(d==null)P={};else if(x===1)delete P[d];else P[d]=x;
+ save();
+ const S=SUB(),f=S.findIndex(k=>A[k]===undefined);
+ if(onQ&&S.includes(k0)){i=S.indexOf(k0);renderQ()}else if(f>=0){i=f;renderQ()}else{i=S.length-1;results(false)}
+ urne();drawLvl();drawRes();drawPri();if(typeof drawCmp==="function")drawCmp();
 }
-// Le bloc des priorités existe à deux endroits (fin du questionnaire et résultat) : chaque copie se lie à sa racine et met l'autre à jour.
-function bindPrio(root){
- const prl=root.querySelector(".prl"),msg=root.querySelector(".pmsg");
- prl.onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;const d=b.dataset.d,x=+b.dataset.x;
-  if(b.getAttribute("aria-disabled")==="true"){msg.textContent=`${NPMAX} priorités au maximum : passez d'abord un autre sujet en « Normal ». C'est voulu : choisir oblige à arbitrer.`;return}
-  msg.textContent="";if(x===1)delete P[d];else P[d]=x;save();document.querySelectorAll(".prl").forEach(l=>l.innerHTML=prioList());const f=prl.querySelector(`[data-d="${d}"][data-x="${x}"]`);if(f)f.focus();drawRes()};
- root.querySelectorAll(".pfine .star").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;W[k]=W[k]>1?1:2;document.querySelectorAll(`.pfine .star[data-k="${k}"]`).forEach(o=>{o.classList.toggle("on",W[k]>1);o.setAttribute("aria-pressed",W[k]>1);o.textContent=W[k]>1?"★":"☆"});save();drawRes()});
-}
-function drawPrio(){const b=document.getElementById("priobox");b.innerHTML=prioHTML();bindPrio(b)}
 const lcf=t=>/^[A-ZÀ-Ý]{2}/.test(t)?t:t[0].toLowerCase()+t.slice(1);
 // Fin d'un niveau : voir le résultat tout de suite, ou ajouter le niveau suivant.
 function results(scroll=true){
- const S=SUB(),answered=S.filter(k=>A[k]!=null).length,nq=M>0&&M<3?Q.filter(q=>q.lv===M+1):[];qside();
+ const S=SUB(),answered=S.filter(k=>A[k]!=null).length,nq=M>0&&M<3?Q.map((q,k)=>k).filter(k=>inLv(k,M+1)&&!inLv(k,M)).map(k=>Q[k]):[],pr=DOM.filter(d=>P[d.k]===2);qside();
  qbox.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2 class="qt">${M===0?"Vos sujets : terminé ✓":M===1?"Version courte terminée ✓":M===2?"Niveau approfondi terminé ✓":"Questionnaire terminé ✓"}</h2><p class="qctx">${answered} réponse${answered>1?"s":""} sur ${S.length}. Votre résultat est prêt.</p>
- <details class="deep" id="prioQ"><summary>Avant le résultat : régler mes priorités (facultatif, 30 secondes)</summary><div class="pq">${prioHTML()}</div></details>
+ <p class="note" style="margin:4px 0 14px">${pr.length?`Vos priorités : ${esc(pr.map(d=>lcf(d.t)).join(", "))}. `:""}<a href="#priorites">${pr.length?"Modifier mes priorités":"Régler mes priorités avant le résultat (facultatif, 30 secondes)"}</a></p>
  <div class="qfoot"><a class="btn" href="#res">Voir mon résultat</a>${nq.length?`<button class="btn ghost" type="button" id="lvup">${Math.max(2,Math.round(nq.length/4))} minutes de plus · ${nq.length} questions</button>`:""}${M===0?'<a class="btn ghost" href="#sujets">Ajouter ou changer de sujets</a>':""}</div>
  ${nq.length?`<p class="note" style="margin-top:14px">Pour un résultat plus précis, le niveau ${LVN[M+1]} ajoute : ${esc(nq.map(q=>lcf(q.th)).join(", "))}. Ou <a href="#sujets">choisissez vos sujets</a> pour aller au bout de ceux qui comptent pour vous.</p>`:""}
  <div class="qfoot"><button class="link" id="pvq">← Revenir aux questions</button><button class="link" id="re">Recommencer</button></div>`;
- bindPrio(qbox.querySelector(".pq"));
  if(nq.length)document.getElementById("lvup").onclick=()=>setLvl(M+1);
  document.getElementById("re").onclick=reset;
  document.getElementById("pvq").onclick=()=>{i=S.length-1;renderQ()};
- drawRes();drawPrio();window.drawBilan&&window.drawBilan();
+ drawRes();window.drawBilan&&window.drawBilan();
  if(scroll)setTimeout(()=>qbox.scrollIntoView({behavior:"smooth",block:"nearest"}),250);
 }
-function reset(){A=Array(Q.length).fill(undefined);W=Array(Q.length).fill(1);P={};i=0;save();urne();drawRes();drawPrio();renderQ();go("quiz")}
+function reset(){A=Array(Q.length).fill(undefined);W=Array(Q.length).fill(1);P={};i=0;REV.r=REV.s=false;save();urne();drawRes();renderQ();go("quiz")}
 
 drawLvl();
 const S0=SUB(),fi=S0.findIndex(k=>A[k]===undefined);i=fi<0?S0.length-1:fi;urne();
-if(fi<0)results(false);else{renderQ();drawRes();drawPrio()}
+if(fi<0)results(false);else{renderQ();drawRes()}
 
 /* ===== Quiz 2 : valeurs ===== */
 // Axes : + = côté droit. Le profil des candidats est déduit de leurs positions du quiz 1 (indice dans Q, sens).
 const AX=[
-{k:"E",t:"Économie",l:"Liberté économique",r:"Égalité, redistribution",from:[[0,1],[1,1],[7,1],[10,-1],[11,-1],[12,-1],[16,-1],[17,1],[24,1],[25,-1],[33,1]]},
+{k:"E",t:"Économie",l:"Liberté économique",r:"Égalité, redistribution",from:[[0,1],[1,1],[7,1],[10,-1],[11,-1],[12,-1],[16,-1],[17,1],[25,-1],[33,1]]},
 {k:"A",t:"Ordre",l:"Libertés individuelles",r:"Autorité, sécurité",from:[[4,1],[23,1],[27,1],[31,1],[29,-1],[30,-1]]},
 {k:"N",t:"Nation",l:"Ouverture, Europe",r:"Identité, souveraineté",from:[[2,1],[5,-1],[18,1],[20,1]]},
 {k:"V",t:"Planète",l:"Croissance d'abord",r:"Écologie d'abord",from:[[9,1],[13,-1],[26,1],[32,1]]},
@@ -1135,13 +1160,13 @@ const VQ=[
 {lv:1,t:"Les citoyens devraient trancher directement les grandes questions, pas seulement les élus.",a:"D",s:1},
 {lv:1,t:"Gouverner demande des compétences : il faut laisser les élus et les experts décider.",a:"D",s:-1},
 {lv:2,t:"Une société juste garantit surtout les mêmes chances au départ, pas forcément les mêmes résultats à l'arrivée.",a:"E",s:-1},
-{lv:2,t:"Les très hauts patrimoines devraient contribuer davantage, même si certains risquent de quitter la France.",a:"E",s:1},
+{lv:2,t:"Les entreprises devraient partager davantage leurs bénéfices avec leurs salariés, même si cela réduit leurs investissements.",a:"E",s:1},
 {lv:2,t:"Les aides sociales devraient davantage dépendre d'efforts en retour (formation, activité).",a:"E",s:-1},
 {lv:2,t:"Dans les quartiers difficiles, il faut d'abord plus de prévention et d'éducateurs que de répression.",a:"A",s:-1},
-{lv:2,t:"La vidéosurveillance de l'espace public, y compris par l'intelligence artificielle, est un prix acceptable pour plus de sécurité.",a:"A",s:1},
+{lv:2,t:"Pour lutter contre la délinquance, il faut accepter des contrôles d'identité plus fréquents, même quand on n'a rien à se reprocher.",a:"A",s:1},
 {lv:2,t:"L'école doit d'abord transmettre la discipline et le respect des règles.",a:"A",s:1},
 {lv:2,t:"Un étranger qui travaille et paie ses impôts en France depuis des années devrait pouvoir être régularisé facilement.",a:"N",s:-1},
-{lv:2,t:"La France devrait pouvoir refuser une décision européenne si elle va contre la volonté des Français.",a:"N",s:1},
+{lv:2,t:"Un pays doit d'abord s'occuper de ses propres citoyens, même si cela réduit son aide aux autres pays.",a:"N",s:1},
 {lv:2,t:"Les nouveaux arrivants doivent adopter le mode de vie français plutôt que garder le leur.",a:"N",s:1},
 {lv:2,t:"Il est acceptable d'interdire un vol en avion quand le train fait le trajet en moins de 4 heures.",a:"V",s:1},
 {lv:2,t:"Le pouvoir d'achat doit passer avant la transition écologique, même si elle ralentit.",a:"V",s:-1},
@@ -1152,9 +1177,12 @@ const VQ=[
 {lv:2,t:"La liberté d'expression devrait protéger les propos qui choquent ou offensent, tant qu'ils ne menacent personne.",a:"A",s:-1}
 ];
 const cAxis=c=>AX.map(x=>{const v=x.from.map(([k,sg])=>c.v[k]==null?null:c.v[k]*sg).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+// VQV = version des affirmations ; VCHG = affirmations remplacées à chaque version (leurs réponses plus anciennes sont effacées).
+// v 2 (11/12/2026, retours de Maxence) : 14, 17 et 20 doublonnaient des mesures (ISF, reconnaissance faciale, droit européen).
+const VQV=2,VCHG={2:[14,17,20]};
 let VA=Array(VQ.length).fill(undefined),VM=1,vi=0;
-try{const s=JSON.parse(localStorage.getItem("b27v")||"null");const arr=Array.isArray(s)?s:s&&s.A,sm=(s&&s.M)||1;if(arr)arr.forEach((a,k)=>{if(k<VQ.length)VA[k]=a==="_"||(a===null&&VQ[k].lv>sm)?undefined:a});if(s&&s.M)VM=s.M}catch(e){}
-const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify({A:VA.map(a=>a===undefined?"_":a),M:VM}))}catch(e){}window.drawBilan&&window.drawBilan()};
+try{const s=JSON.parse(localStorage.getItem("b27v")||"null");const arr=Array.isArray(s)?s:s&&s.A,sm=(s&&s.M)||1;if(arr)arr.forEach((a,k)=>{if(k<VQ.length)VA[k]=a==="_"||(a===null&&VQ[k].lv>sm)?undefined:a});if(s&&s.M)VM=s.M;const sv=(s&&s.v)||1;Object.entries(VCHG).forEach(([v,ks])=>{if(sv<+v)ks.forEach(k=>VA[k]=undefined)})}catch(e){}
+const vsave=()=>{try{localStorage.setItem("b27v",JSON.stringify({v:VQV,A:VA.map(a=>a===undefined?"_":a),M:VM}))}catch(e){}window.drawBilan&&window.drawBilan()};
 const VSUB=()=>VQ.map((q,k)=>q.lv<=VM?k:-1).filter(k=>k>=0);
 const uAxis=()=>{const S=VSUB();return AX.map(x=>{const v=S.filter(k=>VQ[k].a===x.k&&VA[k]!=null).map(k=>VA[k]*VQ[k].s);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})};
 function drawVLvl(){const el=document.getElementById("lvlv");if(!el)return;el.innerHTML=`<div class="lvl" role="group" aria-label="Niveau du quiz valeurs">${[[1,"Essentiel"],[2,"Approfondi"]].map(([n,t])=>`<button data-l="${n}" aria-pressed="${VM===n}"><b>${t}</b><small>${VQ.filter(q=>q.lv<=n).length} affirmations</small></button>`).join("")}</div>`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=+b.dataset.l;if(n===VM)return;VM=n;vsave();drawVLvl();const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);if(f<0){vi=S.length-1;vEnd(false)}else{vi=f;vRender();drawVRes()}})}
@@ -1171,7 +1199,7 @@ function vRender(){
  const pv=document.getElementById("vpv");if(pv)pv.onclick=()=>{vi--;vRender()};
  document.getElementById("vsk").onclick=()=>{VA[k]=null;vsave();vNext()};
 }
-function vNext(){setTimeout(()=>{if(vi<VSUB().length-1){vi++;vRender()}else{vEnd(VM<2);if(VM===2)go("vres")}},220)}
+function vNext(){setTimeout(()=>{const S=VSUB(),j=nextOpen(S,VA,vi);if(j>=0){vi=j;vRender()}else{vi=S.length-1;vEnd(VM<2);if(VM===2)go("vres")}},220)}
 const pos=v=>`${((v+2)/4)*100}%`;
 function vRank(U){return C.map(c=>{const ca=cAxis(c);let s=0,w=0;AX.forEach((_,k)=>{if(U[k]==null||ca[k]==null)return;s+=1-Math.abs(U[k]-ca[k])/4;w++});return{c,ca,n:w,pct:Math.round(100*(s+0.5)/(w+1))}}).sort((a,b)=>b.pct-a.pct||b.n-a.n)}
 function vDone(){return uAxis().filter(u=>u!=null).length>=3}
@@ -1208,13 +1236,15 @@ function drawVRes(){
  const near=k=>{if(U[k]==null)return null;const t=top.filter(r=>r.ca[k]!=null).sort((a,b)=>Math.abs(a.ca[k]-U[k])-Math.abs(b.ca[k]-U[k]));return t[0]||null};
  const ua=U.filter(u=>u!=null).length;
  box.innerHTML=`<p class="lab">résultat · vos valeurs</p><h2 class="res-h">Votre profil de valeurs</h2>
- <p class="plead">${esc(profLine(U))}</p><a class="link" href="#bilan" style="padding:0">Voir ma fiche complète, sans aucun nom de candidat</a>
- <h3 class="podh">Les candidat·e·s les plus proches de vos valeurs</h3>
- <p class="note">Proximité sur 5 grands axes : économie, ordre, nation, planète, démocratie. Le profil des candidat·e·s est déduit de leurs programmes : c'est une lecture indicative.</p>
+ <p class="plead">${esc(profLine(U))}</p>
+ <div class="axes solo">${AX.map((x,k)=>`<div class="axis"><h4>${esc(x.t)}</h4><div class="ends"><span>← ${esc(x.l)}</span><span>${esc(x.r)} →</span></div><div class="track">${U[k]!=null?`<span class="mk you" style="left:${pos(U[k])}">Vous</span>`:""}</div><p>${U[k]==null?"Pas de réponse sur cet axe.":`<b>Vous :</b> ${word(U[k])}${Math.abs(U[k])<0.5?"":" côté « "+esc(U[k]>0?x.r:x.l)+" »"}.`}</p></div>`).join("")}</div>
+ <div class="next">${pd?'<a class="btn" href="#synth">Voir mon bilan complet</a>':'<a class="btn" href="#priorites">Étape 2 : vos priorités</a>'}<a class="btn ghost" href="#bilan">Ma fiche bilan, sans candidat</a></div>
+ ${pd?"":'<p class="note" style="margin-top:10px">Étape 2 : répartissez des points entre les grands sujets, 30 secondes. Étape 3 : 10 mesures tirées des programmes (retraites, impôts, immigration, nucléaire, Ukraine, sécurité…), environ 3 minutes. Votre bilan complet réunira les deux questionnaires. Pour aller plus loin, <a href="#sujets">choisissez vos sujets</a>.</p>'}
+ <details class="reveal" id="vcand"${REV.v?" open":""}><summary>Voir les candidat·e·s les plus proches de mes valeurs</summary>
+ <p class="note" style="margin-top:16px">Proximité sur 5 grands axes : économie, ordre, nation, planète, démocratie. Le profil des candidat·e·s est déduit de leurs programmes : c'est une lecture indicative.</p>
  ${podium(top.map(r=>({...r,cov:`sur ${r.n} de vos ${ua} axes`})))}
- ${whyList(top.map(r=>({c:r.c,...whyVal(r,U)})))}
- <div class="next">${pd?'<a class="btn" href="#synth">Voir mon bilan complet</a>':'<a class="btn" href="#quiz">Étape 2 : les mesures concrètes</a>'}<a class="btn ghost" href="#bilan">Ma fiche bilan, sans candidat</a></div>
- ${pd?"":'<p class="note" style="margin-top:10px">Étape 2 : 10 mesures tirées des programmes (retraites, impôts, immigration, nucléaire, Ukraine, sécurité…), environ 3 minutes. Votre bilan complet réunira les deux. Pour aller plus loin, <a href="#sujets">choisissez vos sujets</a>.</p>'}`;
+ ${whyList(top.map(r=>({c:r.c,...whyVal(r,U)})))}</details>`;
+ deep.hidden=!REV.v;box.querySelector("#vcand").ontoggle=e=>{REV.v=e.target.open;deep.hidden=!REV.v};
  deep.innerHTML=`<details class="deep"${wasOpen?" open":""}><summary>Détailler mon profil sur les 5 axes</summary>
  <p class="note">Sur chaque axe : votre position (au-dessus de la ligne) et celle des 3 candidat·e·s les plus proches (en dessous). Leur profil est déduit de leurs positions de programme : c'est une lecture indicative, pas leur parole.</p>
  <div class="leg">${top.map(r=>`<span>${av(r.c.n)}${esc(r.c.n)} · ${r.pct}%</span>`).join("")}</div>
@@ -1230,7 +1260,7 @@ function drawVRes(){
  document.getElementById("vre3").onclick=vReset;
  drawSynth();
 }
-function vReset(){VA=Array(VQ.length).fill(undefined);vi=0;vsave();drawVRes();vRender();go("valeurs")}
+function vReset(){VA=Array(VQ.length).fill(undefined);vi=0;REV.v=REV.s=false;vsave();drawVRes();vRender();go("valeurs")}
 drawVLvl();
 {const S=VSUB(),f=S.findIndex(k=>VA[k]===undefined);vi=f<0?S.length-1:f;if(f<0)vEnd(false);else{vRender();drawVRes()}}
 // Bilan complet : moyenne, à poids égal, du taux du questionnaire mesures et de celui du questionnaire valeurs.
@@ -1240,18 +1270,23 @@ function drawSynth(){
  if(!pa||!va){box.innerHTML=`<p class="lab">bilan complet</p><h2 class="res-h">Votre bilan complet</h2><p class="note">Il réunit vos deux questionnaires : vos valeurs et les mesures concrètes. ${!va&&!pa?"Commencez par vos valeurs : 2 minutes.":!va?"Il vous reste le questionnaire valeurs : 2 minutes.":"Il vous reste les mesures concrètes : 3 minutes."}</p><div class="next">${!va?`<a class="btn" href="#valeurs">${pa?"Questionnaire valeurs":"Commencer"}</a>`:'<a class="btn" href="#quiz">Questionnaire mesures</a>'}${pa?'<a class="btn ghost" href="#res">Mon résultat mesures</a>':""}${va?'<a class="btn ghost" href="#vres">Mon résultat valeurs</a>':""}</div>`;return}
  const P1={},P2={};C.map(c=>({c,...score(c)})).forEach(r=>P1[r.c.n]=r.pct);vRank(U).forEach(r=>P2[r.c.n]=r.pct);
  const R=C.map(c=>({c,a:P1[c.n],b:P2[c.n],pct:Math.round((P1[c.n]+P2[c.n])/2)})).sort((x,y)=>y.pct-x.pct||y.a-x.a).slice(0,3);
- box.innerHTML=`<p class="lab">bilan complet · valeurs et mesures</p><h2 class="res-h">Votre top 3</h2>
- <p class="note">Moyenne, à poids égal, de vos deux résultats : vos grandes idées (questionnaire valeurs) et les mesures concrètes. Les deux ne sont pas indépendants : le profil de valeurs des candidat·e·s est déduit des mêmes positions de programme que le questionnaire mesures. Indicatif : quelques points d'écart ne sont pas significatifs.</p>
+ const S=SUB(),firm=S.filter(k=>A[k]!=null&&Math.abs(A[k])===2).sort((a,b)=>wt(b)-wt(a)),pr=DOM.filter(d=>P[d.k]===2);
+ box.innerHTML=`<p class="lab">bilan complet · valeurs et mesures</p><h2 class="res-h">Votre bilan</h2>
+ <p class="plead">${esc(profLine(U))}</p>
+ <ul class="mine">${firm.length?`<li><b>Vos avis les plus nets</b>${esc(firm.slice(0,8).map(k=>Q[k].th).join(", "))}</li>`:""}<li><b>Vos priorités</b>${pr.length?esc(pr.map(d=>d.t).join(", ")):"aucune"}</li></ul>
+ <p class="note"><a href="#bilan">Ma fiche bilan complète, sans candidat</a> · <a href="#vres">Mon résultat valeurs</a> · <a href="#res">Mon résultat mesures</a></p>
+ <details class="reveal" id="scand"${REV.s?" open":""}><summary>Voir mon top 3 des candidat·e·s</summary>
+ <p class="note" style="margin-top:16px">Moyenne, à poids égal, de vos deux résultats : vos grandes idées (questionnaire valeurs) et les mesures concrètes. Les deux ne sont pas indépendants : le profil de valeurs des candidat·e·s est déduit des mêmes positions de programme que le questionnaire mesures. Indicatif : quelques points d'écart ne sont pas significatifs.</p>
  ${podium(R)}
- ${whyList(R.map(r=>({c:r.c,txt:`Valeurs ${r.b} % · mesures ${r.a} %`})))}
+ ${whyList(R.map(r=>({c:r.c,txt:`Valeurs ${r.b} % · mesures ${r.a} %`})))}</details>
  <h3 class="goh">Pour aller plus loin</h3>
  <div class="gonext">
  <a href="#comparer" id="tocmp2"><b>Comparer sujet par sujet</b><span>Vos réponses à côté de celles de votre top 3, chaque position avec sa source.</span></a>
  <a href="#votes"><b>Programmes et votes à l'Assemblée</b><span>Ce que promet chaque parti, ce que vote son groupe, et les groupes qui votent comme vous.</span></a>
  <a href="#coherence"><b>Les chiffres tiennent-ils ?</b><span>Les chiffres de chaque programme, comparés d'une source datée à l'autre.</span></a>
  <a href="#bilan"><b>Ma fiche bilan</b><span>Votre profil en une page, sans aucun nom de candidat. Imprimable.</span></a>
- </div>
- <div class="qfoot" style="margin-top:18px"><a class="link" href="#vres">Mon résultat valeurs</a><a class="link" href="#res">Mon résultat mesures</a></div>`;
+ </div>`;
+ box.querySelector("#scand").ontoggle=e=>{REV.s=e.target.open};
  document.getElementById("tocmp2").onclick=()=>{SEL=new Set(R.map(r=>r.c.n));drawCmp()};
 }
 var synOK=true;drawSynth();drawRes();
@@ -1291,9 +1326,9 @@ function drawBilan(){
  const ctl=`<div class="bctl noprint"><div class="lvl" role="group" aria-label="Niveau de détail de la fiche"><button type="button" data-b="0" aria-pressed="${!BD}"><b>En bref</b><small>l'essentiel</small></button><button type="button" data-b="1" aria-pressed="${BD}"><b>En détail</b><small>toutes vos réponses et leurs sources</small></button></div><button class="btn ghost" id="bprint" type="button">Imprimer ou enregistrer en PDF</button></div>`;
  const lead=`<div class="bil"><p class="lab" style="margin-bottom:12px">en quelques mots</p><p class="lead">${ph.join(" ")}</p></div>`;
  const imp=`<div class="bil"><h3>Ce qui compte pour vous</h3>
- ${BD?`<div class="bchips">${doms.map(d=>`<span class="bchip${P[d.k]===2?" on":""}">${P[d.k]===2?"Prioritaire · ":P[d.k]===0.5?"Secondaire · ":""}${esc(d.t)}</span>`).join("")}</div>`:pri.length?`<div class="bchips">${pri.map(d=>`<span class="bchip on">${esc(d.t)}</span>`).join("")}</div>`:`<p class="note">Vous n'avez pas encore choisi de sujets prioritaires.</p>`}
+ ${BD?`<div class="bchips">${doms.map(d=>`<span class="bchip${P[d.k]===2?" on":""}">${P[d.k]===2?"Prioritaire · ":P[d.k]===0?"Secondaire · ":""}${esc(d.t)}</span>`).join("")}</div>`:pri.length?`<div class="bchips">${pri.map(d=>`<span class="bchip on">${esc(d.t)}</span>`).join("")}</div>`:`<p class="note">Vous n'avez pas encore choisi de sujets prioritaires.</p>`}
  ${stars.length?`<p class="note">Questions marquées ★ : ${stars.map(k=>esc(Q[k].th)).join(", ")}.</p>`:""}
- <p class="note noprint">${done1?'<a href="#prioD">Modifier mes priorités</a>':'Vos priorités se choisissent dans votre résultat sur les <a href="#quiz">mesures</a>.'}</p></div>`;
+ <p class="note noprint"><a href="#priorites">${pri.length?"Modifier mes priorités":"Choisir mes priorités"}</a></p></div>`;
  const VSn=VSUB();
  const val=ax.length?`<div class="bil"><h3>Vos valeurs</h3>
  <p class="note">${has2?"D'après le quiz valeurs.":`D'après vos réponses au quiz programmes ; le <a href="#valeurs">quiz valeurs</a> précisera ce profil.`}${BD&&has2?" Le rond ○ montre où vous placent vos réponses au quiz programmes.":""}</p>
@@ -1302,14 +1337,14 @@ function drawBilan(){
  <p>${v==null?"Pas de réponse sur cet axe.":`<b>Vous :</b> ${side(v,x)}.`}${m1&&v!=null?" "+(Math.abs(v-v1)<1?"Vos choix de mesures vont dans le même sens.":`Vos choix de mesures vous placent ${side(v1,x)} : un écart fréquent, qui peut aider à préciser ce que vous pensez.`):""}</p>
  ${BD?`<div class="bpole"><span>← ${esc(AXD[x.k][1])}</span><span>${esc(AXD[x.k][2])} →</span></div>${has2&&vq.length?`<details><summary>Vos réponses sur cet axe</summary><ul class="blist">${vq.map(j=>`<li><span class="tag" style="${tagC(VA[j])}">${esc(L[VA[j]+2])}</span>${esc(VQ[j].t)}</li>`).join("")}</ul></details>`:""}`:""}</div>`}).join("")}</div></div>`:"";
  const pos_=BD?`<div class="bil"><h3>Vos réponses, sujet par sujet</h3><p class="note">Chaque question a sa fiche « En savoir plus » : définition, état du droit, chiffres et leurs sources.</p>
- ${doms.map(d=>{const qs=d.q.filter(k=>S.includes(k));return `<div class="bdom"><h4>${esc(d.t)}${P[d.k]===2?'<span class="dv">prioritaire</span>':P[d.k]===0.5?'<span class="dv">secondaire</span>':""}</h4><ul class="blist">${qs.map(k=>A[k]===undefined?`<li><span class="tag" style="${tagC(null)}">Pas encore répondu</span>${esc(Q[k].t)}${more(k)}</li>`:qline(k)).join("")}</ul></div>`}).join("")}</div>`
+ ${doms.map(d=>{const qs=d.q.filter(k=>S.includes(k));return `<div class="bdom"><h4>${esc(d.t)}${P[d.k]===2?'<span class="dv">prioritaire</span>':P[d.k]===0?'<span class="dv">secondaire</span>':""}</h4><ul class="blist">${qs.map(k=>A[k]===undefined?`<li><span class="tag" style="${tagC(null)}">Pas encore répondu</span>${esc(Q[k].t)}${more(k)}</li>`:qline(k)).join("")}</ul></div>`}).join("")}</div>`
  :ans.length?`<div class="bil"><h3>Vos avis les plus nets</h3>${firm.length?`<ul class="blist">${firm.slice(0,6).map(qline).join("")}</ul>${firm.length>6?`<p class="note">Et ${firm.length-6} autre${firm.length>7?"s":""} : voir la fiche en détail.</p>`:""}`:`<p class="note">Aucune réponse « Tout à fait » ou « Pas du tout d'accord » : vous nuancez vos avis.</p>`}</div>
  ${hes.length?`<div class="bil"><h3>Là où vous hésitez</h3><p class="note">Vous avez répondu « Sans avis » ou passé ${hes.length>1?`ces ${hes.length} questions`:"cette question"}. Pour vous faire une idée, chacune a sa fiche : définition, état du droit, chiffres et leurs sources.</p><ul class="blist">${hes.map(k=>`<li><b>${esc(Q[k].th)}</b> · ${esc(Q[k].t)}${more(k)}</li>`).join("")}</ul></div>`:""}`:"";
  const next=`<div class="bil noprint"><h3>Et ensuite ?</h3><p class="note">Quand vous voulez, comparez vos réponses aux programmes : chaque position est sourcée, et l'écart d'un candidat à l'autre se lit sujet par sujet.</p><div class="qfoot"><button class="btn ghost" id="b2res" type="button">Les programmes les plus proches</button><a class="btn ghost" href="#comparer">Comparer sujet par sujet</a><a class="btn ghost" href="#votes">Les votes à l'Assemblée</a></div></div>`;
  box.innerHTML=ctl+lead+imp+val+pos_+next;
  box.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{BD=b.dataset.b==="1";drawBilan()});
  document.getElementById("bprint").onclick=()=>{document.body.classList.add("pbil");window.print()};
- document.getElementById("b2res").onclick=()=>go(done1?"res":"quiz");
+ document.getElementById("b2res").onclick=()=>go(done1?"rescand":"quiz");
 }
 addEventListener("afterprint",()=>document.body.classList.remove("pbil"));
 window.drawBilan=drawBilan;drawBilan();
@@ -1393,9 +1428,9 @@ const openTo=id=>{const e=id&&document.getElementById(id);if(e&&e.tagName==="DET
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute("href").slice(1))});
 // Une vue à la fois : accueil, questionnaires, résultats, étudier, fiche, méthode, informations légales. L'ancre de l'adresse choisit la vue.
 function drawResume(){const el=document.getElementById("resume"),va=VA.some(a=>a!==undefined),pa=A.some(a=>a!==undefined);if(!va&&!pa){el.hidden=true;return}const vd=vDone(),pd=pDone();el.hidden=false;
- el.innerHTML="Déjà commencé : "+(vd&&pd?'<a href="#synth">voir mon bilan complet</a>':vd?'<a href="#vres">mon résultat valeurs</a> · <a href="#quiz">continuer avec les mesures</a>':pd?'<a href="#res">mon résultat mesures</a> · <a href="#valeurs">le questionnaire valeurs</a>':va?'<a href="#valeurs">reprendre le questionnaire</a>':'<a href="#quiz">reprendre le questionnaire</a>')+"."}
+ el.innerHTML="Déjà commencé : "+(vd&&pd?'<a href="#synth">voir mon bilan complet</a>':vd?'<a href="#vres">mon résultat valeurs</a> · <a href="#priorites">continuer : priorités et mesures</a>':pd?'<a href="#res">mon résultat mesures</a> · <a href="#valeurs">le questionnaire valeurs</a>':va?'<a href="#valeurs">reprendre le questionnaire</a>':'<a href="#quiz">reprendre le questionnaire</a>')+"."}
 // Pour les tests automatiques (tests/run.cjs) : données et calculs, sans les réponses.
-window.B27={C,Q,VQ,AX,DOM,rankOf,score:c=>score(c),vRank:()=>vRank(uAxis())};
+window.B27={C,Q,VQ,AX,DOM,rankOf,score:c=>score(c),vRank:()=>vRank(uAxis()),SUB:()=>SUB()};
 let firstRoute=true;
 function route(){
  const id=decodeURIComponent(location.hash.slice(1));
@@ -1407,6 +1442,7 @@ function route(){
  if(el.tagName==="DETAILS")el.open=true;
  if(v==="accueil")drawResume();
  if(v==="sujets")drawSujets();
+ if(v==="priorites")drawPri();
  document.querySelectorAll("#nav a").forEach(a=>{const t=document.getElementById(a.getAttribute("href").slice(1));if(t&&t.closest("[data-view]").dataset.view===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(el===document.querySelector(`[data-view="${v}"]`))scrollTo({top:0,behavior:"instant"});else el.scrollIntoView({block:"start",behavior:changed?"instant":"smooth"});
  if(changed&&!firstRoute){const h=sec.querySelector("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}

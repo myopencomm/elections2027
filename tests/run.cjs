@@ -32,9 +32,9 @@ const server = http.createServer((req, res) => {
 
   // Données publiques du site (questions, candidats) pour construire les cas de test.
   const probe = await open("");
-  const D = await probe.page.evaluate(() => ({ C: B27.C.map(c => ({ n: c.n, v: c.v })), Q: B27.Q.map(q => q.lv), VQ: B27.VQ.map(q => q.lv), DOM: B27.DOM.map(d => ({ k: d.k, q: d.q })) }));
+  const D = await probe.page.evaluate(() => ({ C: B27.C.map(c => ({ n: c.n, v: c.v })), Q: B27.Q.map(q => q.lv), off: B27.Q.map(q => !!q.off), VQ: B27.VQ.map(q => q.lv), DOM: B27.DOM.map(d => ({ k: d.k, q: d.q })) }));
   await probe.close();
-  const nQ = D.Q.length, nV = D.VQ.length, lv1 = D.Q.map((l, k) => l === 1 ? k : -1).filter(k => k >= 0);
+  const nQ = D.Q.length, nV = D.VQ.length, lv1 = D.Q.map((l, k) => l === 1 && !D.off[k] ? k : -1).filter(k => k >= 0), on = D.Q.map((l, k) => D.off[k] ? -1 : k).filter(k => k >= 0);
   const mes = A => ({ b27: { v: 3, A: A.map(a => a === undefined ? "_" : a), W: Array(nQ).fill(1), M: 1, P: {} } });
 
   console.log("1. Chaque vue s'affiche sans erreur, sans réponse enregistrée");
@@ -44,10 +44,10 @@ const server = http.createServer((req, res) => {
   }
   { const t = await open("#res"); ok(/Pas encore de résultat/.test(await text(t.page, "#resbox")), "résultat mesures vide : « Pas encore de résultat »"); await t.close() }
   { const t = await open("#synth"); ok(/Il vous reste|Commencez/.test(await text(t.page, "#synthbox")), "bilan complet vide : renvoie vers les questionnaires"); await t.close() }
-  { const few = D.Q.map((l, k) => D.C.filter(c => c.v[k] != null).length).map((n, k) => n < 5 ? k : -1).filter(k => k >= 0);
+  { const few = on.filter(k => D.C.filter(c => c.v[k] != null).length < 5);
     ok(few.length === 0, "règle des 5 : chaque question a au moins 5 positions documentées", "questions " + few.join(", "));
     const all = D.DOM.flatMap(d => d.q).sort((a, b) => a - b);
-    ok(all.length === nQ && all.every((k, j) => k === j), "chaque question appartient à un seul grand sujet", JSON.stringify(all)) }
+    ok(JSON.stringify(all) === JSON.stringify(on), "chaque question du quiz appartient à un seul grand sujet (les questions retirées à aucun)", JSON.stringify(all)) }
 
   console.log("2. Réponses identiques à celles d'un candidat : il arrive premier, au maximum lissé");
   const X = D.C.reduce((a, c) => lv1.filter(k => c.v[k] != null).length > lv1.filter(k => a.v[k] != null).length ? c : a);
@@ -55,7 +55,7 @@ const server = http.createServer((req, res) => {
     const A = Array(nQ).fill(null); lv1.forEach(k => { if (X.v[k] != null) A[k] = X.v[k] });
     // Score par grand sujet : maximum = (G + 0,5) / (G + 1), G = nombre de grands sujets comparés.
     const n = lv1.filter(k => X.v[k] != null).length, G = new Set(lv1.filter(k => X.v[k] != null).map(k => D.DOM.find(d => d.q.includes(k)).k)).size, expect = Math.round(100 * (G + 0.5) / (G + 1));
-    const t = await open("#res", mes(A)), first = await text(t.page, ".podium .p1 .pn"), pct = await text(t.page, ".podium .p1 .step b");
+    const t = await open("#rescand", mes(A)), first = await text(t.page, ".podium .p1 .pn"), pct = await text(t.page, ".podium .p1 .step b");
     const sc = await t.page.evaluate(name => B27.score(B27.C.find(c => c.n === name)), X.n);
     ok(sc.pct === expect && sc.n === n, `${X.n} : ${sc.pct} % sur ${sc.n} réponses, ${G} grands sujets (attendu ${expect} %, jamais 100 %)`);
     ok(first === X.n || pct === expect + "%", `podium : premier = ${first} (${pct})`);
@@ -86,7 +86,7 @@ const server = http.createServer((req, res) => {
   console.log("3. Réponses opposées : le candidat sort du podium, sous 50 %");
   {
     const A = Array(nQ).fill(null); lv1.forEach(k => { if (X.v[k] != null && X.v[k] !== 0) A[k] = -X.v[k] });
-    const t = await open("#res", mes(A)), names = await t.page.$$eval(".podium .pn", e => e.map(x => x.textContent));
+    const t = await open("#rescand", mes(A)), names = await t.page.$$eval(".podium .pn", e => e.map(x => x.textContent));
     const sc = await t.page.evaluate(name => B27.score(B27.C.find(c => c.n === name)), X.n);
     ok(!names.includes(X.n) && sc.pct < 50, `${X.n} : ${sc.pct} %, hors podium`); await t.close();
   }
@@ -112,11 +112,9 @@ const server = http.createServer((req, res) => {
     const A = Array(nQ).fill(undefined); lv1.forEach(k => A[k] = 1);
     const t = await open("#quiz", mes(A));
     ok(/Version courte terminée/.test(await text(t.page, "#qbox")), "fin du niveau 1 : écran « Version courte terminée »");
-    ok(!!(await t.page.$("#prioQ")), "les priorités sont proposées avant le résultat");
-    await t.page.click("#prioQ summary"); await t.page.click('#prioQ button[data-x="2"]');
-    ok(/priorités comptant double/.test(await text(t.page, "#resbox .note")), "une priorité réglée avant le résultat est prise en compte");
+    ok(!!(await t.page.$('#qbox a[href="#priorites"]')), "fin de niveau : lien vers les priorités");
     await t.page.click("#lvup"); await t.page.waitForTimeout(200);
-    const meta = await text(t.page, "#qbox .qmeta"), n2 = D.Q.filter(l => l <= 2).length;
+    const meta = await text(t.page, "#qbox .qmeta"), n2 = on.filter(k => D.Q[k] <= 2).length;
     ok(meta.includes(`${lv1.length + 1}/${n2}`), `« 2 minutes de plus » ouvre la question ${lv1.length + 1}/${n2}`, meta);
     ok(t.errors.length === 0, "aucune erreur", t.errors.join(" | ")); await t.close();
     // Ancien format (avant le 9/12/2026) : questions jamais vues enregistrées null. Le niveau suivant doit quand même les poser.
@@ -136,6 +134,15 @@ const server = http.createServer((req, res) => {
     ok(saved[lv1[2]] === null && saved.filter(a => a === "_").length === nQ - lv1.length, "enregistré : passée = null, jamais vue = \"_\"");
     await p3.click("#lvup"); await p3.waitForTimeout(200);
     ok(!!(await p3.$("#qbox .qmeta")), "après rechargement, « 2 minutes de plus » pose les nouvelles questions"); await t3.close();
+    // Niveau Complet après Approfondi : seules les questions sans réponse sont posées, aucune n'est reposée.
+    const A4 = Array(nQ).fill(undefined); on.filter(k => D.Q[k] <= 2).forEach(k => A4[k] = 1);
+    const t4 = await open("#quiz", { b27: { ...mes(A4).b27, M: 2 } });
+    await t4.page.click("#lvup"); await t4.page.waitForTimeout(200);
+    const seen = [], n3 = on.filter(k => D.Q[k] === 3).length;
+    for (let j = 0; j < 40 && await t4.page.$("#qbox .opt"); j++) { seen.push(await text(t4.page, "#qbox .qmeta")); await t4.page.locator("#qbox .opt").nth(j % 5).click(); await t4.page.waitForTimeout(260) }
+    const n4 = on.length;
+    ok(seen.length === n3 && seen.every((m, j) => m.startsWith(`${n4 - n3 + j + 1}/${n4}`)), `niveau Complet : ${n3} nouvelles questions, numérotées à la suite, aucune reposée`, seen.join(" | "));
+    ok(/Questionnaire terminé/.test(await text(t4.page, "#qbox")), "puis l'écran de fin"); await t4.close();
   }
 
   console.log("7. Bilan complet : moyenne des deux scores, profil avant les noms");
@@ -143,7 +150,7 @@ const server = http.createServer((req, res) => {
     const A = Array(nQ).fill(null); lv1.forEach((k, j) => A[k] = [2, -1, 1, -2, 0][j % 5]);
     const VA = Array(nV).fill(null); D.VQ.forEach((l, k) => { if (l === 1) VA[k] = [1, 2, -1, 0, -2][k % 5] });
     const st = { ...mes(A), b27v: { A: VA, M: 1 } };
-    const t = await open("#synth", st);
+    const t = await open("#scand", st);
     const rows = await t.page.$$eval("#synthbox .why li", e => e.map(x => x.innerText.replace(/\s+/g, " ")));
     const pcts = await t.page.$$eval("#synthbox .podium .step b", e => e.map(x => parseInt(x.textContent)));
     const good = rows.length === 3 && rows.every((r, k) => { const m = r.match(/Valeurs (\d+) % · mesures (\d+) %/); return m && Math.round((+m[1] + +m[2]) / 2) === pcts[k] });
@@ -152,7 +159,16 @@ const server = http.createServer((req, res) => {
     await t.close();
     const t2 = await open("#vres", st), box = await t2.page.$eval("#vresbox", e => e.innerHTML);
     ok(box.indexOf("plead") > -1 && box.indexOf("plead") < box.indexOf("podium"), "résultat valeurs : la phrase de profil vient avant le podium");
+    ok(!(await t2.page.$eval("#vcand", e => e.open)) && await t2.page.$eval("#vresdeep", e => e.hidden), "résultat valeurs : les candidat·e·s restent cachés tant qu'on ne les demande pas");
+    await t2.page.click("#vcand summary"); await t2.page.waitForTimeout(100);
+    ok(await t2.page.$eval("#vcand", e => e.open) && !(await t2.page.$eval("#vresdeep", e => e.hidden)), "un clic les affiche (podium et détail)");
     await t2.close();
+    const t3 = await open("#res", st);
+    ok(/Votre bilan sur les mesures/.test(await text(t3.page, "#resbox h2")) && !(await t3.page.$eval("#rescand", e => e.open)), "résultat mesures : bilan personnel d'abord, candidats sur demande");
+    await t3.close();
+    const t4 = await open("#synth", st);
+    ok(!(await t4.page.$eval("#scand", e => e.open)) && /Votre bilan/.test(await text(t4.page, "#synthbox h2")), "bilan complet : bilan personnel d'abord, top 3 sur demande");
+    await t4.close();
   }
 
   console.log("8. Cohérence des chiffres : pas de verdict d'ensemble sous 2 mesures");
@@ -167,9 +183,11 @@ const server = http.createServer((req, res) => {
     const t = await open("");
     await t.page.click(".choice.main");
     for (let k = 0; k < nV; k++) { const o = await t.page.$("#vbox .opt"); if (!o) break; await t.page.locator("#vbox .opt").nth(k % 5).click(); await t.page.waitForTimeout(240) }
-    await t.page.click("#vbox a.btn"); await t.page.click("#vresbox .next a.btn");
+    await t.page.click("#vbox a.btn"); await t.page.click("#vresbox .next a.btn"); await t.page.waitForTimeout(150);
+    ok(/vos priorités/.test(await text(t.page, "#pribox .lab")), "après les valeurs : l'étape des priorités");
+    await t.page.click("#pribox .next a.btn");
     for (let k = 0; k < nQ; k++) { const o = await t.page.$("#qbox .opt"); if (!o) break; await t.page.locator("#qbox .opt").nth((k * 2) % 5).click(); await t.page.waitForTimeout(240) }
-    await t.page.click("#qbox a.btn"); await t.page.click("#resbox .next a.btn"); await t.page.waitForTimeout(300);
+    await t.page.click("#qbox a.btn"); await t.page.click("#rescand summary"); await t.page.click("#rescand .next a.btn"); await t.page.waitForTimeout(300);
     const out = t.reqs.filter(r => r.method() !== "GET" || !r.url().startsWith(BASE) || new URL(r.url()).search);
     ok(out.length === 0, "aucune requête sortante, aucun paramètre dans les adresses", out.map(r => r.method() + " " + r.url()).join(" | "));
     ok(t.errors.length === 0, "aucune erreur pendant le parcours", t.errors.join(" | ")); await t.close();
@@ -193,6 +211,36 @@ const server = http.createServer((req, res) => {
     ok(sc === docd, `le score ne compte que les questions des sujets choisis (${sc})`);
     const p2 = await t.page.context().newPage(); await p2.goto(BASE + "#comparer"); await p2.waitForTimeout(300);
     ok(/Mes sujets/.test(await p2.$eval('#lvl2 button[aria-pressed="true"]', e => e.innerText)), "après rechargement, le tableau comparatif reste sur « Mes sujets »");
+    ok(t.errors.length === 0, "aucune erreur", t.errors.join(" | ")); await t.close();
+  }
+
+  console.log("11. Priorités : des points à répartir, avant les mesures");
+  {
+    const t = await open("#priorites", mes(Array(nQ).fill(undefined)));
+    ok(/0\s*point à répartir/.test(await text(t.page, ".pbud")), "au départ : tous les sujets « Normal », 0 point à répartir", await text(t.page, ".pbud"));
+    const la = D.DOM.find(d => d.k === "la").q, before = await t.page.evaluate(() => B27.SUB().length);
+    await t.page.click('#pribox [data-d="la"][data-x="2"]', { force: true });
+    ok(/Plus de point/.test(await text(t.page, ".pmsg")) && await t.page.evaluate(() => !JSON.parse(localStorage.getItem("b27")||"{}").P?.la), "impossible de rendre un sujet prioritaire sans en rendre un autre secondaire");
+    await t.page.click('#pribox [data-d="lo"][data-x="0"]'); await t.page.click('#pribox [data-d="la"][data-x="2"]');
+    const saved = await t.page.evaluate(() => JSON.parse(localStorage.getItem("b27")).P), sub = await t.page.evaluate(() => B27.SUB());
+    ok(saved.la === 2 && saved.lo === 0 && /0\s*point/.test(await text(t.page, ".pbud")), "Logement secondaire, Laïcité prioritaire : enregistré", JSON.stringify(saved));
+    ok(la.every(k => sub.includes(k)) && sub.length === before + la.filter(k => D.Q[k] > 1).length, "toutes les questions du sujet prioritaire s'ajoutent au questionnaire", `${before} → ${sub.length}`);
+    await t.page.click("#pribox .next a.btn"); await t.page.waitForTimeout(200);
+    ok(/vos priorités \(laïcité et religions\)|Vos priorités \(laïcité et religions\)/i.test(await text(t.page, "#qnote")), "le quiz rappelle les priorités", await text(t.page, "#qnote"));
+    ok(t.errors.length === 0, "aucune erreur", t.errors.join(" | ")); await t.close();
+    // Ancien format : « secondaire » = 0,5 devient 0 point
+    const t2 = await open("#priorites", { b27: { ...mes(Array(nQ).fill(undefined)).b27, P: { tr: 0.5, ec: 2 } } });
+    ok(await t2.page.$eval('#pribox [data-d="tr"][data-x="0"]', e => e.getAttribute("aria-pressed") === "true") && await t2.page.$eval('#pribox [data-d="ec"][data-x="2"]', e => e.getAttribute("aria-pressed") === "true"), "ancien format : secondaire (0,5) lu comme 0 point, prioritaire gardé");
+    await t2.close();
+  }
+
+  console.log("12. Quiz valeurs : affirmations remplacées le 11/12/2026");
+  {
+    const VA = Array(nV).fill(1);
+    const t = await open("#valeurs", { b27v: { A: VA, M: 2 } });
+    const left = await t.page.evaluate(() => JSON.parse(localStorage.getItem("b27v") || "null"));
+    const meta = await text(t.page, "#vbox .qmeta");
+    ok(meta.startsWith("15/"), "ancien format : les affirmations remplacées sont reposées (première : 15)", meta);
     ok(t.errors.length === 0, "aucune erreur", t.errors.join(" | ")); await t.close();
   }
 
