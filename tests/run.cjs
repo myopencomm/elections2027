@@ -244,6 +244,30 @@ const server = http.createServer((req, res) => {
     ok(t.errors.length === 0, "aucune erreur", t.errors.join(" | ")); await t.close();
   }
 
+  console.log("13. Transition : la question suivante arrive vierge (aucune réponse mise en avant)");
+  {
+    // Le survol est forcé sur la réponse placée là où l'on vient de cliquer (comme le fait un iPhone, où il reste collé sous le doigt).
+    const hoverTest = async (p, ctx) => {
+      const cdp = await ctx.newCDPSession(p); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
+      const { root } = await cdp.send("DOM.getDocument"), { nodeIds } = await cdp.send("DOM.querySelectorAll", { nodeId: root.nodeId, selector: "#qbox .opt" });
+      await cdp.send("CSS.forcePseudoState", { nodeId: nodeIds[4], forcedPseudoClasses: ["hover"] }); await p.waitForTimeout(300);
+      return p.$$eval("#qbox .opt", e => e.map(x => getComputedStyle(x).borderColor + (x.classList.contains("on") ? " on" : "")));
+    };
+    const t = await open("#quiz", mes(Array(nQ).fill(undefined))), ctx1 = t.page.context();
+    await t.page.locator("#qbox .opt").nth(4).click(); await t.page.waitForTimeout(600);
+    const b1 = await hoverTest(t.page, ctx1);
+    ok((await text(t.page, "#qbox .qmeta")).startsWith("02/") && new Set(b1).size === 1 && !b1.some(x => x.endsWith(" on")), "souris immobile : la réponse sous la souris n'est pas surlignée sur la question suivante", b1.join(" | "));
+    await t.page.locator("#qbox .opt").nth(0).hover(); await t.page.waitForTimeout(100);
+    ok(new Set(await hoverTest(t.page, ctx1)).size === 2, "dès que la souris bouge, le survol revient");
+    await t.close();
+    const ctx = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
+    await p.goto(BASE + "#quiz"); await p.waitForTimeout(300);
+    await p.locator("#qbox .opt").nth(4).tap(); await p.waitForTimeout(600);
+    const b2 = await hoverTest(p, ctx);
+    ok(new Set(b2).size === 1 && !b2.some(x => x.endsWith(" on")), "écran tactile : aucun effet de survol, la question suivante est vierge", b2.join(" | "));
+    await ctx.close();
+  }
+
   await browser.close(); server.close();
   console.log(`\n${passes} réussis, ${fails} échec${fails > 1 ? "s" : ""}`);
   process.exit(fails ? 1 : 0);

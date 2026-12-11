@@ -127,7 +127,9 @@ h1:focus,h2:focus{outline:none}
 .qctx{color:var(--mute);margin:0 0 22px;font-size:17px}
 .opts{display:grid;gap:8px}
 .opt{min-height:50px;text-align:left;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500;font-size:16px;display:flex;align-items:center;gap:12px;transition:border-color .2s,background .2s,transform .2s}
-.opt:hover{border-color:var(--ink);transform:translateX(3px)}.opt.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+@media (hover:hover) and (pointer:fine){.quiz:not(.fresh) .opt:hover{border-color:var(--ink);transform:translateX(3px)}}
+.quiz.qin>*{animation:qin .26s ease both}@keyframes qin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.opt.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .dot{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid currentColor}
 .qfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
 .star{min-height:44px;border-radius:8px;border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;color:var(--ink);padding:8px 14px}
@@ -1008,14 +1010,19 @@ function renderQ(){
  <div class="qfoot"><button class="star${W[k]>1?" on":""}" id="st" aria-pressed="${W[k]>1}">${W[k]>1?"★ Ça compte beaucoup":"☆ Ça compte beaucoup pour moi"}</button><span class="sp"></span>
  ${i>0?'<button class="link" id="pv">← Précédente</button>':""}<button class="link" id="sk">Passer</button></div>
  <p class="hint">« Sans avis » compte comme une position au milieu ; « Passer » retire la question du calcul. ★ : la question compte 1 point de plus dans votre résultat.</p>`;
- qbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A[k]=+b.dataset.v;save();urne();next()});
+ qbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick(qbox,b);A[k]=+b.dataset.v;save();urne();next()});fresh(qbox);
  document.getElementById("st").onclick=()=>{W[k]=W[k]>1?1:2;save();renderQ()};
- const pv=document.getElementById("pv");if(pv)pv.onclick=()=>{i--;renderQ()};
+ const pv=document.getElementById("pv");if(pv)pv.onclick=()=>{i--;renderQ();slide(qbox)};
  document.getElementById("sk").onclick=()=>{A[k]=null;save();urne();next()};
 }
 // Suivante : la prochaine question sans réponse, après la question en cours, sinon la première restée sans réponse. Une question déjà répondue n'est pas reposée.
 function nextOpen(S,ans,from){for(let j=from+1;j<S.length;j++)if(ans[S[j]]===undefined)return j;return S.findIndex(k=>ans[k]===undefined)}
-function next(){setTimeout(()=>{const S=SUB(),j=nextOpen(S,A,i);if(j>=0){i=j;renderQ()}else{i=S.length-1;results(M<3);if(M===3)go("res")}},220)}
+// Transition entre deux questions : la réponse cliquée se remplit, la question suivante apparaît en fondu, sans aucune réponse mise en avant
+// (pas d'effet de survol tant que la souris n'a pas bougé ; aucun sur un écran tactile, où le survol reste collé sous le doigt).
+function pick(box,b){box.querySelectorAll(".opt").forEach(o=>{const on=o===b;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)})}
+function fresh(box){box.classList.add("fresh");box.addEventListener("mousemove",()=>box.classList.remove("fresh"),{once:true})}
+function slide(box){box.classList.remove("qin");void box.offsetWidth;box.classList.add("qin");clearTimeout(box._qin);box._qin=setTimeout(()=>box.classList.remove("qin"),320);if(box.contains(document.activeElement))document.activeElement.blur()}
+function next(){setTimeout(()=>{const S=SUB(),j=nextOpen(S,A,i);if(j>=0){i=j;renderQ();slide(qbox)}else{i=S.length-1;results(M<3);if(M===3)go("res")}},220)}
 
 function score(c){const g={};let n=0;SUB().forEach(k=>{const a=A[k],p=c.v[k];if(a==null||p==null)return;const d=domOf(k).k,x=W[k]>1?2:1;g[d]=g[d]||[0,0];g[d][0]+=x*(1-Math.abs(a-p)/4);g[d][1]+=x;n++});let s=0,w=0;for(const d in g){const pw=PRIO(d);s+=pw*g[d][0]/g[d][1];w+=pw}return{pct:Math.round(100*(s+0.5)/(w+1)),n,dn:Object.keys(g).length}}
 
@@ -1195,11 +1202,11 @@ function vRender(){
  <div class="opts" role="radiogroup" aria-label="Votre avis">${L.map((l,j)=>`<button class="opt${VA[k]===j-2?" on":""}" role="radio" aria-checked="${VA[k]===j-2}" data-v="${j-2}">${scale(j)}${l}</button>`).join("")}</div>
  <div class="qfoot"><span class="sp"></span>${vi>0?'<button class="link" id="vpv">← Précédente</button>':""}<button class="link" id="vsk">Passer</button></div>
  <p class="hint">« Sans avis » compte comme une position au milieu ; « Passer » retire l'affirmation du calcul.</p>`;
- vbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{VA[k]=+b.dataset.v;vsave();vNext()});
- const pv=document.getElementById("vpv");if(pv)pv.onclick=()=>{vi--;vRender()};
+ vbox.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick(vbox,b);VA[k]=+b.dataset.v;vsave();vNext()});fresh(vbox);
+ const pv=document.getElementById("vpv");if(pv)pv.onclick=()=>{vi--;vRender();slide(vbox)};
  document.getElementById("vsk").onclick=()=>{VA[k]=null;vsave();vNext()};
 }
-function vNext(){setTimeout(()=>{const S=VSUB(),j=nextOpen(S,VA,vi);if(j>=0){vi=j;vRender()}else{vi=S.length-1;vEnd(VM<2);if(VM===2)go("vres")}},220)}
+function vNext(){setTimeout(()=>{const S=VSUB(),j=nextOpen(S,VA,vi);if(j>=0){vi=j;vRender();slide(vbox)}else{vi=S.length-1;vEnd(VM<2);if(VM===2)go("vres")}},220)}
 const pos=v=>`${((v+2)/4)*100}%`;
 function vRank(U){return C.map(c=>{const ca=cAxis(c);let s=0,w=0;AX.forEach((_,k)=>{if(U[k]==null||ca[k]==null)return;s+=1-Math.abs(U[k]-ca[k])/4;w++});return{c,ca,n:w,pct:Math.round(100*(s+0.5)/(w+1))}}).sort((a,b)=>b.pct-a.pct||b.n-a.n)}
 function vDone(){return uAxis().filter(u=>u!=null).length>=3}
