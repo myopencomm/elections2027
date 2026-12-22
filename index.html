@@ -84,10 +84,8 @@ h1:focus,h2:focus{outline:none}
 .speed .blk{animation:fade 1.6s ease both}
 .speed .pg{opacity:.13;transition:opacity .6s,fill .6s}.speed .pg.on{opacity:1}
 @keyframes grow{from{transform:scaleX(0)}}@keyframes fade{from{opacity:0}}
-.hwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px 48px;align-items:end;max-width:1240px;width:100%;margin:0 auto}
 .hero h1{font-size:clamp(42px,6.3vw,94px);letter-spacing:-.05em;line-height:.95}
 .hero h1 span{display:block}
-.hside p{font-size:clamp(17px,1.55vw,21px);line-height:1.4;margin:0 0 20px;max-width:34ch}
 .hbtn{display:flex;gap:10px;flex-wrap:wrap}
 .hmeta{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;border-top:1px solid var(--line);margin:clamp(28px,4vw,52px) auto 0;padding:16px 0 22px;font-size:13px;max-width:1240px;width:100%}
 .hmeta b{color:var(--red);font-weight:600}
@@ -98,18 +96,25 @@ h1:focus,h2:focus{outline:none}
 .choice span{font-size:14px;color:var(--mute);line-height:1.4}
 .choice.main{background:var(--fr-red);box-shadow:none;color:#fff}.choice.main span{color:rgba(255,255,255,.9)}
 .resume{font-size:14px;margin:14px 0 0!important;color:var(--mute)}.resume a{color:var(--ink)}
-@media(max-width:760px){.hwrap{grid-template-columns:1fr}.hero{min-height:auto}}
+/* Le message et le bouton d'abord, à gauche ; les lignes à droite ; les deux autres entrées en dessous. */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:1fr auto auto;column-gap:clamp(28px,4vw,72px);max-width:calc(1240px + 8vw);margin-inline:auto}
+.hmain{grid-column:1;grid-row:1;align-self:center;padding:clamp(20px,4vh,56px) 0}
+.hero h1{font-size:clamp(40px,4.5vw,66px)}
+.hmain>p{font-size:clamp(17px,1.4vw,20px);line-height:1.45;max-width:46ch;margin:clamp(14px,2.4vh,24px) 0}
+.hmain .choice.main{max-width:560px;padding:20px 24px}.hmain .choice.main b{font-size:clamp(22px,2.2vw,28px)}
+.hero .speed{grid-column:2;grid-row:1;align-self:center;height:min(52vh,460px);max-height:none;min-height:0;margin:0}
+.hero .choices{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:14px}.hero .hmeta{grid-column:1/-1;margin-top:clamp(18px,3vh,32px)}
+@media(max-width:760px){.hero{display:flex;min-height:auto}.hero .speed{flex:none;height:84px;margin-top:10px}.hmain{align-self:stretch;padding:20px 0 12px}.hero .choices{grid-template-columns:1fr;gap:10px}}
 </style>
 <section class="hero" id="haut" data-view="accueil">
-<svg class="speed" id="speed" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lignes bleues, blanches et rouges ; une ligne crème s'allume à chaque réponse au quiz"></svg>
-<div class="hwrap">
-<h1 class="rv"><span>Quel programme 2027</span><span>vous <em>ressemble&nbsp;?</em></span></h1>
-<div class="hside rv">
+<svg class="speed" id="speed" viewBox="0 0 1200 500" preserveAspectRatio="none" role="img" aria-label="Lignes bleues, blanches et rouges ; une ligne crème s'allume à chaque réponse au quiz"></svg>
+<div class="hmain rv">
+<h1><span>Quel programme 2027</span><span>vous <em>ressemble&nbsp;?</em></span></h1>
 <p>Quelques affirmations simples, et vous voyez quels programmes sont les plus proches de vos idées, sources à l'appui. Gratuit, sans inscription : vos réponses restent sur votre appareil.</p>
-<div class="choices"><a class="choice main" href="#valeurs"><b>Faire le questionnaire</b><span>D'abord vos valeurs (13 affirmations, 2 minutes), puis vos priorités, puis 10 mesures : retraites, impôts, immigration, nucléaire, Ukraine…</span></a><a class="choice" href="#sujets"><b>Choisir mes sujets</b><span>Pour prendre le temps : vous choisissez les thèmes (retraites, écologie, laïcité…) et répondez à toutes leurs questions.</span></a><a class="choice" href="#comparer"><b>Étudier les candidat·e·s</b><span>Les 11 programmes comparés sujet par sujet, et les votes à l'Assemblée.</span></a></div>
+<a class="choice main" href="#valeurs"><b>Faire le questionnaire</b><span>D'abord vos valeurs (13 affirmations, 2 minutes), puis vos priorités, puis 10 mesures : retraites, impôts, immigration, nucléaire, Ukraine…</span></a>
 <p class="resume" id="resume" hidden></p>
 </div>
-</div>
+<div class="choices rv"><a class="choice" href="#sujets"><b>Choisir mes sujets</b><span>Pour prendre le temps : vous choisissez les thèmes (retraites, écologie, laïcité…) et répondez à toutes leurs questions.</span></a><a class="choice" href="#comparer"><b>Étudier les candidat·e·s</b><span>Les 11 programmes comparés sujet par sujet, et les votes à l'Assemblée.</span></a></div>
 <div class="hmeta"><span>Données mises à jour le <span class="maj"></span> · non partisan · <a href="#confidentialite" style="color:inherit">vos réponses restent dans votre navigateur</a></span><span><b>//</b> <a href="#methode" style="color:inherit">comment ça marche</a></span><span id="cnt" hidden></span></div>
 </section>
 
