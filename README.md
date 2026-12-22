@@ -6,7 +6,7 @@ Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte cr�
 
 ## Structure (index.html)
 
-- `Q` : les 34 affirmations du quiz programmes (texte, thème, contexte), dont 33 posées : la 24 (« retraite à 60 ans ») est retirée le 11/12/2026 (`off:1`, trop proche de la 0, retour de Maxence) ; ses données restent pour garder les indices. `lv` = niveau (1 Essentiel = 10, 2 Approfondi = 22, 3 Complet = 33) et `d` (« En savoir plus » : définition, état du droit, chiffres sourcés). Une question n'entre dans le quiz que si au moins 5 des 11 candidat·e·s ont une position documentée.
+- `Q` : les 34 affirmations du quiz programmes (texte, thème, contexte), dont 33 posées : la 24 (« retraite à 60 ans ») est retirée le 11/12/2026 (`off:1`, trop proche de la 0, retour de Maxence) ; ses données restent pour garder les indices. `lv` = niveau (1 Essentiel = 10, 2 Approfondi = 22, 3 Complet = 33) et `d` (« En savoir plus » : définition, état du droit, chiffres sourcés). Une question n'entre dans le quiz que si au moins 5 des 12 candidat·e·s ont une position documentée.
 - `CALL` : les candidat·e·s suivis ; `C` = ceux comparés dans le quiz (sans `out`). `v` = positions sur les 34 questions, de -2 (contre) à +2 (pour), `null` = non documenté (ignoré dans le score). Le 9/12/2026 : la question 9 (« l'écologie doit primer », qui mélangeait pesticides, avion et voitures) devient « réduire fortement l'usage des pesticides » ; ajout de la retraite à 60 ans (24), de la capitalisation (25), des voitures thermiques en 2035 (26) et de l'interdiction des Frères musulmans et des réseaux islamistes (27). Le même jour, d'après la liste de questions de Maxence : les questions 4, 5, 13, 15 et 17 portent désormais sur une seule mesure précise (peines planchers pour les récidivistes, défense européenne commune, moratoire éolien, budget de la défense à 3 % du PIB, SMIC à 1 600 € net) et 6 questions sont ajoutées (28 proportionnelle, 29 aide à mourir, 30 cannabis, 31 reconnaissance faciale, 32 ZFE, 33 encadrement des loyers). Positions relevées sur les programmes officiels, sinon sur la fiche presidentielle-france.fr du candidat (lien `f`). « Position neutre » sur ce site = non documenté (`null`). `out` + `ou` : candidat·e encore déclaré·e mais retiré·e du quiz, avec la raison et la source (aucun à ce jour ; Tondelier l'était du 30/11 au 13/12/2026, puis a été enlevée de `CALL`, `MAT`, `COH`, `ALL` et `PH` après le vote des Écologistes).
 - `SRC` : pour chaque candidat·e et chaque sujet, l'extrait du programme et son lien (relevé le 6/12/2026 sur les pages officielles, revu le 11/12/2026 : ajout de l'uniforme pour Attal ; revu le 22/12/2026 : laïcité ajoutée pour Attal, déserts médicaux de Dupont-Aignan passé de +1 à 0, liens pcf.fr morts remplacés par leur archive), affiché dans le tableau comparatif (« Voir le détail »).
   Liens : `s` site officiel, `g` programme, `f` source des positions, `q`/`qs`/`qu` citation, source et URL, `qk` 1 = vraie citation, 0 = extrait de programme ou position affichée.
@@ -56,13 +56,16 @@ Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte cr�
 
 ## À faire
 
+- **Dates du scrutin** : décision attendue (18 avril / 2 mai ou 11 / 25 avril 2027). Dès qu'elle tombe : page `#voter`, section période électorale et `RESERVE` dans votes.py.
+- Questions traitées par d'autres sites et absentes ici : État de Palestine, vote blanc, vote à 16 ans, AME, voile des mineures, OTAN, Parcoursup, autoroutes, audiovisuel public.
+
 - Uniforme (Attal) : la page a disparu de son site entre le 11 et le 22/12/2026 ; position conservée et signalée (5e élément de `SRC`), notée dans « Suivi des changements » (`#suivi`, section méthode) ; confirmer si la mesure est abandonnée. Toute position modifiée doit être ajoutée à ce suivi.
 - Réseaux sociaux : remplacer la source secondaire (kohenavocats.com) pour Lisnard, Zemmour et Dupont-Aignan ; chercher Roussel et Arthaud.
 - Cohérence : compléter les candidat·e·s « pas assez de données » (Glucksmann, Dupont-Aignan, Zemmour) quand leurs programmes seront chiffrés ; vérifier par une source primaire le chiffre franceinfo de Retailleau (40 000 places) et l'interview franceinfo d'Arthaud (22/05/2026).
 
 - Vérifier chaque position avec les programmes officiels 2027 dès leur publication (Le Pen, Zemmour, Roussel, Dupont-Aignan, Lisnard…).
 - Vérifier les fiches douteuses du site tiers (Roussel sur l'immigration, Glucksmann sur l'OTAN).
-- Ajouter Villepin et Bertrand au quiz quand leurs positions seront publiques.
+- Villepin ajouté le 22/12/2026 (11 mesures sur 33 documentées) : compléter immigration, chômage, SMIC, fin de vie… ; ajouter Bertrand quand ses positions seront publiques.
 - Droite et centre : la primaire de janvier 2027 n'aura pas lieu selon Attal (14/12/2026) ; suivre les retraits et ralliements (Attal, Retailleau, Lisnard, Philippe).
 - Le Pen : pourvoi examiné le 4 mars 2027 (QPC non transmises le 16/12/2026) ; mettre à jour `x` après la décision.
 - Lassalle : listé déclaré par presidentielle-france.fr, mais « pourrait être candidat » selon d'autres sources (cagnotte pour tester sa candidature) ; à confirmer.

@@ -38,7 +38,7 @@ const server = http.createServer((req, res) => {
   const mes = A => ({ b27: { v: 3, A: A.map(a => a === undefined ? "_" : a), W: Array(nQ).fill(1), M: 1, P: {} } });
 
   console.log("1. Chaque vue s'affiche sans erreur, sans réponse enregistrée");
-  for (const h of ["", "#valeurs", "#vres", "#quiz", "#res", "#synth", "#bilan", "#comparer", "#votes", "#candidats", "#methode", "#mentions-legales"]) {
+  for (const h of ["", "#valeurs", "#vres", "#quiz", "#res", "#synth", "#bilan", "#comparer", "#votes", "#candidats", "#voter", "#methode", "#mentions-legales"]) {
     const t = await open(h), v = await visible(t.page);
     ok(t.errors.length === 0 && v.split(",").filter(Boolean).length >= 1, `vue ${h || "accueil"} (${v})`, t.errors.join(" | ")); await t.close();
   }
