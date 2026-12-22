@@ -268,6 +268,27 @@ const server = http.createServer((req, res) => {
     await ctx.close();
   }
 
+  console.log("14. Recherche par thème dans le comparatif");
+  {
+    const t = await open("#comparer"), p = t.page, rows = () => p.$$eval("#ctab .qrow .rowbtn>b, #ctab .xrow td:first-child>b", e => e.map(x => x.textContent));
+    const nAll = (await rows()).length;
+    for (const [q, want, first] of [["retraites", ["Retraites", "Capitalisation"], 1], ["Impots", ["Impôts", "Héritage"], 1], ["IA", ["Intelligence artificielle"]], ["réseaux sociaux", ["Réseaux sociaux"], 1], ["  écologie ", ["Pesticides", "Éoliennes", "Voitures thermiques"]], ["les médecins", ["Santé"], 1], ["loyer", ["Loyers"], 1]]) {
+      await p.fill("#thq", q); const r = await rows();
+      ok(want.every(w => r.includes(w)) && r.length < nAll && (!first || r[0] === want[0]), `« ${q} » trouve ${want.join(", ")}`, r.join(", "));
+    }
+    await p.fill("#thq", "ia"); ok((await rows()).every(x => ["Intelligence artificielle", "Reconnaissance faciale"].includes(x)), "« ia » ne trouve pas les mots qui contiennent seulement ces lettres", (await rows()).join(", "));
+    await p.fill("#thq", "glyphosate"); ok((await rows()).includes("Pesticides"), "mot précis : la mesure est trouvée");
+    await p.fill("#thq", "zzzz"); ok((await rows()).length === 0 && /Aucun sujet/.test(await text(p, "#divinfo")), "aucun résultat : un message l'explique");
+    await p.fill("#thq", "<img src=x onerror=window.X=1>"); ok(await p.evaluate(() => !window.X), "texte tapé jamais interprété comme du code");
+    await p.fill("#thq", ""); ok((await rows()).length === nAll, "recherche vidée : tout le tableau revient");
+    await p.click("#thsug button >> text=Logement"); ok((await rows()).includes("Loyers") && await p.inputValue("#thq") === "Logement", "un thème proposé lance la recherche");
+    const bad = await p.evaluate(() => B27.XT.flatMap(o => Object.entries(o.p).filter(([n, s]) => !B27.C.some(c => c.n === n) || !/^https:/.test(s[1])).map(([n]) => o.id + " " + n)));
+    ok(!bad.length, "thèmes hors quiz : chaque position a un candidat du quiz et un lien", bad.join(", "));
+    const miss = await p.evaluate(() => B27.Q.map((q, k) => !q.off && !B27.KW[k] ? k : -1).filter(k => k >= 0));
+    ok(!miss.length, "chaque question a des mots-clés de recherche", miss.join(", "));
+    ok(!t.errors.length, "aucune erreur", t.errors.join(" | ")); await t.close();
+  }
+
   await browser.close(); server.close();
   console.log(`\n${passes} réussis, ${fails} échec${fails > 1 ? "s" : ""}`);
   process.exit(fails ? 1 : 0);
