@@ -56,7 +56,7 @@ Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte cr�
 
 ## À faire
 
-- Uniforme (Attal) : la page a disparu de son site entre le 11 et le 22/12/2026 ; confirmer si la mesure est abandonnée.
+- Uniforme (Attal) : la page a disparu de son site entre le 11 et le 22/12/2026 ; position conservée et signalée (5e élément de `SRC`), notée dans « Suivi des changements » (`#suivi`, section méthode) ; confirmer si la mesure est abandonnée. Toute position modifiée doit être ajoutée à ce suivi.
 - Réseaux sociaux : remplacer la source secondaire (kohenavocats.com) pour Lisnard, Zemmour et Dupont-Aignan ; chercher Roussel et Arthaud.
 - Cohérence : compléter les candidat·e·s « pas assez de données » (Glucksmann, Dupont-Aignan, Zemmour) quand leurs programmes seront chiffrés ; vérifier par une source primaire le chiffre franceinfo de Retailleau (40 000 places) et l'interview franceinfo d'Arthaud (22/05/2026).
 

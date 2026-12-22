@@ -278,6 +278,7 @@ const server = http.createServer((req, res) => {
     }
     await p.fill("#thq", "ia"); ok((await rows()).every(x => ["Intelligence artificielle", "Reconnaissance faciale"].includes(x)), "« ia » ne trouve pas les mots qui contiennent seulement ces lettres", (await rows()).join(", "));
     await p.fill("#thq", "glyphosate"); ok((await rows()).includes("Pesticides"), "mot précis : la mesure est trouvée");
+    await p.click("#selall"); await p.fill("#thq", "uniforme"); ok(/page retirée de son site/.test(await text(p, "#ctab")), "page retirée par un candidat : signalée dans le tableau");
     await p.fill("#thq", "zzzz"); ok((await rows()).length === 0 && /Aucun sujet/.test(await text(p, "#divinfo")), "aucun résultat : un message l'explique");
     await p.fill("#thq", "<img src=x onerror=window.X=1>"); ok(await p.evaluate(() => !window.X), "texte tapé jamais interprété comme du code");
     await p.fill("#thq", ""); ok((await rows()).length === nAll, "recherche vidée : tout le tableau revient");
