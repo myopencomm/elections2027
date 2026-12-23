@@ -27,8 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CFG = os.path.join(HERE, "votes.json")
 # Veille et jour de chaque tour de la présidentielle (outre-mer compris) : aucune mise à jour du site
-# Les deux calendriers possibles : 18 avril / 2 mai, ou 11 / 25 avril (décision attendue au 22/12/2026).
-RESERVE = {"2027-04-09", "2027-04-10", "2027-04-11", "2027-04-23", "2027-04-24", "2027-04-25", "2027-04-16", "2027-04-17", "2027-04-18", "2027-04-30", "2027-05-01", "2027-05-02"}
+# 11 et 25 avril 2027 (annonce de l'Élysée, 23/12/2026).
+RESERVE = {"2027-04-09", "2027-04-10", "2027-04-11", "2027-04-23", "2027-04-24", "2027-04-25"}
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 # Mots qui rattachent un scrutin à un sujet du quiz (numéro de question de Q dans index.html)
