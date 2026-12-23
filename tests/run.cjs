@@ -35,10 +35,10 @@ const server = http.createServer((req, res) => {
   const D = await probe.page.evaluate(() => ({ C: B27.C.map(c => ({ n: c.n, v: c.v })), Q: B27.Q.map(q => q.lv), off: B27.Q.map(q => !!q.off), VQ: B27.VQ.map(q => q.lv), DOM: B27.DOM.map(d => ({ k: d.k, q: d.q })) }));
   await probe.close();
   const nQ = D.Q.length, nV = D.VQ.length, lv1 = D.Q.map((l, k) => l === 1 && !D.off[k] ? k : -1).filter(k => k >= 0), on = D.Q.map((l, k) => D.off[k] ? -1 : k).filter(k => k >= 0);
-  const mes = A => ({ b27: { v: 3, A: A.map(a => a === undefined ? "_" : a), W: Array(nQ).fill(1), M: 1, P: {} } });
+  const mes = A => ({ b27: { v: 4, A: A.map(a => a === undefined ? "_" : a), W: Array(nQ).fill(1), M: 1, P: {} } });
 
   console.log("1. Chaque vue s'affiche sans erreur, sans réponse enregistrée");
-  for (const h of ["", "#valeurs", "#vres", "#quiz", "#res", "#synth", "#bilan", "#comparer", "#votes", "#candidats", "#voter", "#methode", "#mentions-legales"]) {
+  for (const h of ["", "#valeurs", "#vres", "#quiz", "#res", "#synth", "#bilan", "#comparer", "#votes", "#candidats", "#voter", "#dilemmes", "#methode", "#mentions-legales"]) {
     const t = await open(h), v = await visible(t.page);
     ok(t.errors.length === 0 && v.split(",").filter(Boolean).length >= 1, `vue ${h || "accueil"} (${v})`, t.errors.join(" | ")); await t.close();
   }
@@ -122,7 +122,7 @@ const server = http.createServer((req, res) => {
     const old = { b27: { A: D.Q.map((l, k) => l === 1 ? 1 : null), W: Array(nQ).fill(1), M: 1, P: {} } };
     const t2 = await open("#quiz", old), asked = [];
     for (let j = 0; j < 10 && await t2.page.$("#qbox .opt"); j++) { asked.push((await text(t2.page, "#qbox .qmeta")).replace(/^.*question /, "")); await t2.page.locator("#qbox .opt").first().click(); await t2.page.waitForTimeout(300) }
-    ok(asked[0] === "Peines planchers" && asked.includes("Défense européenne") && asked.includes("Pesticides"), "ancien format : les questions modifiées de la version courte sont reposées", asked.join(", "));
+    ok(asked[0] === "Retraites" && asked.includes("Travail") && asked.includes("Peines planchers") && asked.includes("Défense européenne") && asked.includes("Pesticides"), "ancien format : les questions modifiées de la version courte sont reposées", asked.join(", "));
     await t2.page.click("#lvup"); await t2.page.waitForTimeout(200);
     ok(!!(await t2.page.$("#qbox .qmeta")), "ancien format : « 2 minutes de plus » pose bien les nouvelles questions"); await t2.close();
     // Après rechargement, une question passée reste passée, une question jamais vue reste à poser.
@@ -206,7 +206,7 @@ const server = http.createServer((req, res) => {
     const end = await text(t.page, "#qbox");
     ok(/Vos sujets : terminé/.test(end) && !(await t.page.$("#lvup")) && !!(await t.page.$('#qbox a[href="#sujets"]')), "fin : « Vos sujets : terminé », lien pour changer de sujets, pas de niveau suivant");
     const saved = await t.page.evaluate(() => JSON.parse(localStorage.getItem("b27")));
-    ok(saved.M === 0 && JSON.stringify(saved.T) === JSON.stringify(D.DOM.filter(d => d.k === "tr" || d.k === "la").map(d => d.k)) && saved.v === 3, "enregistré : M = 0 et les sujets choisis", JSON.stringify({ M: saved.M, T: saved.T, v: saved.v }));
+    ok(saved.M === 0 && JSON.stringify(saved.T) === JSON.stringify(D.DOM.filter(d => d.k === "tr" || d.k === "la").map(d => d.k)) && saved.v === 4, "enregistré : M = 0 et les sujets choisis", JSON.stringify({ M: saved.M, T: saved.T, v: saved.v }));
     const sc = await t.page.evaluate(() => B27.score(B27.C[0]).n), docd = D.DOM.filter(d => d.k === "la" || d.k === "tr").flatMap(d => d.q).filter(k => D.C[0].v[k] != null).length;
     ok(sc === docd, `le score ne compte que les questions des sujets choisis (${sc})`);
     const p2 = await t.page.context().newPage(); await p2.goto(BASE + "#comparer"); await p2.waitForTimeout(300);
@@ -288,6 +288,46 @@ const server = http.createServer((req, res) => {
     const miss = await p.evaluate(() => B27.Q.map((q, k) => !q.off && !B27.KW[k] ? k : -1).filter(k => k >= 0));
     ok(!miss.length, "chaque question a des mots-clés de recherche", miss.join(", "));
     ok(!t.errors.length, "aucune erreur", t.errors.join(" | ")); await t.close();
+  }
+
+  console.log("15. Questions à échelle : retraites, défense européenne, temps de travail");
+  {
+    const A = Array(nQ).fill(undefined); lv1.forEach(k => A[k] = 1);
+    const t = await open("#quiz", { b27: { ...mes(A).b27, v: 3 } }), p = t.page, asked = [];
+    for (let j = 0; j < 6 && await p.$("#qbox .opt"); j++) { asked.push((await text(p, "#qbox .qmeta")).replace(/^.*question /, "") + ":" + await p.$$eval("#qbox .opt", o => o.length)); if (j === 0) ok(/62 ans et 9 mois/.test(await text(p, "#qbox .opts")) && !/d'accord/.test(await text(p, "#qbox .opts")), "les réponses sont des positions, pas « d'accord »"); await p.locator("#qbox .opt").nth(2).click(); await p.waitForTimeout(300) }
+    ok(asked.join() === "Retraites:5,Défense européenne:5,Travail:5", "réponses de la version 3 : seules ces 3 questions sont reposées", asked.join());
+    await p.evaluate(() => location.hash = "#res"); await p.waitForTimeout(200);
+    const mine = await text(p, "#resbox .mine");
+    ok(/Votre choix Retraites : âge actuel/i.test(mine) && !/Sans avis ou passé/i.test(mine), "« comme aujourd'hui » est un choix, pas une absence d'avis", mine);
+    const lab = await p.evaluate(() => { const c = n => B27.C.find(c => c.n === n); return [B27.PC(c("Gabriel Attal"), 0), B27.PC(c("David Lisnard"), 5), B27.PC(c("Raphaël Glucksmann"), 7)] });
+    ok(lab.join() === "Hors échelle,Non documenté,35 h", "libellés : hors échelle, non documenté, position", lab.join());
+    await p.evaluate(() => location.hash = "#comparer"); await p.click("#selall"); await p.fill("#thq", "retraites"); await p.click('.rowbtn[data-k="0"]');
+    ok(/Gabriel Attal \(hors échelle\)/.test(await text(p, "#ctab .det")), "le détail donne la source d'une position hors échelle");
+    ok(!t.errors.length, "aucune erreur", t.errors.join(" | ")); await t.close();
+  }
+
+  console.log("16. Dilemmes (essai)");
+  {
+    const t = await open("#dilemmes"), p = t.page, body = [];
+    const R = await p.evaluate(() => ({ n: B27.DL.length, f: B27.DL.filter(d => d.f).length, per: B27.DX.map(x => B27.DL.filter(d => d.a === x.k).length), names: B27.C.flatMap(c => [c.n.split(" ").slice(-1)[0], c.p]), min: B27.DX.every((x, k) => B27.C.every(c => (B27.dC(c)[k] == null) === (x.from.filter(([j]) => c.v[j] != null).length < 3))), off: B27.DX.flatMap(x => x.from).some(([j]) => B27.Q[j].off) }));
+    ok(R.n === 12 && R.f === 6 && R.per.every(n => n === 2), "12 dilemmes, 2 par axe, ordre des options équilibré (6 / 6)", JSON.stringify(R));
+    ok(R.min && !R.off, "moins de 3 mesures documentées sur un axe : aucune position");
+    await p.click("#dfl");
+    for (let k = 0; k < 12; k++) { body.push(await text(p, "#dbox")); await p.locator("#dbox .opt").nth([0, 4, 1, 3][k % 4]).click(); await p.waitForTimeout(260) }
+    ok(!R.names.some(n => body.join(" ").includes(n)), "aucun nom de candidat ni de parti dans les questions");
+    ok(/Votre profil/.test(await text(p, "#dres h2")) && !(await p.$eval("#dcand", e => e.open)), "profil d'abord, candidats seulement sur demande");
+    ok(/signalé 1 dilemme : n° 1/.test(await text(p, "#dres")), "un signalement apparaît à la fin");
+    const saved = await p.evaluate(() => JSON.parse(localStorage.getItem("b27d")).A), want = await p.evaluate(() => B27.DL.map((d, k) => ([0, 4, 1, 3][k % 4] - 2) * (d.f ? -1 : 1)));
+    ok(JSON.stringify(saved) === JSON.stringify(want), "réponses enregistrées dans le sens de l'axe, quel que soit l'ordre affiché", JSON.stringify(saved));
+    await p.click("#dcand > summary"); await p.waitForTimeout(100);
+    ok(!/\d\s?%/.test(await text(p, "#dres")) && !(await p.$("#dres .podium")), "pas de pourcentage ni de podium");
+    await p.click('#dres [data-p="ec"]'); await p.click('#dres [data-p="pl"]');
+    ok(await p.$eval('#dres [data-p="de"]', b => b.disabled) && await p.$eval("#dcand", e => e.open), "2 priorités au plus, le lien reste ouvert");
+    const own = await p.evaluate(() => B27.C.filter(c => B27.dC(c).filter(v => v != null).length >= 3).filter(c => !B27.dNear(B27.dC(c)).near.some(r => r.c.n === c.n)).map(c => c.n));
+    ok(!own.length, "le profil exact d'un candidat le place parmi ses proches", own.join(", "));
+    ok(!t.reqs.some(r => r.method() !== "GET" || !r.url().startsWith(BASE)) && !t.errors.length, "rien n'est envoyé, aucune erreur", t.errors.join(" | "));
+    ok(await p.evaluate(() => !localStorage.getItem("b27") || JSON.parse(localStorage.getItem("b27")).A.every(a => a === "_")), "les réponses aux autres questionnaires ne changent pas");
+    await t.close();
   }
 
   await browser.close(); server.close();
