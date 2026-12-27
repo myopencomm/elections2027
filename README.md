@@ -58,6 +58,8 @@ Direction visuelle (inspirée de dejongm.com) : nuit bleue granuleuse, texte cr�
 
 ## À faire
 
+- **Relevé du 27/12/2026** (fait par recherche web, sans ouvrir les pages : hôtes bloqués) : Le Pen passée en « en construction », capitalisation (25) et dépenses (12) mises à jour ; relire les articles cités, et recouper la liste des 36 avec poligraph.fr (39) et candidator.fr (41). Suivre fin janvier : Retailleau (ralliement possible à Lisnard), Hollande, annonce de Bertrand.
+
 - **Dates du scrutin** : 11 et 25 avril 2027 (annonce de l'Élysée, 23/12/2026). Quand le décret de convocation paraît (31 janvier au plus tard) : vérifier les dates et retirer la réserve dans `#voter` et la section période électorale.
 - Ajout du 22/12/2026 : AME (34), OTAN (35), Parcoursup (36), Palestine (37), voile des mineures (38). Vote blanc et vote à 16 ans dans `XT`, à passer en questions dès 5 positions documentées. Sources secondaires à remplacer : AME et voile (Le Pen), voile (Philippe, Retailleau), Palestine (Retailleau).
 
